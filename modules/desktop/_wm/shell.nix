@@ -104,9 +104,10 @@
 
         # Bar
         bar.main = {
+          layer = "auto";
           position = "top";
           start = lib.mkDefault ["control-center" "taskbar" "active_window"];
-          center = ["launcher" "notes" "clock" "weather" "recorder"];
+          center = ["spacer1" "launcher" "notes" "clock" "weather" "recorder" "spacer2"];
           end = [
             "media"
             "group:g2"
@@ -140,6 +141,7 @@
         widget = {
           clock.anchor = true;
           network.show_label = false;
+          volume.hide_label_when_muted = true;
           privacy.hide_inactive = true;
           notes.type = "noctalia/notes:notes";
           recorder.type = "noctalia/screen_recorder:recorder";
@@ -182,6 +184,15 @@
             type = "rylos/syncthing:bar";
             enable_scroll = false;
             show_pending = false;
+          };
+
+          spacer1 = {
+            type = "spacer";
+            length = 14;
+          };
+          spacer2 = {
+            type = "spacer";
+            length = 14;
           };
         };
 

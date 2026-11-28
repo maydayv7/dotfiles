@@ -1,21 +1,14 @@
 # Hyprland Layout Indicator
 id = "maydayv7/hyprland-layout"
 name = "Hyprland Layout"
-version = "1.0.0"
-plugin_api = 14
-min_noctalia = "5.0.0"
+version = "1.1.0"
+plugin_api = 54
+min_noctalia = "5.6.0"
 author = "maydayv7"
 license = "GPL-3.0-only"
 tags = ["hyprland", "layout"]
 icon = "layout-columns"
 description = "Shows the active Hyprland tiling layout (or all-floating) as a dynamic bar icon."
-
-[[setting]]
-key = "command"
-type = "string"
-label_key = "settings.command.label"
-description_key = "settings.command.description"
-default = "socat -u UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock -"
 
 [[setting]]
 key = "layout_command"

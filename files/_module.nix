@@ -68,6 +68,7 @@ in {
     # Hyprland WM
     hyprland = {
       shaders = ./hyprland/shaders;
+      floatws = builtins.readFile ./hyprland/floatws.lua;
       pypr = builtins.readFile ./hyprland/pypr.toml;
       xed = builtins.readFile ./hyprland/xed.xml;
     };

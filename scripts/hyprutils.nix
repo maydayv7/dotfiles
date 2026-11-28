@@ -14,8 +14,8 @@
       help                           - Show this information
       gamemode                       - Toggle Game Mode
       magnify [level]                - Adjust magnification
+      float                          - Floating Mode status
       toggle 
-        float                        - Toggle window floating in current workspace
         minimized                    - Show minimized windows
         monitor 'name'               - Toggle specified Monitor
         shader                       - Toggle Compositor Shader
@@ -41,6 +41,7 @@ in
         zenity
         hyprshade
         hyprland
+        jq
       ];
 
       text = ''
@@ -90,14 +91,20 @@ in
               pypr zoom 0
             fi
           ;;
+          "float")
+            [[ $# -eq 1 ]] || fail "Unexpected Option 'float $2'"
+            key=$(hyprctl -j monitors | jq -er '.[] | select(.focused) |
+              (if .specialWorkspace.id != 0 then .specialWorkspace else .activeWorkspace end) |
+              (if .id > 0 then (.id | tostring) else .name end) | @uri') || exit 1
+            if [[ -f "$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/float-workspace-$key" ]]
+            then
+              echo true
+            else
+              echo false
+            fi
+          ;;
           "toggle")
             case "$2" in
-            "float")
-              WORKSPACE=$(hyprctl activeworkspace | grep "workspace ID" | awk '{print $3}')
-              hyprnotify 1 "Toggled window floating on Workspace $WORKSPACE"
-              hyprctl eval 'local ws = hl.get_active_workspace(); if ws then for _, w in ipairs(hl.get_workspace_windows(ws)) do hl.dispatch(hl.dsp.window.float({ action = "toggle", window = w })) end end'
-              hyprctl dispatch 'hl.dsp.event("floatcheck")'
-            ;;
             "minimized")
               if hyprctl workspaces | grep "special:minimized"
               then

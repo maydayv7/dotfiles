@@ -26,6 +26,7 @@ _: {lib, ...}: let
     };
 
   # Dispatchers
+  focusAndRaise = focus: multi [focus ''hl.dsp.window.alter_zorder({ mode = "top" })''];
   focusDir = d: ''hl.dsp.focus({ direction = "${dir d}" })'';
   swapDir = d: ''hl.dsp.window.swap({ direction = "${dir d}" })'';
   intoGroup = d: ''hl.dsp.window.move({ into_group = "${dir d}" })'';
@@ -70,12 +71,9 @@ in {
         (bind (combo [mod] "right") (focusDir "r"))
         (bind (combo [mod] "up") (focusDir "u"))
         (bind (combo [mod] "down") (focusDir "d"))
-        (bind (combo ["ALT"] "Tab") "hl.dsp.window.cycle_next({ next = true })")
-        (bind (combo ["ALT" "SHIFT"] "Tab") "hl.dsp.window.cycle_next({ next = false })")
-        (bind (combo ["ALT"] "A") (multi [
-          "hl.dsp.focus({ urgent_or_last = true })"
-          ''hl.dsp.window.alter_zorder({ mode = "top" })''
-        ]))
+        (bind (combo ["ALT"] "Tab") (focusAndRaise "hl.dsp.window.cycle_next({ next = true })"))
+        (bind (combo ["ALT" "SHIFT"] "Tab") (focusAndRaise "hl.dsp.window.cycle_next({ next = false })"))
+        (bind (combo ["ALT"] "A") (focusAndRaise "hl.dsp.focus({ urgent_or_last = true })"))
 
         # Window Movement
         (bind (combo [mod "SHIFT"] "left") (layoutAware (layout "swapcol l") (swapDir "l")))
@@ -100,7 +98,7 @@ in {
 
         # Floating Mode
         (bind (combo [mod] "semicolon") ''hl.dsp.window.float({ action = "toggle" })'')
-        (bind (combo [mod] "apostrophe") (exec "hyprutils toggle float"))
+        (bind (combo [mod] "apostrophe") "function() toggleFloatingWorkspace() end")
 
         # Cycle Workspaces
         (bind (combo [mod] "comma") ''hs.dsp.focus({ workspace = "m-1" })'')

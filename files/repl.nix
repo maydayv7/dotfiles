@@ -10,8 +10,6 @@
     match
     pathExists
     readFile
-    removeAttrs
-    toString
     ;
 
   flake =

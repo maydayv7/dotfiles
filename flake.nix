@@ -58,7 +58,7 @@
 
     # File Manager
     strata = {
-      url = "github:lgse/strata";
+      url = "github:lgse/strata?ref=v1.2.2";
       inputs.nixpkgs.follows = "unstable";
     };
 
@@ -217,7 +217,7 @@
 
     # Desktop Shell
     noctalia = {
-      url = "github:noctalia-dev/noctalia/v5.5.0";
+      url = "github:noctalia-dev/noctalia/v5.6.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -44,13 +44,11 @@ _: {
         "maydayv7/hyprland-layout"
       ];
       plugin_settings = let
-        hyprctl = "${config.wayland.windowManager.hyprland.package}/bin/hyprctl";
-        jq = lib.getExe pkgs.jq;
-        socket2 = "${lib.getExe pkgs.socat} -u UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock -";
+        hyprctl = lib.getExe' config.wayland.windowManager.hyprland.package "hyprctl";
       in {
         "maydayv7/keyhelp".hyprctl_path = hyprctl;
         "maydayv7/hyprland-submap" = {
-          command = socket2;
+          hyprctl_path = hyprctl;
           aliases = [
             "inhibit=Inhibit"
             "resize=Resize"
@@ -60,9 +58,8 @@ _: {
           ];
         };
         "maydayv7/hyprland-layout" = {
-          command = socket2;
           layout_command = "${hyprctl} getoption -j general:layout";
-          float_command = "${hyprctl} -j clients | ${jq} --argjson ws \"$(${hyprctl} -j activeworkspace | ${jq} .id)\" '[.[] | select(.workspace.id == $ws and .mapped)] as $w | (($w | length) > 0) and ($w | map(.floating) | all)'";
+          float_command = "${lib.getExe pkgs.custom.hyprutils} float";
         };
       };
     };

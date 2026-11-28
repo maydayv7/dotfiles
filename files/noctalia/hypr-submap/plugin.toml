@@ -1,9 +1,9 @@
 # Hyprland Submap Indicator
 id = "maydayv7/hyprland-submap"
 name = "Hyprland Submap"
-version = "1.0.0"
-plugin_api = 14
-min_noctalia = "5.0.0"
+version = "1.1.0"
+plugin_api = 54
+min_noctalia = "5.6.0"
 author = "maydayv7"
 license = "GPL-3.0-only"
 tags = ["hyprland", "submap"]
@@ -11,11 +11,10 @@ icon = "keyboard"
 description = "Shows the currently active Hyprland submap on the bar."
 
 [[setting]]
-key = "command"
+key = "hyprctl_path"
 type = "string"
-label_key = "settings.command.label"
-description_key = "settings.command.description"
-default = "socat -u UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock -"
+label_key = "settings.hyprctl_path.label"
+default = "hyprctl"
 
 [[setting]]
 key = "aliases"

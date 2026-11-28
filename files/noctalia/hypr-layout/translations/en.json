@@ -2,19 +2,15 @@
   "title": "Hyprland Layout",
   "scrolling": "Layout: Scrolling",
   "dwindle": "Layout: Dwindle",
-  "float": "All windows floating",
+  "float": "Layout: Floating",
   "settings": {
-    "command": {
-      "label": "Stream command",
-      "description": "Shell command emitting Hyprland socket2 event lines."
-    },
     "layout_command": {
       "label": "Layout query command",
       "description": "Command whose output reveals the active tiling layout."
     },
     "float_command": {
       "label": "All-float query command",
-      "description": "Command printing `true` when every window on the active workspace is floating."
+      "description": "Command printing `true` when floating mode is enabled for the active workspace."
     },
     "scroll_glyph": {
       "label": "Scrolling glyph"

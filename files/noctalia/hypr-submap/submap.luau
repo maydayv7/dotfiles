@@ -3,7 +3,7 @@
 local glyph = noctalia.getConfig("glyph")
 local showGlyph = noctalia.getConfig("show_glyph")
 local aliasList = noctalia.getConfig("aliases")
-local command = noctalia.getConfig("command")
+local hyprctl = noctalia.getConfig("hyprctl_path")
 
 -- Aliases
 local aliases = {}
@@ -17,7 +17,7 @@ if type(aliasList) == "table" then
 end
 
 local function apply(name)
-  if name == nil or name == "" then
+  if name == nil or name == "" or name == "default" then
     barWidget.setText("")
     barWidget.setTooltip("")
     barWidget.setVisible(false)
@@ -39,14 +39,28 @@ function update()
   noctalia.setUpdateInterval(60000)
 end
 
--- Start hidden until first event arrives
 apply("")
 
-if command ~= nil and command ~= "" then
-  noctalia.runStream(command, function(line)
-    local name = string.match(line, "^submap>>(.*)$")
-    if name ~= nil then
-      apply(name)
+if noctalia.compositor.name() == "hyprland" then
+  local revision = 0
+  local function refresh()
+    revision = revision + 1
+    local queryRevision = revision
+    noctalia.runAsync({ hyprctl, "submap" }, function(result)
+      if queryRevision == revision and result.exitCode == 0 then
+        apply(string.match(result.stdout, "^([^\r\n]*)"))
+      end
+    end)
+  end
+
+  noctalia.compositor.subscribe({}, function(event, data)
+    if event == "submap" then
+      revision = revision + 1
+      apply(data)
+    elseif event == "reset" then
+      apply("")
+      refresh()
     end
   end)
+  refresh()
 end

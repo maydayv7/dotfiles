@@ -1,5 +1,9 @@
 ## Compositor Settings
-{util, ...}: {
+{
+  util,
+  files,
+  ...
+}: {
   config,
   lib,
   osConfig ? {},
@@ -23,11 +27,13 @@ in {
     package = util.map.optional osConfig ["programs" "hyprland" "package"];
     portalPackage = util.map.optional osConfig ["programs" "hyprland" "portalPackage"];
 
-    # Use 'nwg-displays' to configure monitors
-    extraConfig = ''
-      pcall(require, "monitors")
-      pcall(require, "workspaces")
-    '';
+    extraConfig =
+      files.hyprland.floatws
+      + # Use 'nwg-displays' to configure monitors
+      ''
+        pcall(require, "monitors")
+        pcall(require, "workspaces")
+      '';
 
     settings = {
       # Display
