@@ -1,5 +1,5 @@
 {
   repo = "https://github.com/mattpocock/skills";
-  rev = "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d";
-  sha256 = "sha256-3vhd77xfZjKUYJsIwPFevIZPUAzUgZXr0RYj5NQrBwk=";
+  rev = "fe3b143d813e0d9f0b22531e4e4c5f239745d643";
+  sha256 = "sha256-iN7Ynrt9tr+unpt0f1/hgc09jt/Ob0TnVFA+NRUkIKY=";
 }
