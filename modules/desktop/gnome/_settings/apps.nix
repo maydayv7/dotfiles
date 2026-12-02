@@ -105,6 +105,9 @@ with lib.hm.gvariant; {
         "7464f88f-e282-4cd7-b4ec-956276e9f709"
         "9293f22d-8d4f-466d-ac3e-9fc76731c2c9"
         "fba50444-598d-4e14-b7d3-f6bb0f03232c"
+        "833ab5f7-57d9-4502-80bf-73012289cac0"
+        "690a2f8f-de81-4779-9bb8-88166bf09a60"
+        "dc7a3655-1d63-40e8-8264-d0260692aa9f"
       ];
     };
 
@@ -133,6 +136,7 @@ with lib.hm.gvariant; {
         "teams-for-linux.desktop"
         "org.gnome.Fractal.desktop"
         "discord.desktop"
+        "slack.desktop"
       ];
     };
 
@@ -169,6 +173,7 @@ with lib.hm.gvariant; {
         "org.gnome.Tour.desktop"
         "xterm.desktop"
         "yelp.desktop"
+        "com.system76.Popsicle.desktop"
       ];
     };
 
@@ -191,6 +196,7 @@ with lib.hm.gvariant; {
         "wihotspot.desktop"
         "org.gnome.Epiphany.desktop"
         "com.cloudflare.WarpTaskbar.desktop"
+        "org.wireshark.Wireshark.desktop"
       ];
     };
 
@@ -204,6 +210,7 @@ with lib.hm.gvariant; {
         "com.github.jeromerobert.pdfarranger.desktop"
         "dev.mufeed.Wordbook.desktop"
         "app.drey.Dialect.desktop"
+        "md.obsidian.Obsidian.desktop"
       ];
     };
 
@@ -215,6 +222,8 @@ with lib.hm.gvariant; {
         "fr.handbrake.ghb.desktop"
         "com.obsproject.Studio.desktop"
         "org.libvips.vipsdisp.desktop"
+        "org.pitivi.Pitivi.desktop"
+        "io.gitlab.theevilskeleton.Upscaler.desktop"
       ];
     };
 
@@ -224,6 +233,9 @@ with lib.hm.gvariant; {
         "spotify.desktop"
         "org.rncbc.qpwgraph.desktop"
         "com.stremio.Stremio.desktop"
+        "com.github.wwmm.easyeffects.desktop"
+        "org.gnome.Lollypop.desktop"
+        "com.saivert.pwvucontrol.desktop"
       ];
     };
 
@@ -232,6 +244,8 @@ with lib.hm.gvariant; {
       apps = [
         "nvidia-settings.desktop"
         "rog-control-center.desktop"
+        "org.opengamingcollective.rog-control-center.desktop"
+        "solaar.desktop"
       ];
     };
 
@@ -263,6 +277,35 @@ with lib.hm.gvariant; {
         "Waydroid.desktop"
         "scrcpy.desktop"
         "scrcpy-console.desktop"
+      ];
+    };
+
+    "org/gnome/desktop/app-folders/folders/833ab5f7-57d9-4502-80bf-73012289cac0" = {
+      name = "AI";
+      apps = [
+        "chatgpt.desktop"
+        "com.anthropic.Claude.desktop"
+        "antigravity-hub.desktop"
+      ];
+    };
+
+    "org/gnome/desktop/app-folders/folders/690a2f8f-de81-4779-9bb8-88166bf09a60" = {
+      name = "Auth";
+      apps = [
+        "org.keepassxc.KeePassXC.desktop"
+        "org.gnome.seahorse.Application.desktop"
+        "io.ente.auth.desktop"
+        "org.gnome.World.Secrets.desktop"
+      ];
+    };
+
+    "org/gnome/desktop/app-folders/folders/dc7a3655-1d63-40e8-8264-d0260692aa9f" = {
+      name = "Dev";
+      apps = [
+        "dev.zed.Zed.desktop"
+        "code.desktop"
+        "dev.zellij.Zellij.desktop"
+        "mongodb-compass.desktop"
       ];
     };
   };

@@ -131,28 +131,25 @@ in {
         (bind (combo [mod "SHIFT" "ALT"] "comma") ''hl.dsp.window.move({ monitor = "-1" })'')
         (bind (combo [mod "SHIFT" "ALT"] "period") ''hl.dsp.window.move({ monitor = "+1" })'')
 
-        # Screen Lock
-        (bind (combo [mod] "L") (exec "noctalia msg session lock"))
-
         # Window Minimization
         (bind (combo ["ALT"] "Q") ''hl.dsp.window.move({ workspace = "special:minimized", follow = false })'')
         (bind (combo ["ALT" "SHIFT"] "Q") "minimized.show")
+
+        # Overview
+        (bind (combo [mod] "grave") (seq [(overview "toggle")]))
+
+        # Submaps
+        (bind (combo [mod "SHIFT"] "Escape") ''hl.dsp.submap("inhibit")'')
+        (bind (combo [mod] "R") ''hl.dsp.submap("resize")'')
+        (bind (combo [mod] "M") ''hl.dsp.submap("move")'')
 
         # Screenshot
         (bind (combo [] "Print") (exec "noctalia msg screenshot-region"))
         (bind (combo ["SHIFT"] "Print") (exec "noctalia msg screenshot-fullscreen pick"))
         (bind (combo ["CTRL"] "Print") (exec "noctalia msg screenshot-window"))
 
-        # Overview
-        (bind (combo [mod] "grave") (seq [
-          (overview "toggle")
-          (call ''hl.dsp.submap("scrolloverview")'')
-        ]))
-
-        # Submaps
-        (bind (combo [mod "SHIFT"] "Escape") ''hl.dsp.submap("inhibit")'')
-        (bind (combo [mod] "R") ''hl.dsp.submap("resize")'')
-        (bind (combo [mod] "M") ''hl.dsp.submap("move")'')
+        # Screen Lock
+        (bind (combo [mod] "L") (exec "noctalia msg session lock"))
       ]
       ++
       # Workspaces
@@ -211,7 +208,7 @@ in {
       inhibit.settings.bind = [(bind (combo [mod "SHIFT"] "Escape") ''hl.dsp.submap("reset")'')];
 
       # Workspace Overview
-      scrolloverview.settings.bind =
+      overview.settings.bind =
         [
           (bind (combo [] "left") (seq [(soNav "l")]))
           (bind (combo [] "right") (seq [(soNav "r")]))

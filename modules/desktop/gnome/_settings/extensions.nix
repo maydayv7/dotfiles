@@ -113,14 +113,17 @@
         settings.show-icon-only-when-active = true;
       }
       {
-        package = lock-keys-2;
-        name = "lockkeys";
-        settings.always-show-icon = false;
-      }
-      {
         package = user-themes;
         name = "user-theme";
         settings.name = mkForce "custom";
+      }
+      {
+        package = lock-keys-2;
+        name = "lockkeys";
+        settings = {
+          capslock-indicator = "when-active";
+          numlock-indicator = "when-active";
+        };
       }
       {
         package = bluetooth-battery-meter;

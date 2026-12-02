@@ -11,7 +11,7 @@ _: {
 
     boot = {
       plymouth.extraConfig = "DeviceScale=2";
-      kernelParams = lib.optionals perf ["usbcore.autosuspend=-1"];
+      kernelParams = ["amdgpu.abmlevel=0"] ++ lib.optionals perf ["usbcore.autosuspend=-1"];
     };
 
     environment.etc."xdg/uwsm/env-hyprland" = lib.mkIf (config.hardware.gpu.enable && perf) {
