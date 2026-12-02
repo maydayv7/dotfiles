@@ -1,7 +1,7 @@
 {
   repo = "https://github.com/Betterbird/thunderbird-patches";
-  rev = "153.6.0esr-bb12";
+  rev = "153.8.0esr-bb14";
   release = true;
   regex = "^[0-9]+([.][0-9]+)+esr-bb[0-9]+(-build[0-9]+)?$";
-  sha256 = "sha256-nYC2s0Jcl9k87qutPy3gxyLg/QVTHY0to0SVhqhV9B8=";
+  sha256 = "sha256-mJVp7tUip2eSoYFoHIyqqs7hhVmbD1uMT/Wk/p2SEpI=";
 }
