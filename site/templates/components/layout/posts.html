@@ -1,0 +1,47 @@
+{% component posts.meta(page, list=false) %}
+  <div class="post-meta {% if list %}meta-list{% else %}meta-page{% endif %}">
+    {{ <posts.date date={page.date} updated={page.updated} /> }}
+    {% if page.date or page.updated %}::{% endif %}
+    {% if list %}
+      <span class="post-metatitle">
+        <strong>@<a href="{{ page.permalink | safe }}">{{ page.title }}</a></strong>
+      </span>
+    {% else %}
+      <span class="post-readtime">
+        <span class="post-icon"></span> <i>{{ page.reading_time }}</i> min
+      </span>
+      ::
+      <span class="post-wordcount">
+        <span class="post-icon"></span> <i>{{ page.word_count }}</i> words
+      </span>
+    {% endif %}
+    {{ <posts.taxonomies taxonomy={page.taxonomies} /> }}
+  </div>
+{% endcomponent posts.meta %}
+{% component posts.date(date, updated) %}
+  <span class="post-date">
+    {%- if updated -%}
+      <span class="post-icon"></span> {{ updated | date(format="%d.%m.%Y") }}
+      {%- if date -%}&nbsp;::&nbsp;{%- endif -%}
+    {%- endif -%}
+    {%- if date -%}
+      <span class="post-icon"></span> {{ date | date(format="%d.%m.%Y") }}
+    {%- endif -%}
+  </span>
+{% endcomponent posts.date %}
+{% component posts.taxonomies(taxonomy) %}
+  {% if taxonomy.series -%}
+    :: {{ <posts.series series={taxonomy.series} /> }}
+  {% endif -%}
+  {% if taxonomy.tags -%} :: {{ <posts.tags tags={taxonomy.tags} /> }}
+  {% endif -%}
+{% endcomponent posts.taxonomies %}
+{% component posts.series(series) %}
+  {% for serie in series -%}
+    <strong>^<a href="{{ get_taxonomy_url(kind='series', term=serie) }}">{{ serie }}</a></strong>
+  {% endfor -%}
+{% endcomponent posts.series %}
+{% component posts.tags(tags) %}
+  {% for tag in tags -%} #<a href="{{ get_taxonomy_url(kind='tags', term=tag) }}">{{ tag }}</a>
+{% endfor -%}
+{% endcomponent posts.tags %}

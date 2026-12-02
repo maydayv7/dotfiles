@@ -101,7 +101,7 @@ It also builds and deploys my website to [maydayv7.dev](https://maydayv7.dev).
 - Ephemeral, opt-in filesystem state using the [`impermanence`](https://github.com/nix-community/impermanence) module and [ZFS](https://zfsonlinux.org/)
 - Declarative disk partitioning and installation using [`disko`](https://github.com/nix-community/disko)
 - Support for Secure Boot using [`lanzaboote`](https://github.com/nix-community/lanzaboote)
-- Multiple development [`shells`](./shells) integrated with [`direnv`](https://direnv.net/) and [`lorri`](https://github.com/nix-community/lorri)
+- Multiple development [`shells`](./shells) integrated with [`nix-direnv`](https://github.com/nix-community/nix-direnv)
 - Automatic `packages` updates using [`update.sh`](./packages/update.sh)
 - Syntax [formatting](./modules/core/checks.nix) using [`treefmt`](https://github.com/numtide/treefmt)
 - Support for `source` filters with [`nix-filter`](https://github.com/numtide/nix-filter)

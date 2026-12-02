@@ -34,7 +34,6 @@ in {
         };
 
         ## Program Configuration
-        services.lorri.enable = true;
         programs = {
           # Command Correction Helper
           pay-respects = {

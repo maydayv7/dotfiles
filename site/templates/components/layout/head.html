@@ -1,0 +1,70 @@
+{%- component head.font(config) %}
+  <link rel="preload"
+        href="{{ get_url(path='fonts/JetBrainsMono-Nerd-Regular.woff2') }}"
+        as="font"
+        type="font/woff2"
+        crossorigin />
+  <link rel="stylesheet"
+        href="{{ get_url(path='fonts.css', trailing_slash=false) }}" />
+{% endcomponent head.font -%}
+{% component head.styling(config) %}
+  <link rel="stylesheet"
+        href="{{ get_url(path='style.css', trailing_slash=false) }}" />
+  <script>
+  (() => {
+    const theme = document.cookie.match(/(?:^|;\s*)site_theme=([^;]*)/);
+    if (theme && {{ config.extra.color_schemes | json_encode | safe }}.includes(theme[1]))
+      document.documentElement.dataset.theme = theme[1];
+  })();
+  </script>
+  <link rel="stylesheet"
+        href="{{ get_url(path='color.css', trailing_slash=false) }}" />
+{% endcomponent head.styling %}
+{% component head.feed_discovery(path) %}
+  <link rel="alternate"
+        type="application/rss+xml"
+        title="RSS"
+        href="{{ get_url(path=path, trailing_slash=false) }}" />
+{% endcomponent head.feed_discovery %}
+{% component head.favicon(config) %}
+  {% if config.extra.favicon %}
+    <link rel="shortcut icon"
+          href="{{ get_url(path=config.extra.favicon, trailing_slash=false) }}"
+          type="image/x-icon" />
+  {% endif %}
+{% endcomponent head.favicon %}
+{% component head.general_meta(@config, @page=None, @section=None, @term=None, @taxonomy=None, @current_url="") %}
+  {% set description = config.description %}
+  {% set title = config.title %}
+  {% if page %}
+    {% set title = page.title %}
+    {% if page.description %}
+      {% set description = page.description %}
+    {% else %}
+      {% set description = page.content | striptags | truncate(length=160) %}
+    {% endif %}
+  {% elif section %}
+    {% set title = section.title %}
+    {% if section.description %}
+      {% set description = section.description %}
+    {% endif %}
+  {% elif term %}
+    {% set title = term.name %}
+  {% elif taxonomy %}
+    {% set title = taxonomy.name %}
+  {% endif %}
+  <meta name="description" content="{{ description }}" />
+  <meta property="og:title" content="{{ title }}" />
+  <meta property="og:description" content="{{ description }}" />
+  <meta property="og:site_name" content="{{ config.title }}" />
+  <meta property="og:type"
+        content="{% if page and page.date %}article{% else %}website{% endif %}" />
+  <meta name="twitter:card" content="summary" />
+  {% if current_url %}
+    <link rel="canonical" href="{{ current_url }}" />
+    <meta property="og:url" content="{{ current_url }}" />
+  {% else %}
+    <meta name="robots" content="noindex" />
+  {% endif %}
+  {{ <head.feed_discovery path={config.extra.feed_path} /> }}
+{% endcomponent head.general_meta %}

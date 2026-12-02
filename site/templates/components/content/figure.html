@@ -1,0 +1,40 @@
+{% component figure(src, alt="", position="center", width=None, height=None, style="", caption=None, caption_position="center", caption_style="", filter="lanczos3", show_date=false) -%}
+  {% set url = src -%}
+  {% set meta = None -%}
+  {% set srcset = "" -%}
+  {% if src is starting_with(pat="@/") or (src is starting_with(pat="/") and not src is starting_with(pat="//")) -%}
+    {% set url = get_url(path=src) -%}
+    {% set file = src if src is starting_with(pat="@/") else "static" ~ src -%}
+    {% set meta = get_image_metadata(path=file, allow_missing=true) -%}
+  {% endif -%}
+  {% if meta -%}
+    {% if width and width < meta.width and meta.format in ["jpg", "jpeg", "png", "webp"] -%}
+      {% set small = resize_image(path=file, width=width, op="fit_width", filter=filter, format=meta.format) -%}
+      {% set srcset = small.url ~ " " ~ small.width ~ "w, " ~ url ~ " " ~ meta.width ~ "w" -%}
+      {% set url = small.url -%}
+    {% endif -%}
+    {% if not height -%}
+      {% set height = (width * meta.height / meta.width) | round | int if width else meta.height -%}
+    {% endif -%}
+    {% if not width -%}
+      {% set width = (height * meta.width / meta.height) | round | int -%}
+    {% endif -%}
+    {% if caption is none -%}
+      {% set caption = meta.description -%}
+    {% endif -%}
+  {% endif -%}
+  <figure class="{{ position }}">
+    <img src="{{ url }}"
+         alt="{{ alt }}"
+         loading="lazy"
+         decoding="async"
+         {%- if srcset %} srcset="{{ srcset }}" sizes="(max-width: {{ width }}px) 100vw, {{ width }}px"{% endif %}
+         {%- if width %} width="{{ width }}"{% endif %}
+         {%- if height %} height="{{ height }}"{% endif %}
+         {%- if style %} style="{{ style }}"{% endif %} />
+    {%- if caption or (show_date and meta?.created) -%}
+      <figcaption class="{{ caption_position }}"
+                  {%- if caption_style %} style="{{ caption_style }}"{% endif %}>{{ caption or "" }}{% if show_date and meta?.created %} <time>{{ meta.created[:10] | replace(from=":", to="-") }}</time>{% endif %}</figcaption>
+    {% endif -%}
+  </figure>
+{%- endcomponent figure %}

@@ -7,10 +7,10 @@ final: prev: {
         sed -ie ${final.lib.escapeShellArg ''
           s/↓/\\xf072e/
           s/↑/\\xf0737/
-          s/⏱/\\xf520/
+          s/⏱/\\xf0996/
           s/⏵/\\xf04b/
           s/✔/\\xf00c/
-          s/⏸/\\xf04d/
+          s/⏸/\\xf04c/
           s/⚠/\\xf071/
           s/∅/\\xf1da/
           s/∑/\\xf04a0/

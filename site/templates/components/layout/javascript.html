@@ -1,0 +1,43 @@
+{% component js.script(@config, @page=None) %}
+  <script defer src="{{ get_url(path='js/load.js') }}"></script>
+  <script defer src="{{ get_url(path='js/theme.js') }}"></script>
+  {% if page %}
+    <script defer src="{{ get_url(path='js/scroll.js') }}"></script>
+  {% endif %}
+  {% if page and "</pre>" in page.content %}
+    <script defer src="{{ get_url(path='js/clipboard.js') }}"></script>
+  {% endif %}
+  {% if page and "footnote-reference" in page.content %}
+    <script defer src="{{ get_url(path='js/footnote.js') }}"></script>
+  {% endif %}
+  {% if config.build_search_index %}
+    <script defer src="{{ get_url(path='js/search.js') }}"></script>
+  {% endif %}
+{% endcomponent js.script %}
+{% component js.mobile() %}
+  <script defer src="{{ get_url(path='js/mobile.js') }}"></script>
+{% endcomponent js.mobile %}
+{% component js.comments() %}
+  <script defer src="{{ get_url(path='js/comments.js') }}"></script>
+{% endcomponent js.comments %}
+{% component js.katex(@config) %}
+  {% if config.extra.math_katex %}
+    <link rel="stylesheet" href="{{ get_url(path='math/katex.css') }}">
+    <script defer
+            type="text/javascript"
+            src="{{ get_url(path='js/katex.js') | safe }}"></script>
+    <script defer
+            type="text/javascript"
+            src="{{ get_url(path='math/mathtex-script-type.js') | safe }}"></script>
+    <script defer
+            src="{{ get_url(path='math/auto-render.js') | safe }}"
+            onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '\\[', right: '\\]', display: true}
+      ]
+    }); document.querySelectorAll('.katex-display').forEach(element => element.tabIndex = 0);"></script>
+  {% endif %}
+{% endcomponent js.katex %}

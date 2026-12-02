@@ -48,7 +48,7 @@ The core idea is to bind the GPU to the `vfio-pci` stub driver **at boot, before
 
 **Case A - the host renders on a _different_ GPU** (Eg. your desktop runs on the iGPU). Just bind the dGPU permanently:
 
-```nix
+```nix,name=configuration.nix
 boot.initrd.kernelModules = [ "vfio" "vfio_pci" "vfio_iommu_type1" ];
 boot.kernelParams = [
   "amd_iommu=on" "iommu=pt"
@@ -58,7 +58,7 @@ boot.kernelParams = [
 
 **Case B - the host renders on the _same_ GPU you want to pass** (Eg. NVIDIA PRIME Sync, where the desktop holds `nvidia_drm`). A NixOS [specialisation](https://wiki.nixos.org/wiki/Specialisation) can be used: your default boot keeps the GPU for the desktop, and a different boot entry binds it to `vfio-pci` instead:
 
-```
+```nix,name=configuration.nix
 specialisation.vfio.configuration = {
   boot = {
     blacklistedKernelModules = [   # don't load host driver
@@ -87,7 +87,7 @@ _Dynamic GPU passthrough (w/o reboot) is possible, but is cumbersome and comes w
 
 First, enable libvirt/QEMU on the host. The essentials are `libvirtd` itself, `swtpm` (the software TPM that Windows 11 requires), SPICE USB redirection, and `virt-manager` to drive it all - plus adding your user to the `libvirtd` and `kvm` groups so you can manage VMs and open `/dev/kvm` without `sudo`:
 
-```
+```nix,name=configuration.nix
 { pkgs, ... }: {
   virtualisation.libvirtd = {
     enable = true;
@@ -122,7 +122,7 @@ Now create a standard Windows 11 guest (`virt-manager` makes this easy, you may 
 
 On AMD, in the Hyper-V block, omit `<evmcs/>` - that enlightenment is Intel-only and the VM won't start with it. A good set:
 
-```xml
+```xml,name=windows.xml
 <hyperv mode="custom">
   <relaxed state="on"/> <vapic state="on"/> <spinlocks state="on" retries="8191"/>
   <vpindex state="on"/> <runtime state="on"/> <synic state="on"/> <stimer state="on"/>
@@ -138,7 +138,7 @@ A passed-through GPU usually has no monitor attached, so [Looking Glass](https:/
 
 The transport is the `kvmfr` kernel module, which exposes `/dev/kvmfr0`:
 
-```nix
+```nix,name=configuration.nix
 boot = {
   extraModulePackages = [ config.boot.kernelPackages.kvmfr ];
   kernelModules = [ "kvmfr" ];
@@ -156,7 +156,7 @@ environment.systemPackages = [ pkgs.looking-glass-client ];
 With `runAsRoot = false`, QEMU runs as `qemu-libvirtd`, so it also needs membership in the `kvm` group.
 Because the device is passed through a custom QEMU command line, libvirt also needs explicit device-access settings:
 
-```nix
+```nix,name=configuration.nix
 users.users.qemu-libvirtd.extraGroups = [ "kvm" ];
 virtualisation.libvirtd.qemu.verbatimConfig = ''
   namespaces = []
@@ -172,7 +172,7 @@ virtualisation.libvirtd.qemu.verbatimConfig = ''
 
 Give the VM the matching `ivshmem` device via a `<qemu:commandline>` block that points `mem-path` at `/dev/kvmfr0` (this needs `xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'` on the root `<domain>` tag):
 
-```xml
+```xml,name=windows.xml
 <qemu:commandline>
   <qemu:arg value='-device'/>
   <qemu:arg value='ivshmem-plain,id=shmem0,memdev=looking-glass,bus=pcie.0,addr=0x0a'/>
@@ -186,7 +186,7 @@ Inside Windows, install the following:
 1. **NVIDIA driver** - Automatic via Windows Update.
 2. **A virtual display driver** ([MikeTheTech&#39;s VDD](https://github.com/VirtualDrivers/Virtual-Display-Driver)) - gives the desktop a head to render on. Its config (`C:\VirtualDisplayDriver\vdd_settings.xml`) can pin the virtual display to a specific GPU and define exact modes, so bind it to the passed-through GPU at your native resolution:
 
-   ```xml
+   ```xml,name=vdd_settings.xml
    <vdd_settings>
      <monitors><count>1</count></monitors>
      <gpu><friendlyname>NVIDIA GeForce RTX 4060 Laptop GPU</friendlyname></gpu>
@@ -216,7 +216,7 @@ $ cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list
 
 For a 6-vCPU guest whose host has siblings `N`/`N+8`, mapping three physical cores (2, 3, 4) and keeping cores 0–1 for the host:
 
-```xml
+```xml,name=windows.xml
 <vcpu placement='static'>6</vcpu>
 <iothreads>1</iothreads>
 <cputune>
@@ -230,7 +230,7 @@ For a 6-vCPU guest whose host has siblings `N`/`N+8`, mapping three physical cor
 
 Assign that iothread to the virtio disk so storage interrupts stay off the cores:
 
-```xml
+```xml,name=windows.xml
 <driver name='qemu' type='raw' cache='none' io='native' discard='unmap' iothread='1'/>
 ```
 
@@ -239,7 +239,7 @@ Assign that iothread to the virtio disk so storage interrupts stay off the cores
 Pinning chooses which host threads the guest uses - isolating those cores stops the host from scheduling its own work there.
 If your passthrough lives in a dedicated boot entry, scope the isolation to it so it costs nothing during normal use:
 
-```nix
+```nix,name=configuration.nix
 boot.kernelParams = [
   "isolcpus=2-4,10-12"
   "nohz_full=2-4,10-12"
@@ -252,13 +252,13 @@ boot.kernelParams = [
 Backing the guest RAM with 1 GiB hugepages reduces TLB misses and the cost of memory virtualisation (more about latency consistency than throughput).
 Reserve them at boot - and since they're held exclusively, this is another good thing to scope to the boot entry:
 
-```nix
+```nix,name=configuration.nix
 boot.kernelParams = [ "default_hugepagesz=1G" "hugepagesz=1G" "hugepages=16" ]; # 16 GiB
 ```
 
 Request them in the domain, and drop the memory balloon (it fights fixed hugepage-backed RAM):
 
-```xml
+```xml,name=windows.xml
 <memoryBacking><hugepages><page size='1048576' unit='KiB'/></hugepages></memoryBacking>
 ...
 <memballoon model='none'/>
@@ -278,7 +278,7 @@ Run the host CPU governor at `performance` (`powerManagement.cpuFreqGovernor = "
 
 [NixVirt](https://github.com/AshleyYakeley/NixVirt) manages libvirt domains from Nix and accepts an XML file directly:
 
-```nix
+```nix,name=configuration.nix
 { inputs, pkgs, ... }: {
   imports = [ inputs.nixvirt.nixosModules.default ];
   virtualisation.libvirt = {
@@ -299,7 +299,7 @@ Run the host CPU governor at `performance` (`powerManagement.cpuFreqGovernor = "
 
 If you use **impermanence** (an erase-on-boot root), the domain definition is now regenerated from Nix, so you only need to persist the actual state. Two directories matter:
 
-```nix
+```nix,name=configuration.nix
 environment.persist.directories = [
   "/var/lib/libvirt" # NVRAM, swtpm state, networks
   "/var/lib/systemd" # Host key that decrypts libvirt's secrets
@@ -321,7 +321,7 @@ $ virsh -c qemu:///system net-autostart default
 [virtiofs](https://virtio-fs.gitlab.io/) shares a host directory straight into the guest over a shared-memory transport - much faster than SMB.
 Point a `<filesystem>` device at the host path and give it a tag:
 
-```xml
+```xml,name=windows.xml
 <filesystem type='mount' accessmode='passthrough'>
   <driver type='virtiofs' queue='1024'/>
   <source dir='/data/files'/>
@@ -331,7 +331,7 @@ Point a `<filesystem>` device at the host path and give it a tag:
 
 The device needs access to guest RAM, so the memory backing must be **shared**:
 
-```xml
+```xml,name=windows.xml
 <memoryBacking>
   <hugepages><page size='1048576' unit='KiB'/></hugepages>
   <access mode='shared'/>
@@ -340,7 +340,7 @@ The device needs access to guest RAM, so the memory backing must be **shared**:
 
 Host-side, libvirt spawns the `virtiofsd` daemon - just hand it the package:
 
-```nix
+```nix,name=configuration.nix
 virtualisation.libvirtd.qemu.vhostUserPackages = [ pkgs.virtiofsd ];
 ```
 
@@ -363,7 +363,7 @@ Bus 003 Device 002: ID 3277:0018 Sonix Technology Co., Ltd. USB2.0 FHD UVC WebCa
 
 Then add a USB `<hostdev>`:
 
-```xml
+```xml,name=windows.xml
 <hostdev mode='subsystem' type='usb' managed='yes'>
   <source>
     <vendor id='0x3277'/>

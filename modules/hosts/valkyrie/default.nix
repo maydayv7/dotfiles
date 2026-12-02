@@ -74,7 +74,7 @@
     #"flatpak"
     #"wine"
     #"libvirt"
-    "hyprland"
+    "gnome"
   ];
 
   hmImports =

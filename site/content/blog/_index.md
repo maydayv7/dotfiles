@@ -10,5 +10,5 @@ blog_search = true
 feed_discovery = true
 +++
 
-- View the {{ url(path="archive", text="Archive") }}
-- View all {{ url(path="series", text="Series") }} or {{ url(path="tags", text="Tags") }}
+- View the {{ <url path="archive" text="Archive" /> }}
+- View all {{ <url path="series" text="Series" /> }} or {{ <url path="tags" text="Tags" /> }}

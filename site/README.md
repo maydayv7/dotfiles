@@ -49,12 +49,12 @@ To override the URL, run: <pre><code>nix build --impure --expr 'with (builtins.g
 - [x] [KaTeX](https://katex.org/) Support -
   - Inline : `\\( \KaTeX \\)` / `$ \KaTeX $`
   - Block-Style : `\\[ \KaTeX \\]` / `$$ \KaTeX $$`
-- Shortcodes -
-  - [x] URL : <code>{{ url(path="<b>LINK</b>", text="<b>NAME</b>") }}</code>
-  - [x] Image : <code>{{ image(src="<b>PATH</b>", alt="<i>Alternative Text</i>", position="<i>left</i>", style="<i>border-radius: 8px;</i>") }}</code>
-  - [x] Figure : Extends Image - <code>{{ figure(caption_position="<i>left</i>", caption="<b>CAPTION</b>", caption_style="<i>font-weight: bold;</i>") }}</code>
-  - [x] GitHub : Star Count - <code>{{ github(repo="<b>USER</b>/<b>NAME</b>") }}</code>
-  - [x] YouTube : Embed Video - <code>{{ youtube(id="<b>ID</b>") }}</code>
+- Content components -
+  - Link `{{ <url path="/blog" text="Blog" /> }}`
+  - Image `{{ <image src="photo.jpg" alt="Alternative text" /> }}`
+  - Figure `{{ <figure src="/photo.jpg" caption="Caption" caption_position="left" /> }}`
+  - GitHub star count `{{ <github repo="USER/REPO" /> }}`
+  - YouTube embed `{{ <youtube id="VIDEO_ID" /> }}`
 
 ## `git` Site
 

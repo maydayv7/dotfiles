@@ -18,9 +18,6 @@
     "metrics": false
   },
 
-  "ui_font_size": 16,
-  "buffer_font_size": 15,
-
   "window_decorations": "client",
   "title_bar": {
     "button_layout": "minimize,close",

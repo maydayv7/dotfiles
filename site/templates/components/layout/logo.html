@@ -1,0 +1,8 @@
+{%- component logo.logo(config) -%}
+  <a href="{{ config.extra.logo_home_link or config.base_url }}">
+    <div class="logo">
+      {{ config.extra.logo_text | default(value="logo") | safe }}
+      <div class="loading js-only" aria-hidden="true"></div>
+    </div>
+  </a>
+{%- endcomponent logo.logo -%}
