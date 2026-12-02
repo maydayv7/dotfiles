@@ -27,7 +27,6 @@ in {
     homeManager.niri.imports =
       [
         (base.home or {})
-        inputs.niri.homeModules.config
         homeManager.qt
         homeManager.gtk
       ]

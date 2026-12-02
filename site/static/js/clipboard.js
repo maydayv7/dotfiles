@@ -31,6 +31,15 @@ document.querySelectorAll("pre > code").forEach(function (codeBlock) {
   var wrapper = document.createElement("div");
   wrapper.className = "code-wrapper";
   block.parentNode.insertBefore(wrapper, block);
+  if (codeBlock.dataset.name) {
+    var toolbar = document.createElement("div");
+    toolbar.className = "code-toolbar";
+    var filename = document.createElement("span");
+    filename.textContent = codeBlock.dataset.name;
+    toolbar.append(filename, button);
+    wrapper.appendChild(toolbar);
+  } else {
+    wrapper.appendChild(button);
+  }
   wrapper.appendChild(block);
-  wrapper.appendChild(button);
 });

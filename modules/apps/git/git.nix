@@ -96,6 +96,7 @@ in {
           enableGitIntegration = true;
           options = {
             line-numbers = true;
+            navigate = true;
             theme = lib.mkDefault "Monokai Extended";
             conflictstyle = "diff3";
           };

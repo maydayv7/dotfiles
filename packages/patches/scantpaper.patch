@@ -1,0 +1,157 @@
+--- a/pkgs/by-name/sc/scantpaper/package.nix
++++ b/pkgs/by-name/sc/scantpaper/package.nix
+@@ -3,21 +3,27 @@
+   python3,
+   fetchFromGitHub,
+-  wrapGAppsHook3,
++  fetchpatch,
++  wrapGAppsHook4,
+
+   # libs
+   gobject-introspection,
+-  goocanvas_2,
+   unpaper,
+   djvulibre,
+   libtiff,
+   qpdf,
++  imagemagick,
++  jbig2enc,
++  poppler-utils,
++  ghostscript_headless,
++  xdg-utils,
+
+   # tests
++  appstream,
+   writableTmpDirAsHomeHook,
+   xvfb,
+   imagemagickBig,
+-  poppler-utils,
+-  ghostscript,
+   tesseract,
++  adwaita-icon-theme,
++  glibcLocales,
+ }:
+
+@@ -29,4 +35,9 @@
+     libtiff
+     qpdf
++    ghostscript_headless
++    imagemagick
++    jbig2enc
++    poppler-utils
++    xdg-utils
+   ];
+
+@@ -34,5 +45,5 @@
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "scantpaper";
+-  version = "3.0.11";
++  version = "4.0.5";
+   pyproject = true;
+
+@@ -41,7 +52,14 @@
+     repo = "scantpaper";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6zjIEwDHdOIAIucV4T/zY10F80nQNOgnRkA+i2n7Sng=";
++    hash = "sha256-ZJSl2W8tDu/SPfiyptt9WCqyndxJeiVk91/E16h98Zw=";
+   };
+
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/carygravel/scantpaper/commit/a23f2ba867398bac427f60bd3ca8a4c37bd67257.patch";
++      hash = "sha256-cOW1TGBpTqmP+ZrL1mEL+a4cW0rUge308FAah6lZ5wk=";
++    })
++  ];
++
+   dontWrapGApps = true;
+   preFixup = ''
+@@ -49,50 +67,58 @@
+   '';
+
+-  postPatch = ''
+-    # disable formatting check, which breaks on Black version change
+-    substituteInPlace pyproject.toml \
+-      --replace "--black" ""
+-  '';
+-
+   build-system = with python3.pkgs; [
+     setuptools
+   ];
+
+-  dependencies =
+-    (with python3.pkgs; [
+-      img2pdf
+-      ocrmypdf
+-      pycairo
+-      pygobject3
+-      sane
+-      tesserocr
+-      python-iso639
+-    ])
+-    ++ [
+-      goocanvas_2
+-    ];
++  dependencies = with python3.pkgs; [
++    img2pdf
++    ocrmypdf
++    pikepdf
++    pillow
++    pycairo
++    pygobject3
++    python-iso639
++    sane
++    tesserocr
++    typing-extensions
++  ];
+
+   nativeBuildInputs = [
+-    wrapGAppsHook3
++    wrapGAppsHook4
+     gobject-introspection
+     writableTmpDirAsHomeHook
+   ];
+
++  # Exclude upstream development tooling and pytest plugin self-tests.
++  disabledTestPaths = [
++    "dev/tests"
++    "src/scantpaper/tests/test_openspec_specs.py"
++    "src/scantpaper/tests/test_fail_on_skip.py"
++  ];
++
+   nativeCheckInputs =
+     (with python3.pkgs; [
++      polib
+       pytestCheckHook
+-      pytest-cov # segfault with pytest-cov-stub
++      pytest-cov-stub
+       pytest-mock
+       pytest-xvfb
+       pytest-timeout
++      tomli
+     ])
+     ++ [
+       xvfb
+       imagemagickBig # "big" version needed for text rendering in tests
+-      poppler-utils
+-      ghostscript
++      appstream # Provides `appstreamcli` used by `test_appstream_validate`.
+     ]
+     ++ runtimeExecDeps;
+
++  pytestFlags = [ "--fail-on-skip" ];
++
++  preInstallCheck = ''
++    export XDG_DATA_DIRS=${adwaita-icon-theme}/share:$GSETTINGS_SCHEMAS_PATH:$XDG_DATA_DIRS
++    export LOCALE_ARCHIVE=${glibcLocales}/lib/locale/locale-archive
++  '';
++
+   makeWrapperArgs = [
+     "--prefix"
+@@ -104,6 +130,6 @@
+   postInstall = ''
+     install -Dm644 \
+-      icons/hicolor/scalable/apps/scantpaper.svg \
++      src/scantpaper/icons/hicolor/scalable/apps/scantpaper.svg \
+       $out/share/icons/hicolor/scalable/apps/scantpaper.svg
+
+     install -Dm444 \

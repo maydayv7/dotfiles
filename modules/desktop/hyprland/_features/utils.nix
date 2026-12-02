@@ -3,7 +3,7 @@
   nixos = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       custom.hyprutils
-      unstable.pyprland
+      pyprland
       hyprshade
     ];
   };

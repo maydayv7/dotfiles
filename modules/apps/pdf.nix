@@ -2,11 +2,11 @@
 {
   flake.modules.homeManager.pdf = {pkgs, ...}: {
     home.packages = with pkgs; [
-      gscan2pdf
       pdfarranger
+      scantpaper
       simple-scan
       xournalpp
     ];
-    home.persist.files = [".config/gscan2pdfrc"];
+    home.persist.files = [".config/scantpaperrc"];
   };
 }

@@ -3,10 +3,11 @@ _: {
   home = {
     config,
     lib,
-    pkgs,
     ...
   }: {
-    programs.noctalia.settings = {
+    programs.noctalia.settings = let
+      hyprctl = lib.getExe' config.wayland.windowManager.hyprland.package "hyprctl";
+    in {
       # Bar
       bar.main = {
         start = ["control-center" "taskbar" "group:g1" "active_window"];
@@ -32,8 +33,8 @@ _: {
           glyph = "arrow-bar-to-down";
           tooltip = "Minimize window";
           actions = {
-            right = "exec hyprutils toggle minimized";
-            left = ''exec hyprctl dispatch 'hl.dsp.window.move({ workspace = "special:minimized", follow = false })' '';
+            right = "exec ${hyprctl} eval 'require(\"scripts.minimized\").show()'";
+            left = "exec ${hyprctl} dispatch 'hl.dsp.window.move({ workspace = \"special:minimized\", follow = false })'";
           };
         };
       };
@@ -43,9 +44,7 @@ _: {
         "maydayv7/hyprland-submap"
         "maydayv7/hyprland-layout"
       ];
-      plugin_settings = let
-        hyprctl = lib.getExe' config.wayland.windowManager.hyprland.package "hyprctl";
-      in {
+      plugin_settings = {
         "maydayv7/keyhelp".hyprctl_path = hyprctl;
         "maydayv7/hyprland-submap" = {
           hyprctl_path = hyprctl;
@@ -59,7 +58,7 @@ _: {
         };
         "maydayv7/hyprland-layout" = {
           layout_command = "${hyprctl} getoption -j general:layout";
-          float_command = "${lib.getExe pkgs.custom.hyprutils} float";
+          float_command = "${hyprctl} repl 'require(\"scripts.floatws\").enabled()'";
         };
       };
     };

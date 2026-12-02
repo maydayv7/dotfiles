@@ -59,15 +59,16 @@ _: {
         # Security
         user = "git";
         database.user = "git";
-        cookieSecure = true;
-        disableRegistration = true;
-
-        # Repository
-        inherit domain;
         appName = "Code Hosting";
-        rootUrl = "https://${domain}";
-        httpPort = 7000;
-        settings.ui.DEFAULT_THEME = "arc-green";
+        settings = {
+          session.COOKIE_SECURE = true;
+          service.DISABLE_REGISTRATION = true;
+          server = {
+            ROOT_URL = "https://${domain}";
+            HTTP_PORT = 7000;
+          };
+          ui.DEFAULT_THEME = "arc-green";
+        };
       };
 
       # NGINX Secured Reverse Proxy

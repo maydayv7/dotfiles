@@ -217,8 +217,11 @@ in {
         }
 
         (mkIf (cfg.scheme != null) {
-          programs.fuse.userAllowOther = true;
           boot.kernel.sysctl."vm.swappiness" = 10; # SWAP Behaviour
+          programs.fuse = {
+            enable = true;
+            userAllowOther = true;
+          };
 
           system.activationScripts.dotfiles = with files.path; let
             path =
@@ -261,18 +264,15 @@ in {
                 devNodes = "/dev/disk/by-partlabel/System";
               };
 
-              initrd.systemd = {
-                enable = true;
-                services.rollback = {
-                  description = "Wipe ZFS partition for Opt-In State Configuration";
-                  wantedBy = ["initrd.target"];
-                  after = ["zfs-import-fspool.service"];
-                  before = ["sysroot.mount"];
-                  path = [pkgs.zfs];
-                  unitConfig.DefaultDependencies = "no";
-                  serviceConfig.Type = "oneshot";
-                  script = rollback;
-                };
+              initrd.systemd.services.rollback = {
+                description = "Wipe ZFS partition for Opt-In State Configuration";
+                wantedBy = ["initrd.target"];
+                after = ["zfs-import-fspool.service"];
+                before = ["sysroot.mount"];
+                path = [pkgs.zfs];
+                unitConfig.DefaultDependencies = "no";
+                serviceConfig.Type = "oneshot";
+                script = rollback;
               };
             };
 

@@ -3,11 +3,7 @@
   inherit (config) util;
   inherit (config.flake) files;
 in {
-  flake.modules.homeManager.zed = {
-    config,
-    pkgs,
-    ...
-  }: {
+  flake.modules.homeManager.zed = {pkgs, ...}: {
     xdg.mimeApps = let
       mime = util.build.mime {
         code = ["dev.zed.Zed.desktop"];
@@ -30,12 +26,7 @@ in {
       installRemoteServer = true;
 
       # Settings
-      userSettings =
-        files.zed.settings
-        // (with config.stylix.fonts; {
-          "ui_font_family" = sansSerif.name;
-          "buffer_font_family" = monospace.name;
-        });
+      userSettings = files.zed.settings;
       userKeymaps = files.zed.keymap;
 
       ## Extensions

@@ -1,6 +1,6 @@
 {
   repo = "https://github.com/yayuuu/hyprland-scroll-overview";
-  rev = "cfc23b194ba9378d1606c7aa73060f6ffbe38445";
-  sha256 = "sha256-hjzhIWCmaqVtyCy2ZE1+pM3Q2BvAGuC8zQZSj1AtORA=";
+  rev = "dcdd3b502617e70fb3a9fd3b568d20440048008a";
+  sha256 = "sha256-bhZvO6hJINAWDxqS2XzmR1h5NUHkxzuNXr5IzgTG4+w=";
   skip = true;
 }

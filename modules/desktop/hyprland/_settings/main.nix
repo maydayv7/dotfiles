@@ -1,9 +1,5 @@
 ## Compositor Settings
-{
-  util,
-  files,
-  ...
-}: {
+_: {
   config,
   lib,
   osConfig ? {},
@@ -23,17 +19,11 @@
 in {
   gui._unmanaged = ["hyprland"];
   wayland.windowManager.hyprland = {
-    enable = true;
-    package = util.map.optional osConfig ["programs" "hyprland" "package"];
-    portalPackage = util.map.optional osConfig ["programs" "hyprland" "portalPackage"];
-
-    extraConfig =
-      files.hyprland.floatws
-      + # Use 'nwg-displays' to configure monitors
-      ''
-        pcall(require, "monitors")
-        pcall(require, "workspaces")
-      '';
+    # ? # Use 'nwg-displays' to configure monitors
+    extraConfig = ''
+      pcall(require, "monitors")
+      pcall(require, "workspaces")
+    '';
 
     settings = {
       # Display

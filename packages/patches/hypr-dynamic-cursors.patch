@@ -1,0 +1,16 @@
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
+@@ -8,10 +8,10 @@
+ mkHyprlandPlugin {
+   pluginName = "hypr-dynamic-cursors";
+-  version = "0-unstable-2026-07-21";
++  version = "0-unstable-2026-11-30";
+
+   src = fetchFromGitHub {
+     owner = "VirtCode";
+     repo = "hypr-dynamic-cursors";
+-    rev = "f5ba36c7622098b53bf62ddb8ddf03b914abbdf8";
+-    hash = "sha256-HKzJtEkafkWjTx35spDp6pm1oClN7vIipJ2wwU4ocNY=";
++    rev = "2749c9d2c4377a3bb8d37bb3358c7f11fb77f2d2";
++    hash = "sha256-IKmqNsXRiaG5dMMYn7+cGZdLRS5/ihnyA+57mKa/tKU=";
+   };

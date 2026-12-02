@@ -65,7 +65,7 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 | `git-hosting` ◇     | NixOS        | Gitea code hosting                 |
 | `git-runner` ◇      | NixOS        | GitHub/GitLab CI runner            |
 | `antigravity-cli` ◇ | Home Manager | Google Antigravity CLI             |
-| `antigravity`       | Home Manager | Antigravity CLI + IDE              |
+| `antigravity`       | Home Manager | Antigravity CLI + Agents Hub       |
 | `codex-cli` ◇       | Home Manager | OpenAI Codex CLI                   |
 | `codex`             | Home Manager | Codex CLI + Desktop                |
 | `claude-cli` ◇      | Home Manager | Anthropic Claude CLI               |

@@ -18,10 +18,17 @@ _: {
     # Development Shell
     devShells.website = import ./shell.nix {inherit pkgs;};
 
-    # Formatting Errors
-    treefmt.config.programs.prettier.excludes = [
-      "site/templates/macros/javascript.html"
-      "site/templates/macros/menu.html"
-    ];
+    # Formatting
+    treefmt.config = let
+      templates = ["site/templates/*.html" "site/templates/**/*.html"];
+    in {
+      programs.prettier.excludes = templates;
+      programs.djlint = {
+        enable = true;
+        includes = templates;
+        indent = 2;
+      };
+      settings.formatter.djlint.options = ["--profile=tera" "--warn"];
+    };
   };
 }

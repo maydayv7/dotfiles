@@ -38,6 +38,7 @@ external_links_no_referrer = true
 
 [markdown.highlighting]
 # Syntax Highlighting
+data_attr_position = "both"
 style = "class"
 theme = "github-dark"
 

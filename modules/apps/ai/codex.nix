@@ -12,15 +12,12 @@ in {
     home = {
       packages = [pkgs.bubblewrap];
       persist.directories = [".codex"];
-      file.".codex/config.toml" = {
-        force = true;
-        mutable = true;
-      };
     };
 
     programs.codex = {
       enable = true;
       package = pkgs.llm.codex;
+      mutableSettings = true;
       enableMcpIntegration = true;
       skills = config.ai._skills;
 

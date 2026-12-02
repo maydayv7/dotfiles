@@ -9,6 +9,7 @@ in
     pname = "gitsite-assets";
     version = "1";
     src = ../.;
+    env."SSL_CERT_FILE" = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
     nativeBuildInputs = [
       pkgs.zola
       (pkgs.python3.withPackages (ps: [ps.lxml]))

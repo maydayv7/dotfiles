@@ -28,7 +28,12 @@ in {
 
               # Compatibility
               (
-                {lib, ...}: {
+                {
+                  lib,
+                  pkgs,
+                  ...
+                }: {
+                  config.nix.package = lib.mkDefault pkgs.nixFlakes;
                   options.home.persistence = lib.mkOption {
                     type = lib.types.attrsOf lib.types.anything;
                     default = {};

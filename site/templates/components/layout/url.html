@@ -1,0 +1,9 @@
+{% component url.internal(path, text, newtab=false, trailing_slash=true) -%}
+  <a href="{{ get_url(path=path, trailing_slash=trailing_slash) }}"
+     {%- if newtab %}
+     target="_blank"
+     {%- endif %}>{{ text }}</a>
+{%- endcomponent url.internal %}
+{% component url.external(url, text, icon=true) -%}
+  <a href="{{ url }}" rel="noopener noreferrer nofollow" target="_blank">{{ text }}{%- if icon %}  {%- endif -%}</a>
+{%- endcomponent url.external %}

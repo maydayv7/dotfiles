@@ -4,48 +4,59 @@ title = "My Projects"
 [extra]
 skip-meta = true
 github = true
-+++
 
-# [Dotfiles ](https://github.com/maydayv7/dotfiles)
+[[extra.projects]]
+name = "Dotfiles"
+repo = "maydayv7/dotfiles"
+description = """
+My declarative, hermetic, reproducible, automated, extensible, multi-PC NixOS Configuration and `dotfiles`, which also contains the source code for building and deploying this very Website."""
+series = "NixOS Desktop"
 
-My declarative, hermetic, reproducible, automated, extensible, multi-PC NixOS Configuration and `dotfiles`, which also contains the source code for building and deploying this very Website.
-You can follow along with my {{ url(path="/series/nixos-desktop/", text="NixOS Desktop") }} Series.
+[[extra.projects]]
+name = "CreekUI"
+repo = "maydayv7/creek"
+description = """
+CreekUI is a lightweight, intent-driven mobile image editor designed to shift the creative workflow from manual pixel manipulation to semantic, AI-assisted design."""
+tools = ["Flutter", "Kotlin", "Python"]
 
-{{ github(repo="maydayv7/dotfiles") }}
-
-# [CreekUI ](https://github.com/maydayv7/creek)
-
-CreekUI is a lightweight, intent-driven mobile image editor designed to shift the creative workflow from manual pixel manipulation to semantic, AI-assisted design.
-
-Built with **Flutter**, **Kotlin**, **Python**
-
-{{ github(repo="maydayv7/creek") }}
-
-# [Demeter ](https://github.com/maydayv7/demeter)
-
+[[extra.projects]]
+name = "Demeter"
+repo = "maydayv7/demeter"
+description = """
 Demeter is a fully autonomous, multi-agent AI system for precision hydroponic farm management.
 It combines computer vision, reinforcement learning, LLM-based reasoning, and a physics-based digital
-twin to monitor, analyze, and act on crop environments 24/7 without human intervention.
+twin to monitor, analyze, and act on crop environments 24/7 without human intervention."""
+tools = ["LangGraph", "Azure OpenAI", "PyTorch", "FastAPI", "React", "Qdrant"]
 
-Built with **LangGraph**, **Azure OpenAI**, **PyTorch**, **FastAPI**, **React**, **Qdrant**
-
-{{ github(repo="maydayv7/demeter") }}
-
-# [Matiru ](https://github.com/maydayv7/matiru)
-
+[[extra.projects]]
+name = "Matiru"
+repo = "maydayv7/matiru"
+description = """
 Matiru is a blockchain-powered agriculture supply chain platform that records every stage of the produce lifecycle - from the farmer to the consumer.
-It ensures transparency in pricing, quality, and origin, empowering all stakeholders and building consumer trust.
+It ensures transparency in pricing, quality, and origin, empowering all stakeholders and building consumer trust."""
+tools = ["React Native", "NodeJS", "Hyperledger Fabric"]
 
-Built with: **React Native**, **NodeJS**, **Hyperledger Fabric**
-
-{{ github(repo="maydayv7/matiru") }}
-
-# [XIIRegexBuilder ](https://github.com/maydayv7/xiiregexbuilder)
-
+[[extra.projects]]
+name = "XIIRegexBuilder"
+repo = "maydayv7/xiiregexbuilder"
+description = """
 XIIRegexBuilder is an FPGA-accelerated regular expression matching engine that compiles regex patterns into parallel, one-hot encoded hardware FSMs to parse streaming text
 at line-rate.
-It features a custom 32-bit soft-processor core designed specifically for NFA traversal, enabling dynamic runtime regex updates without requiring FPGA re-synthesis.
+It features a custom 32-bit soft-processor core designed specifically for NFA traversal, enabling dynamic runtime regex updates without requiring FPGA re-synthesis."""
+tools = ["Verilog", "C++", "Python"]
++++
 
-Built with **Verilog**, **C++**, **Python**
+{% for project in page.extra.projects %}
 
-{{ github(repo="maydayv7/xiiregexbuilder") }}
+# [{{ project.name }} ](https://github.com/{{ project.repo }})
+
+{{ project.description }}{% if project.series %}
+You can follow along with my <a href="{{ get_taxonomy_url(kind="series", term=project.series) }}">{{ project.series }}</a> Series.{% endif %}
+
+{% if project.tools %}
+Built with **{{ project.tools | join(sep="**, **") }}**
+{% endif %}
+
+{{ <github repo={project.repo} /> }}
+
+{% endfor %}

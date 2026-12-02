@@ -1,0 +1,3 @@
+{% component url(path, text, trail_slash=false) -%}
+  <a href="{{ get_url(path=path, trailing_slash=trail_slash) }}">{{ text }}</a>
+{%- endcomponent url %}

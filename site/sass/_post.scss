@@ -134,6 +134,27 @@ blockquote {
   }
 }
 
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--accent);
+  font-size: 0.85em;
+
+  .copy {
+    position: static;
+    opacity: 1;
+    flex-shrink: 0;
+  }
+
+  + pre {
+    margin-top: 0;
+  }
+}
+
 .post {
   text-align: left;
   min-width: 0;

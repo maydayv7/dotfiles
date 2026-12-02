@@ -50,7 +50,6 @@ in {
         home-manager = {
           useGlobalPkgs = true;
           useUserPackages = true;
-          backupFileExtension = "bak";
           extraSpecialArgs = {inherit inputs;};
 
           # Default Modules
@@ -58,12 +57,8 @@ in {
         };
 
         # XDG directories
-        environment.sessionVariables = {
-          "XDG_CACHE_HOME" = "$HOME/.cache";
-          "XDG_CONFIG_HOME" = "$HOME/.config";
-          "XDG_DATA_HOME" = "$HOME/.local/share";
-          "XDG_BIN_HOME" = "$HOME/.local/bin";
-        };
+        xdg.directories.enable = true;
+        environment.sessionVariables."XDG_BIN_HOME" = "$HOME/.local/bin";
       };
     };
 
@@ -152,10 +147,9 @@ in {
       };
 
       config = {
-        xdg.enable = true;
-
-        # Update News
         news.display = "show";
+        xdg.enable = true;
+        home.backupFileExtension = "bak";
 
         # User Services
         systemd.user = {

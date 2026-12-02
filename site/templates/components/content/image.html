@@ -1,0 +1,12 @@
+{% component image(src, @page=None, @section=None, class="center", static=false, ...attrs) -%}
+  {% if src is starting_with(pat="@/") or src is starting_with(pat="/") or "://" in src -%}
+    {% set path = src -%}
+  {% elif static -%}
+    {% set path = "/" ~ src -%}
+  {% elif page?.colocated_path or section?.colocated_path -%}
+    {% set path = "@/" ~ (page?.colocated_path or section.colocated_path) ~ src -%}
+  {% else -%}
+    {% set path = (page?.path or section.path) ~ src -%}
+  {% endif -%}
+  {{ <figure src={path} position={class} {...attrs} /> }}
+{%- endcomponent image %}

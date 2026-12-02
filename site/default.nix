@@ -8,6 +8,7 @@ pkgs.stdenvNoCC.mkDerivation {
   version = "stable";
   src = ./.;
 
+  env."SSL_CERT_FILE" = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
   nativeBuildInputs = [
     pkgs.zola
     (pkgs.python3.withPackages (python: [python.fonttools python.brotli]))

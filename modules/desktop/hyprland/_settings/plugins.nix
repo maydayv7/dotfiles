@@ -56,10 +56,15 @@ in {
           layout = "vertical",
           wallpaper = 2,
           blur = ${luaBool fancy},
-          shadow = { enabled = ${luaBool fancy} },
+          shadow = {
+            enabled = ${luaBool fancy},
+            color = "rgba(000000cc)",
+            range = 10,
+            render_power = 2,
+          },
         } } })
 
-        hl.plugin.scrolloverview.gesture({ fingers = 4, direction = "up" })
+        hl.plugin.scrolloverview.gesture({ fingers = 4, direction = "vertical" })
       end
     '';
   };

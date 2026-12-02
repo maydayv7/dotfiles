@@ -44,10 +44,17 @@ _: {lib, ...}: let
 
   # Layout-specific binds
   layout = msg: ''hl.dsp.layout("${msg}")'';
-  layoutAware = scroll: fallback: ''function() if hl.get_config("general.layout") == "scrolling" then hl.dispatch(${scroll}) else hl.dispatch(${fallback}) end end'';
-  toggleLayout = ''function() if hl.get_config("general.layout") == "scrolling" then hl.config({ general = { layout = "dwindle" } }); hl.dispatch(hl.dsp.event("layout:dwindle")) else hl.config({ general = { layout = "scrolling" } }); hl.dispatch(hl.dsp.event("layout:scrolling")) end end'';
+  layoutAware = scroll: fallback: "layouts.whenScrolling(${scroll}, ${fallback})";
 in {
   wayland.windowManager.hyprland = {
+    settings = {
+      floatws._var = lua.inline ''require("scripts.floatws")'';
+      minimized._var = lua.inline ''require("scripts.minimized")'';
+      layouts._var = lua.inline ''require("scripts.layout")'';
+      toggleTouchpad._var = lua.inline ''require("scripts.touchpad")'';
+      zoom._var = lua.inline ''require("scripts.zoom")'';
+    };
+
     ## Keybindings
     settings.bind =
       [
@@ -63,7 +70,7 @@ in {
         (bind (combo [mod] "E") ''hl.dsp.window.fullscreen({ mode = "maximized" })'')
         (bind (combo [mod] "P") "hl.dsp.window.pin()")
         (bind (combo [mod] "Space") (layoutAware (layout "consume_or_expel next") ''hl.dsp.layout("togglesplit")''))
-        (bind (combo [mod] "BackSpace") toggleLayout)
+        (bind (combo [mod] "BackSpace") "layouts.toggle")
         (bind (combo [mod "SHIFT"] "S") "hl.dsp.window.toggle_swallow()")
 
         # Window Focus
@@ -98,7 +105,7 @@ in {
 
         # Floating Mode
         (bind (combo [mod] "semicolon") ''hl.dsp.window.float({ action = "toggle" })'')
-        (bind (combo [mod] "apostrophe") "function() toggleFloatingWorkspace() end")
+        (bind (combo [mod] "apostrophe") "floatws.toggle")
 
         # Cycle Workspaces
         (bind (combo [mod] "comma") ''hs.dsp.focus({ workspace = "m-1" })'')
@@ -124,28 +131,25 @@ in {
         (bind (combo [mod "SHIFT" "ALT"] "comma") ''hl.dsp.window.move({ monitor = "-1" })'')
         (bind (combo [mod "SHIFT" "ALT"] "period") ''hl.dsp.window.move({ monitor = "+1" })'')
 
-        # Screen Lock
-        (bind (combo [mod] "L") (exec "noctalia msg session lock"))
-
         # Window Minimization
         (bind (combo ["ALT"] "Q") ''hl.dsp.window.move({ workspace = "special:minimized", follow = false })'')
-        (bind (combo ["ALT" "SHIFT"] "Q") (exec "hyprutils toggle minimized"))
+        (bind (combo ["ALT" "SHIFT"] "Q") "minimized.show")
+
+        # Overview
+        (bind (combo [mod] "grave") (seq [(overview "toggle")]))
+
+        # Submaps
+        (bind (combo [mod "SHIFT"] "Escape") ''hl.dsp.submap("inhibit")'')
+        (bind (combo [mod] "R") ''hl.dsp.submap("resize")'')
+        (bind (combo [mod] "M") ''hl.dsp.submap("move")'')
 
         # Screenshot
         (bind (combo [] "Print") (exec "noctalia msg screenshot-region"))
         (bind (combo ["SHIFT"] "Print") (exec "noctalia msg screenshot-fullscreen pick"))
         (bind (combo ["CTRL"] "Print") (exec "noctalia msg screenshot-window"))
 
-        # Overview
-        (bind (combo [mod] "grave") (seq [
-          (overview "toggle")
-          (call ''hl.dsp.submap("scrolloverview")'')
-        ]))
-
-        # Submaps
-        (bind (combo [mod "SHIFT"] "Escape") ''hl.dsp.submap("inhibit")'')
-        (bind (combo [mod] "R") ''hl.dsp.submap("resize")'')
-        (bind (combo [mod] "M") ''hl.dsp.submap("move")'')
+        # Screen Lock
+        (bind (combo [mod] "L") (exec "noctalia msg session lock"))
       ]
       ++
       # Workspaces
@@ -179,7 +183,7 @@ in {
         (bindOpts (combo [] "XF86KbdBrightnessDown") (exec "noctalia msg keyboard-backlight-down") locked)
 
         # Touchpad
-        (bindOpts (combo [] "XF86TouchpadToggle") (exec "hyprutils toggle touchpad") locked)
+        (bindOpts (combo [] "XF86TouchpadToggle") "toggleTouchpad" locked)
 
         # Laptop Lid
         (bindOpts (combo [] "switch:on:Lid Switch") (exec "noctalia msg session lock") locked)
@@ -193,9 +197,9 @@ in {
         (bindOpts (combo [] "XF86MonBrightnessDown") (exec "noctalia msg brightness-down") lockedRepeat)
 
         # Magnifier
-        (bindOpts (combo [mod] "equal") (exec "hyprutils magnify ++0.5") lockedRepeat)
-        (bindOpts (combo [mod] "minus") (exec "hyprutils magnify --0.5") lockedRepeat)
-        (bindOpts (combo [mod "SHIFT"] "minus") (exec "hyprutils magnify") lockedRepeat)
+        (bindOpts (combo [mod] "equal") "function() zoom(0.5) end" lockedRepeat)
+        (bindOpts (combo [mod] "minus") "function() zoom(-0.5) end" lockedRepeat)
+        (bindOpts (combo [mod "SHIFT"] "minus") "zoom" lockedRepeat)
       ];
 
     ## Submaps
@@ -204,7 +208,7 @@ in {
       inhibit.settings.bind = [(bind (combo [mod "SHIFT"] "Escape") ''hl.dsp.submap("reset")'')];
 
       # Workspace Overview
-      scrolloverview.settings.bind =
+      overview.settings.bind =
         [
           (bind (combo [] "left") (seq [(soNav "l")]))
           (bind (combo [] "right") (seq [(soNav "r")]))

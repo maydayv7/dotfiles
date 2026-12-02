@@ -9,10 +9,14 @@
     pname = "betterbird-unwrapped";
     inherit version;
 
-    src = pkgs.fetchurl {
-      url = "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-${version}.en-US.linux-x86_64.tar.xz";
-      inherit (metadata) sha256;
-    };
+    src = let
+      archive = "https://www.betterbird.eu/downloads/LinuxArchive";
+      filename = "betterbird-${version}.en-US.linux-x86_64.tar.xz";
+    in
+      pkgs.fetchurl {
+        urls = ["${archive}/${filename}" "${archive}/Previous/${filename}"];
+        inherit (metadata) sha256;
+      };
 
     buildInputs = with pkgs; [alsa-lib gtk3];
     nativeBuildInputs = with pkgs; [

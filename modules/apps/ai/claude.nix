@@ -23,6 +23,7 @@ in {
       programs.claude-code = {
         enable = true;
         package = pkgs.llm.claude-code;
+        mutableSettings = true;
         enableMcpIntegration = true;
         skills = config.ai._skills;
 

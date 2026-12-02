@@ -9,7 +9,6 @@ pkgs: let
     (androidEnv.composeAndroidPackages {
       cmdLineToolsVersion = "8.0";
       toolsVersion = "26.1.1";
-      platformToolsVersion = "35.0.2";
       buildToolsVersions = [buildTools];
       includeEmulator = false;
       platformVersions = ["35"];

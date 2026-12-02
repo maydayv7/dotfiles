@@ -1,6 +1,7 @@
 +++
 title = "Test"
 description = "Test Page"
+hidden = true
 
 [extra]
 ToC = true
@@ -12,7 +13,7 @@ Here's a general demo of how things look! [^1]
 
 Written in [**Markdown**](https://www.markdownguide.org/), rendered using Zola's `pulldown-cmark` parser
 
-- View the {{ url(path="sitemap.xml", text="Site Map", trail_slash=false) }}
+- View the {{ <url path="sitemap.xml" text="Site Map" trail_slash={false} /> }}
 
 # Content
 
@@ -28,7 +29,7 @@ Features built-in Syntax Highlighting ~~styled by CSS~~
 
 **Multi-line** Code:
 
-```rs
+```rs,name=example.rs
 fn foo(arg: String) -> Result<u32, Io::Error> {
   println!("Nice!"); // LGTM
   if 1 != 0 {
@@ -107,17 +108,17 @@ I'm not a fool to be fooled by a fool, you fool ;)
 
 # Media
 
-Supports wide range of Multi-Media using [_shortcodes_](https://www.getzola.org/documentation/)
+Supports wide range of Multi-Media using [_components_](https://www.getzola.org/documentation/)
 
 ## Image
 
-{{ figure(src="https://picsum.photos/700", alt="Random", width=700, height=700, style="border-style: inset; border-radius: 5px;", caption="Random Image", caption_style="font-weight: bold;") }}
+{{ <figure src="https://picsum.photos/700" alt="Random" width={700} height={700} style="border-style: inset; border-radius: 5px;" caption="Random Image" caption_style="font-weight: bold;" /> }}
 
 ## Video
 
 Here's a sample video played using **_YouTube_** ©
 
-{{ youtube(id="C0DPdy98e4c") }}
+{{ <youtube id="C0DPdy98e4c" /> }}
 
 # Headers
 

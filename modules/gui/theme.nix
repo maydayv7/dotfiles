@@ -46,6 +46,7 @@ in {
   flake.modules = {
     nixos.theme-cli = {
       imports = [inputs.stylix.nixosModules.stylix cli];
+      home-manager.sharedModules = [{stylix.overlays.enable = false;}];
       stylix = {
         autoEnable = false;
         homeManagerIntegration.autoImport = false;
@@ -62,10 +63,8 @@ in {
       stylix = {
         autoEnable = true;
         targets =
-          lib.mapAttrs (name: _: {
-            enable = lib.mkDefault (config.programs.${name}.enable or false);
-          })
-          options.stylix.targets;
+          lib.mapAttrs (name: _: {enable = lib.mkDefault (config.programs.${name}.enable or false);})
+          (lib.filterAttrs (_: target: (target.enable.type.name or null) == "bool") options.stylix.targets);
       };
     };
 
@@ -123,7 +122,7 @@ in {
           stl.cursor.package
         ];
 
-        programs.gnupg.agent.pinentryPackage = pkgs.pinentry-gtk2;
+        programs.gnupg.agent.pinentryPackage = pkgs.pinentry-egui;
       };
     };
 
