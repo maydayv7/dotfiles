@@ -85,21 +85,22 @@
         };
 
         bind = {
-          rw = [
-            (sloth.mkdir (sloth.concat' sloth.xdgConfigHome "/mozilla/firefox"))
-            (sloth.mkdir (sloth.concat' sloth.xdgCacheHome "/mozilla"))
-            sloth.xdgDownloadDir
-
-            (sloth.concat' sloth.runtimeDir "/at-spi/bus")
+          rw =
             [
-              (sloth.concat' sloth.runtimeDir "/doc/by-app/${appId}")
-              (sloth.concat' sloth.runtimeDir "/doc")
-            ]
-            (sloth.concat' sloth.runtimeDir "/gvfsd")
-            (sloth.concat' sloth.xdgCacheHome "/fontconfig")
+              (sloth.mkdir (sloth.concat' sloth.xdgConfigHome "/mozilla/firefox"))
+              (sloth.mkdir (sloth.concat' sloth.xdgCacheHome "/mozilla"))
+              sloth.xdgDownloadDir
 
-            (sloth.concat' sloth.runtimeDir "/app/org.keepassxc.KeePassXC")
-          ];
+              (sloth.concat' sloth.runtimeDir "/at-spi/bus")
+              [
+                (sloth.concat' sloth.runtimeDir "/doc/by-app/${appId}")
+                (sloth.concat' sloth.runtimeDir "/doc")
+              ]
+              (sloth.concat' sloth.runtimeDir "/gvfsd")
+              (sloth.concat' sloth.xdgCacheHome "/fontconfig")
+            ]
+            ++ lib.optional config.programs.keepassxc.enable
+            (sloth.mkdir (sloth.concat' sloth.runtimeDir "/app/org.keepassxc.KeePassXC"));
 
           ro = [
             "/sys/bus/pci"

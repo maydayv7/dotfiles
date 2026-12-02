@@ -1,5 +1,9 @@
 ## 2026
 
+### December
+
+- Upgrade to NixOS 26.11
+
 ### November
 
 - Hyprland Floating mode

@@ -2,11 +2,10 @@
 _: {
   flake.modules = {
     nixos.mouse = _: {
-      hardware.logitech.wireless = {
-        enable = true;
-        enableGraphical = true;
-      };
+      programs.solaar.enable = true;
+      hardware.logitech.wireless.enable = true;
     };
+
     homeManager.mouse = _: {
       home.persist.directories = [".config/solaar"];
     };

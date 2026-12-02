@@ -13,13 +13,7 @@
     # Usage #
       help                           - Show this information
       gamemode                       - Toggle Game Mode
-      magnify [level]                - Adjust magnification
-      float                          - Floating Mode status
-      toggle 
-        minimized                    - Show minimized windows
-        monitor 'name'               - Toggle specified Monitor
-        shader                       - Toggle Compositor Shader
-        touchpad                     - Toggle touchpad
+      shader                         - Toggle Compositor Shader
   '';
 in
   recursiveUpdate
@@ -37,11 +31,9 @@ in
       name = "hyprutils";
       runtimeInputs = with pkgs; [
         coreutils
-        gnugrep
         zenity
         hyprshade
         hyprland
-        jq
       ];
 
       text = ''
@@ -75,85 +67,20 @@ in
             elif pypr gamemode
             then
               temp hyprutils-gamemode 1
-              hyprctl keyword plugin:dynamic_cursors:enabled false
+              hyprctl eval 'hl.config({ cursor = { zoom_factor = 1 }, plugin = { dynamic_cursors = { enabled = false } } })'
               hyprshade off
-              pypr zoom 0
             fi
           ;;
-          "magnify")
+          "shader")
             if game_mode_active
             then
-              hyprnotify 0 "Magnification disabled in Game Mode"
-            elif [ -n "$2" ]
-            then
-              pypr zoom "$2"
+              hyprnotify 0 "Shaders disabled in Game Mode"
             else
-              pypr zoom 0
+              hyprshade off
+              mapfile SHADERS < <(hyprshade ls)
+              SHADER=$(zenity --list --title="Compositor Shader Toggle" --width=500 --height=400 --column="Shaders" "''${SHADERS[@]}" | sed "s/^[ \t]*//")
+              hyprshade on "$SHADER" && hyprctl seterror ""
             fi
-          ;;
-          "float")
-            [[ $# -eq 1 ]] || fail "Unexpected Option 'float $2'"
-            key=$(hyprctl -j monitors | jq -er '.[] | select(.focused) |
-              (if .specialWorkspace.id != 0 then .specialWorkspace else .activeWorkspace end) |
-              (if .id > 0 then (.id | tostring) else .name end) | @uri') || exit 1
-            if [[ -f "$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/float-workspace-$key" ]]
-            then
-              echo true
-            else
-              echo false
-            fi
-          ;;
-          "toggle")
-            case "$2" in
-            "minimized")
-              if hyprctl workspaces | grep "special:minimized"
-              then
-                hyprctl dispatch 'hl.dsp.focus({ workspace = "special:minimized" })'
-                hyprctl dispatch 'hl.dsp.submap("minimized")'
-              else
-                hyprnotify 1 "No minimized windows present"
-              fi
-            ;;
-            "monitor")
-              if [ -z "$3" ]
-              then
-                fail "Expected monitor name"
-              fi
-
-              if hyprctl monitors | grep "Monitor $3"
-              then
-                hyprctl eval 'hl.monitor({ output = "'"$3"'", disabled = true })'
-              else
-                hyprctl eval 'hl.monitor({ output = "'"$3"'", mode = "preferred", position = "auto", scale = 1 })'
-              fi
-            ;;
-            "shader")
-              if game_mode_active
-              then
-                hyprnotify 0 "Shaders disabled in Game Mode"
-              else
-                hyprshade off
-                mapfile SHADERS < <(hyprshade ls)
-                SHADER=$(zenity --list --title="Compositor Shader Toggle" --width=500 --height=400 --column="Shaders" "''${SHADERS[@]}" | sed "s/^[ \t]*//")
-                hyprshade on "$SHADER" && hyprctl seterror ""
-              fi
-            ;;
-            "touchpad")
-              touchpad=$(hyprctl devices | grep touchpad | xargs)
-              hyprctl eval '
-                if __touchpad_enabled == nil then __touchpad_enabled = true end
-                __touchpad_enabled = not __touchpad_enabled
-                hl.device({ name = "'"$touchpad"'", enabled = __touchpad_enabled })
-                hl.notification.create({
-                  text = "  Touchpad " .. (__touchpad_enabled and "Enabled" or "Disabled") .. "  ",
-                  duration = 1500,
-                  icon = 1,
-                })
-              '
-            ;;
-            "") fail "Expected an Option" ;;
-            *) fail "Unexpected Option 'toggle $2'" ;;
-            esac
           ;;
           *) fail "Unexpected Option '$1'" ;;
         esac

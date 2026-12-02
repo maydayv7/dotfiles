@@ -6751,7 +6751,7 @@
       function xr(t) {
         var e = [];
         t.consumeSpaces();
-        for (var r = t.fetch().text; "\\hline" === r || "\\hdashline" === r; )
+        for (var r = t.fetch().text; "\\hline" === r || "\\hdashline" === r;)
           (t.consume(),
             e.push("\\hdashline" === r),
             t.consumeSpaces(),
@@ -6775,7 +6775,7 @@
           c = [m],
           u = [],
           p = [];
-        for (p.push(xr(t)); ; ) {
+        for (p.push(xr(t)); ;) {
           var d = t.parseExpression(!1, "\\cr");
           (t.gullet.endGroup(),
             t.gullet.beginGroup(),
@@ -6875,7 +6875,7 @@
             I = t.cols || [],
             O = [];
           for (a = 0, q = 0; a < s || q < I.length; ++a, ++q) {
-            for (var R = I[q] || {}, E = !0; "separator" === R.type; ) {
+            for (var R = I[q] || {}, E = !0; "separator" === R.type;) {
               if (
                 (E ||
                   (((C = Dt.makeSpan(["arraycolsep"], [])).style.width =
@@ -9759,7 +9759,7 @@
         if (e) {
           if (null == (a = da[r.text]) || a >= e)
             throw new o("Invalid base-" + e + " digit " + r.text);
-          for (var n; null != (n = da[t.future().text]) && n < e; )
+          for (var n; null != (n = da[t.future().text]) && n < e;)
             ((a *= e), (a += n), t.popToken());
         }
         return "\\@char{" + a + "}";
@@ -10436,7 +10436,7 @@
                 this.consumeSpaces();
                 var a = this.popToken();
                 if ("{" === a.text) {
-                  for (var n = [], i = 1; 0 !== i; ) {
+                  for (var n = [], i = 1; 0 !== i;) {
                     var s = this.popToken();
                     if ((n.push(s), "{" === s.text)) ++i;
                     else if ("}" === s.text) --i;
@@ -10516,7 +10516,7 @@
             (e.expandTokens = function (t) {
               var e = [],
                 r = this.stack.length;
-              for (this.pushTokens(t); this.stack.length > r; ) {
+              for (this.pushTokens(t); this.stack.length > r;) {
                 var a = this.expandOnce(!0);
                 a instanceof n &&
                   (a.treatAsRelax && ((a.noexpand = !1), (a.treatAsRelax = !1)),
@@ -10955,7 +10955,7 @@
               );
             }),
             (e.parseExpression = function (e, r) {
-              for (var a = []; ; ) {
+              for (var a = []; ;) {
                 "math" === this.mode && this.consumeSpaces();
                 var n = this.fetch();
                 if (-1 !== t.endOfExpression.indexOf(n.text)) break;
@@ -11066,7 +11066,7 @@
                   if (e) throw new o("Double superscript", n);
                   var l = { type: "textord", mode: this.mode, text: "\\prime" },
                     h = [l];
-                  for (this.consume(); "'" === this.fetch().text; )
+                  for (this.consume(); "'" === this.fetch().text;)
                     (h.push(l), this.consume());
                   ("^" === this.fetch().text &&
                     h.push(this.handleSupSubscript("superscript")),
@@ -11173,7 +11173,7 @@
               }
             }),
             (e.consumeSpaces = function () {
-              for (; " " === this.fetch().text; ) this.consume();
+              for (; " " === this.fetch().text;) this.consume();
             }),
             (e.parseStringGroup = function (t, e, r) {
               var a = e ? "[" : "{",

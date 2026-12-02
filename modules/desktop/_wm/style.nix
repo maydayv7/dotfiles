@@ -50,17 +50,14 @@ in {
       catppuccin =
         {
           enable = true;
+          autoEnable = true;
           accent = "blue";
           flavor = "macchiato";
           hyprland.enable = false;
+          obsidian.enable = false;
           gtk.icon.enable = false;
           firefox.force = true;
           kvantum.enable = false;
-
-          # ! # Temporary override
-          sources.vscode = (import inputs.catppuccin {inherit pkgs;}).packages.vscode.override {
-            pnpm_10 = pkgs.pnpm_10_latest;
-          };
         }
         // genAttrs except (_: {enable = false;});
 

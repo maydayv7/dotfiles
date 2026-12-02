@@ -1,36 +1,13 @@
 ## Google Antigravity ##
 {config, ...}: let
-  inherit (config.flake) files modules;
+  inherit (config.flake) modules;
 in {
-  flake.modules.homeManager.antigravity = {
-    config,
-    lib,
-    pkgs,
-    osConfig ? {},
-    ...
-  }: let
-    font = config.stylix.fonts.monospace.name;
-    isGnome = osConfig.services.desktopManager.gnome.enable or false;
-  in {
-    imports = [
-      modules.homeManager.antigravity-cli
-      (import ../vscode/_mutable.nix {
-        program = "antigravity";
-        configDir = "Antigravity";
-      })
-    ];
-
-    # IDE
-    programs.antigravity = {
-      enable = true;
-      package = pkgs.antigravity;
-      profiles.default = import ../vscode/_profile.nix {
-        inherit lib pkgs files font isGnome;
-        terminal = config.home.sessionVariables."TERMINAL" or "";
-      };
+  flake.modules.homeManager.antigravity = {pkgs, ...}: {
+    imports = [modules.homeManager.antigravity-cli];
+    home = {
+      packages = [pkgs.antigravity-hub];
+      persist.directories = [".config/Antigravity"];
     };
-
-    home.persist.directories = [".config/Antigravity"];
   };
 
   flake.modules.homeManager.antigravity-cli = {
@@ -41,9 +18,11 @@ in {
     imports = [./_common.nix];
 
     # CLI
+    home.persist.directories = [".antigravity" ".gemini"];
     programs.antigravity-cli = {
       enable = true;
       package = pkgs.llm.antigravity-cli;
+      mutableSettings = true;
       enableMcpIntegration = true;
       skills = config.ai._skills;
       settings.altScreenMode = "always";
@@ -51,11 +30,6 @@ in {
         deny = ["command(rm -rf)"];
         ask = ["command(*)"];
       };
-    };
-
-    home = {
-      file.".gemini/antigravity-cli/settings.json".force = true;
-      persist.directories = [".antigravity" ".gemini"];
     };
   };
 }

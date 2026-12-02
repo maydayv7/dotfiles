@@ -72,7 +72,7 @@
       var n = r(0),
         o = r.n(n),
         a = function (e, t, r) {
-          for (var n = r, o = 0, a = e.length; n < t.length; ) {
+          for (var n = r, o = 0, a = e.length; n < t.length;) {
             var i = t[n];
             if (o <= 0 && t.slice(n, n + a) === e) return n;
             ("\\" === i ? n++ : "{" === i ? o++ : "}" === i && o--, n++);

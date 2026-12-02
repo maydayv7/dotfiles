@@ -1,7 +1,6 @@
 ## Login Greeter
-{inputs ? null, ...}: {
+_: {
   nixos = {config, ...}: {
-    imports = [inputs.noctalia-greeter.nixosModules.default];
     environment.persist.directories = ["/var/lib/noctalia-greeter"];
     services.displayManager.noctalia-greeter = {
       enable = true;

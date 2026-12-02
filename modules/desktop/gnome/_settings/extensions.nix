@@ -44,7 +44,7 @@
       }
       {
         package = solaar-extension;
-        disable = !osConfig.hardware.logitech.wireless.enableGraphical or false;
+        disable = !osConfig.programs.solaar.enable or false;
       }
       {
         package = syncthing-indicator;
@@ -113,7 +113,7 @@
         settings.show-icon-only-when-active = true;
       }
       {
-        package = lock-keys;
+        package = lock-keys-2;
         name = "lockkeys";
         settings.always-show-icon = false;
       }
@@ -282,7 +282,7 @@
         };
       }
       {
-        package = window-gestures;
+        package = window-gestures-revived;
         name = "windowgestures";
         settings = {
           fn-fullscreen = true;
@@ -300,21 +300,6 @@
           taphold-move = true;
           three-finger = false;
           use-active-window = true;
-        };
-      }
-      {
-        package = workspace-switcher-manager;
-        settings = {
-          active-show-win-title = false;
-          active-show-ws-name = true;
-          inactive-show-ws-name = true;
-          modifiers-hide-popup = true;
-          monitor = 0;
-          popup-mode = 0;
-          popup-opacity = 100;
-          vertical = 5;
-          ws-ignore-last = false;
-          ws-wraparound = true;
         };
       }
       {
@@ -472,10 +457,10 @@
           ws-preview-scale = 100;
           ws-sw-popup-h-position = 50;
           ws-sw-popup-mode = 0;
-          ws-sw-popup-v-position = 50;
+          ws-sw-popup-v-position = 5;
           ws-switcher-ignore-last = false;
           ws-switcher-mode = 0;
-          ws-switcher-wraparound = false;
+          ws-switcher-wraparound = true;
           ws-thumbnail-scale = 10;
           ws-thumbnail-scale-appgrid = 20;
           ws-thumbnails-full = false;

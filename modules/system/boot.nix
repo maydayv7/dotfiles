@@ -38,10 +38,8 @@
         {
           boot = {
             tmp.cleanOnBoot = true;
-
-            # Debug
             consoleLogLevel = 3;
-            initrd.verbose = false;
+
             # Plymouth
             plymouth.enable = true;
             kernelParams = [
@@ -64,7 +62,7 @@
           specialisation.recovery.configuration = {
             system.nixos.label = "special.recovery";
             boot = {
-              initrd.verbose = mkForce true;
+              kernelParams = lib.mkAfter ["rd.systemd.show_status=true"];
               plymouth.enable = mkForce false;
             };
           };
@@ -89,6 +87,7 @@
             enable = mkForce true;
             editor = false;
             configurationLimit = 15;
+            bootCounting.enable = true;
           };
         })
 

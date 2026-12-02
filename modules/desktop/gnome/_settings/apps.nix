@@ -145,7 +145,7 @@ with lib.hm.gvariant; {
         "draw.desktop"
         "impress.desktop"
         "math.desktop"
-        "net.sourceforge.gscan2pdf.desktop"
+        "org.scantpaper.desktop"
         "onlyoffice-desktopeditors.desktop"
         "startcenter.desktop"
         "virt-manager.desktop"

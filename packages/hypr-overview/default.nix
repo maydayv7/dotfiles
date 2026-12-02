@@ -15,11 +15,11 @@ in
       inherit (metadata) rev sha256;
     };
 
-    buildInputs = [pkgs.expat pkgs.lua5_4];
+    buildInputs = [pkgs.expat pkgs.lua5_5];
     enableParallelBuilding = true;
     buildPhase = ''
       runHook preBuild
-      make all
+      make all LUA_PKG=lua5.5
       runHook postBuild
     '';
 

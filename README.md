@@ -4,7 +4,7 @@
   <img alt="Banner" src="./files/images/banner-dark.png">
 </picture>
 
-[![NixOS](https://shieldcn.dev/badge/NixOS-26.05-99ccff.svg?logo=nixos&logoColor=white)](https://nixos.org)
+[![NixOS](https://shieldcn.dev/badge/NixOS-26.11-99ccff.svg?logo=nixos&logoColor=white)](https://nixos.org)
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.shieldcn.dev/github/license/maydayv7/dotfiles.svg?variant=ghost&size=sm&mode=dark&font=jetbrains-mono">
 <img alt="License" src="https://www.shieldcn.dev/github/license/maydayv7/dotfiles.svg?variant=ghost&size=sm&mode=light&font=jetbrains-mono">
 </picture>

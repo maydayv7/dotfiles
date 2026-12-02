@@ -1,115 +1,99 @@
 ## Compositor Binds
-_: {config, ...}: {
-  programs.niri.settings = {
-    input.power-key-handling.enable = false;
-    binds = with config.lib.niri.actions; let
-      sh = spawn "sh" "-c";
+_: {lib, ...}: {
+  wayland.windowManager.niri.settings = {
+    input.disable-power-key-handling = true;
+    binds = let
+      sh = command: ["sh" "-c" command];
     in
       {
         # Compositor
-        "Alt+F4".action = close-window;
-        "Super+Q".action = close-window;
-        "Super+C".action = center-window;
-        "Super+E".action = maximize-window-to-edges;
-        "Super+Shift+E".action = fullscreen-window;
-        "Super+bracketright".action = set-column-width "+10%";
-        "Super+bracketleft".action = switch-preset-column-width;
-        "Super+equal".action = maximize-column;
-        "Super+minus".action = switch-preset-window-height;
-        "Super+semicolon".action = toggle-window-floating;
-        "Super+apostrophe".action = switch-focus-between-floating-and-tiling;
-        "Super+Shift+Tab".action = toggle-column-tabbed-display;
+        "Alt+F4".close-window = {};
+        "Super+Q".close-window = {};
+        "Super+C".center-window = {};
+        "Super+E".maximize-window-to-edges = {};
+        "Super+Shift+E".fullscreen-window = {};
+        "Super+bracketright".set-column-width = "+10%";
+        "Super+bracketleft".switch-preset-column-width = {};
+        "Super+equal".maximize-column = {};
+        "Super+minus".switch-preset-window-height = {};
+        "Super+semicolon".toggle-window-floating = {};
+        "Super+apostrophe".switch-focus-between-floating-and-tiling = {};
+        "Super+Shift+Tab".toggle-column-tabbed-display = {};
 
-        "Super+Tab".action = toggle-overview;
-        "Super+Right".action = focus-column-or-monitor-right;
-        "Super+Left".action = focus-column-or-monitor-left;
-        "Super+Up".action = focus-window-or-workspace-up;
-        "Super+Down".action = focus-window-or-workspace-down;
+        "Super+Tab".toggle-overview = {};
+        "Super+Right".focus-column-or-monitor-right = {};
+        "Super+Left".focus-column-or-monitor-left = {};
+        "Super+Up".focus-window-or-workspace-up = {};
+        "Super+Down".focus-window-or-workspace-down = {};
 
-        "Super+Shift+Right".action = consume-or-expel-window-right;
-        "Super+Shift+Left".action = consume-or-expel-window-left;
-        "Super+Shift+Up".action = move-window-up-or-to-workspace-up;
-        "Super+Shift+Down".action = move-window-down-or-to-workspace-down;
-        "Super+Shift+Return".action = move-window-to-monitor-next;
+        "Super+Shift+Right".consume-or-expel-window-right = {};
+        "Super+Shift+Left".consume-or-expel-window-left = {};
+        "Super+Shift+Up".move-window-up-or-to-workspace-up = {};
+        "Super+Shift+Down".move-window-down-or-to-workspace-down = {};
+        "Super+Shift+Return".move-window-to-monitor-next = {};
 
         # Screenshots
-        "Print".action = sh "noctalia msg screenshot-region";
-        "Shift+Print".action = sh "noctalia msg screenshot-fullscreen pick";
-        "Ctrl+Print".action = sh "noctalia msg screenshot-window";
+        "Print".spawn = sh "noctalia msg screenshot-region";
+        "Shift+Print".spawn = sh "noctalia msg screenshot-fullscreen pick";
+        "Ctrl+Print".spawn = sh "noctalia msg screenshot-window";
 
         # Controls
         "Super+L" = {
-          action = sh "noctalia msg session lock";
-          hotkey-overlay.title = "Lock Screen";
+          spawn = sh "noctalia msg session lock";
+          _props.hotkey-overlay-title = "Lock Screen";
         };
 
-        "XF86AudioPlay".action = sh "noctalia msg media toggle";
-        "XF86AudioPrev".action = sh "noctalia msg media previous";
-        "XF86AudioNext".action = sh "noctalia msg media next";
+        "XF86AudioPlay".spawn = sh "noctalia msg media toggle";
+        "XF86AudioPrev".spawn = sh "noctalia msg media previous";
+        "XF86AudioNext".spawn = sh "noctalia msg media next";
         "XF86AudioMute" = {
-          action = sh "noctalia msg volume-mute";
-          allow-when-locked = true;
-          repeat = false;
+          spawn = sh "noctalia msg volume-mute";
+          _props.allow-when-locked = true;
+          _props.repeat = false;
         };
         "XF86AudioMicMute" = {
-          action = sh "noctalia msg mic-mute";
-          allow-when-locked = true;
-          repeat = false;
+          spawn = sh "noctalia msg mic-mute";
+          _props.allow-when-locked = true;
+          _props.repeat = false;
         };
-        "XF86AudioRaiseVolume".action = sh "noctalia msg volume-up";
-        "XF86AudioLowerVolume".action = sh "noctalia msg volume-down";
-        "XF86MonBrightnessUp".action = sh "noctalia msg brightness-up";
-        "XF86MonBrightnessDown".action = sh "noctalia msg brightness-down";
-        "XF86KbdBrightnessUp".action = sh "noctalia msg keyboard-backlight-up";
-        "XF86KbdBrightnessDown".action = sh "noctalia msg keyboard-backlight-down";
+        "XF86AudioRaiseVolume".spawn = sh "noctalia msg volume-up";
+        "XF86AudioLowerVolume".spawn = sh "noctalia msg volume-down";
+        "XF86MonBrightnessUp".spawn = sh "noctalia msg brightness-up";
+        "XF86MonBrightnessDown".spawn = sh "noctalia msg brightness-down";
+        "XF86KbdBrightnessUp".spawn = sh "noctalia msg keyboard-backlight-up";
+        "XF86KbdBrightnessDown".spawn = sh "noctalia msg keyboard-backlight-down";
 
         # Mouse
-        "Super+Shift+MouseRight".action = switch-preset-window-width;
+        "Super+Shift+MouseRight".switch-preset-window-width = {};
         "Super+WheelScrollUp" = {
-          action = focus-column-left;
-          cooldown-ms = 150;
+          focus-column-left = {};
+          _props.cooldown-ms = 150;
         };
         "Super+WheelScrollDown" = {
-          action = focus-column-right;
-          cooldown-ms = 150;
+          focus-column-right = {};
+          _props.cooldown-ms = 150;
         };
         "Super+Shift+WheelScrollUp" = {
-          action = focus-workspace-up;
-          cooldown-ms = 150;
+          focus-workspace-up = {};
+          _props.cooldown-ms = 150;
         };
         "Super+Shift+WheelScrollDown" = {
-          action = focus-workspace-down;
-          cooldown-ms = 150;
+          focus-workspace-down = {};
+          _props.cooldown-ms = 150;
         };
 
         # Keyhelp
         "Super+slash" = {
-          action = spawn "noctalia" "msg" "plugin" "maydayv7/keyhelp:controller" "all" "toggle" "niri";
-          repeat = false;
-          hotkey-overlay.title = "Keyhelp";
+          spawn = ["noctalia" "msg" "plugin" "maydayv7/keyhelp:controller" "all" "toggle" "niri"];
+          _props.repeat = false;
+          _props.hotkey-overlay-title = "Keyhelp";
         };
       }
       //
       # Workspaces
-      builtins.listToAttrs (
-        builtins.concatLists (
-          builtins.genList (
-            n: let
-              num = n + 1;
-              snum = toString (n + 1);
-            in [
-              {
-                name = "Super+${snum}";
-                value.action = focus-workspace num;
-              }
-              {
-                name = "Super+Shift+${snum}";
-                value.action.move-window-to-workspace = num;
-              }
-            ]
-          )
-          9
-        )
-      );
+      lib.mergeAttrsList (map (num: {
+        "Super+${toString num}".focus-workspace = num;
+        "Super+Shift+${toString num}".move-window-to-workspace = num;
+      }) (lib.range 1 9));
   };
 }

@@ -36,7 +36,7 @@
     ## Package Repositories ##
     # NixOS Packages Repository
     nixpkgs.follows = "stable";
-    stable.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
+    stable.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
 
     # Unstable Packages Repository
     unstable.url = "github:NixOS/nixpkgs?ref=nixos-unstable";
@@ -88,12 +88,6 @@
     # Module Tree Import Functions
     import-tree.url = "github:denful/import-tree";
 
-    # Flake Utility Functions
-    utils = {
-      url = "github:numtide/flake-utils";
-      inputs.systems.follows = "systems";
-    };
-
     # Source Filter Functions
     filters.url = "github:numtide/nix-filter";
 
@@ -109,7 +103,7 @@
 
     # User Home Manager
     home-manager = {
-      url = "github:nix-community/home-manager?ref=release-26.05";
+      url = "github:nix-community/home-manager?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -127,7 +121,7 @@
 
     # Windows Subsystem for Linux
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL?ref=release-26.05";
+      url = "github:nix-community/NixOS-WSL"; # ! # ?ref=release-26.11
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -192,7 +186,7 @@
     ## Theming
     # Base16 Theming Module
     stylix = {
-      url = "github:nix-community/stylix?ref=release-26.05";
+      url = "github:nix-community/stylix"; # ! # ?ref=release-26.11
       inputs = {
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
@@ -211,29 +205,8 @@
 
     # Catppuccin Theme
     catppuccin = {
-      url = "github:catppuccin/nix?ref=release-26.05";
+      url = "github:catppuccin/nix?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Desktop Shell
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/v5.6.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Login Greeter
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter/v1.7.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Niri
-    niri = {
-      url = "github:epireyn/niri-flake";
-      inputs = {
-        nixpkgs.follows = "unstable";
-        nixpkgs-stable.follows = "stable";
-      };
     };
   };
 

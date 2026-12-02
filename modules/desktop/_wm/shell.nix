@@ -1,9 +1,5 @@
 ## Noctalia Shell
-{
-  inputs ? null,
-  files ? null,
-  ...
-}: {
+{files ? null, ...}: {
   home = {
     config,
     osConfig ? {},
@@ -13,8 +9,7 @@
     output = osConfig.gui.display or "";
     sync = config.services.syncthing.enable;
   in {
-    imports = [inputs.noctalia.homeModules.default];
-    gui._unmanaged = ["noctalia-shell"];
+    gui._unmanaged = ["noctalia"];
     home.persist.directories = [
       ".cache/noctalia"
       ".local/state/noctalia"

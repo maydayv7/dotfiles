@@ -1,118 +1,112 @@
-_: {config, ...}: {
-  programs.niri.settings = {
+_: _: {
+  wayland.windowManager.niri = {
     ## Keybindings
-    binds = with config.lib.niri.actions; let
-      sh = spawn "sh" "-c";
+    settings.binds = let
+      sh = command: ["sh" "-c" command];
       runOnce = app: args: sh "pgrep ${app} || ${app} ${args}";
     in {
       # Applications
       "Super+F" = {
-        action = spawn "strata";
-        hotkey-overlay.title = "Files";
+        spawn = ["strata"];
+        _props.hotkey-overlay-title = "Files";
       };
 
       "Super+Shift+F" = {
-        action = spawn "xed";
-        hotkey-overlay.title = "Text Editor";
+        spawn = ["xed"];
+        _props.hotkey-overlay-title = "Text Editor";
       };
 
       "Super+T" = {
-        action = spawn "kitty";
-        hotkey-overlay.title = "Terminal";
+        spawn = ["kitty"];
+        _props.hotkey-overlay-title = "Terminal";
       };
 
       "Super+W" = {
-        action = spawn "firefox";
-        hotkey-overlay.title = "Browser";
+        spawn = ["firefox"];
+        _props.hotkey-overlay-title = "Browser";
       };
 
       "Super+Return" = {
-        action = runOnce "resources" "";
-        hotkey-overlay.title = "Task Manager";
+        spawn = runOnce "resources" "";
+        _props.hotkey-overlay-title = "Task Manager";
       };
 
       "XF86Calculator" = {
-        action = spawn "qalculate-gtk";
-        hotkey-overlay.title = "Calculator";
+        spawn = ["qalculate-gtk"];
+        _props.hotkey-overlay-title = "Calculator";
       };
 
       # Shell
       "Super+A" = {
-        action = sh "noctalia msg panel-toggle launcher";
-        hotkey-overlay.title = "Launcher";
+        spawn = sh "noctalia msg panel-toggle launcher";
+        _props.hotkey-overlay-title = "Launcher";
       };
 
       "Super+Shift+A" = {
-        action = sh "noctalia msg settings-toggle";
-        hotkey-overlay.title = "Settings";
+        spawn = sh "noctalia msg settings-toggle";
+        _props.hotkey-overlay-title = "Settings";
       };
 
       "Super+N" = {
-        action = sh "noctalia msg panel-toggle notifications";
-        hotkey-overlay.title = "Notifications";
+        spawn = sh "noctalia msg panel-toggle notifications";
+        _props.hotkey-overlay-title = "Notifications";
       };
 
       "Super+V" = {
-        action = sh "noctalia msg panel-toggle clipboard";
-        hotkey-overlay.title = "Clipboard";
+        spawn = sh "noctalia msg panel-toggle clipboard";
+        _props.hotkey-overlay-title = "Clipboard";
       };
 
       "Super+Escape" = {
-        action = sh "noctalia msg panel-toggle session";
-        hotkey-overlay.title = "Power Menu";
+        spawn = sh "noctalia msg panel-toggle session";
+        _props.hotkey-overlay-title = "Power Menu";
       };
 
       # Utilities
       "Super+Shift+C" = {
-        action = runOnce "hyprpicker" "-arf hex";
-        hotkey-overlay.title = "Color Picker";
+        spawn = runOnce "hyprpicker" "-arf hex";
+        _props.hotkey-overlay-title = "Color Picker";
       };
 
       "Super+Shift+B" = {
-        action = runOnce "overskride" "";
-        hotkey-overlay.title = "Bluetooth Settings";
+        spawn = runOnce "overskride" "";
+        _props.hotkey-overlay-title = "Bluetooth Settings";
       };
 
       "Super+Shift+N" = {
-        action = sh "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center wifi";
-        hotkey-overlay.title = "Network Settings";
+        spawn = sh "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center wifi";
+        _props.hotkey-overlay-title = "Network Settings";
       };
 
       "Super+Shift+P" = {
-        action = spawn "pwvucontrol";
-        hotkey-overlay.title = "Audio Settings";
+        spawn = ["pwvucontrol"];
+        _props.hotkey-overlay-title = "Audio Settings";
       };
 
       "Super+D" = {
-        action = runOnce "nwg-displays" "";
-        hotkey-overlay.title = "Display Settings";
+        spawn = runOnce "nwg-displays" "";
+        _props.hotkey-overlay-title = "Display Settings";
       };
     };
 
     ## Window Rules
-    window-rules = [
-      {
-        matches = [{app-id = "qalculate-gtk";}];
-        open-floating = true;
-        default-column-width.proportion = 0.5;
-        default-window-height.proportion = 0.9;
-        default-floating-position = {
-          relative-to = "right";
-          x = 5;
-          y = 0;
-        };
+    extraConfig = ''
+      window-rule {
+        match app-id="qalculate-gtk"
+        open-floating true
+        default-column-width { proportion 0.5; }
+        default-window-height { proportion 0.9; }
+        default-floating-position relative-to="right" x=5 y=0
       }
-      {
-        matches = [
-          {app-id = "com.saivert.pwvucontrol";}
-          {app-id = "io.github.kaii_lb.Overskride";}
-          {app-id = "nwg-displays";}
-          {app-id = "org.gnome.Settings";}
-          {app-id = "gnome-control-center";}
-          {app-id = "zenity";}
-        ];
-        open-floating = true;
+      window-rule {
+        match app-id="com.saivert.pwvucontrol"
+        match app-id="io.github.kaii_lb.Overskride"
+        match app-id="nwg-displays"
+        match app-id="org.gnome.Settings"
+        match app-id="gnome-control-center"
+        match app-id="zenity"
+        open-floating true
       }
-    ];
+    '';
   };
 }

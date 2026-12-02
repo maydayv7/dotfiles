@@ -7,7 +7,6 @@
   inherit
     (builtins)
     attrValues
-    concatLists
     filter
     foldl'
     ;
@@ -17,7 +16,6 @@
     assertMsg
     concatLines
     escapeShellArg
-    getAttrFromPath
     hm
     mkOption
     recursiveUpdate
@@ -49,9 +47,8 @@ in {
           default = false;
           description = ''
             Whether to copy the file without the read-only attribute instead of symlinking.
-            If you set this to 'true', you must also set 'force' to 'true'.
             Mutable files are not removed when you remove them from your configuration.
-            This option is useful for programs that don't have a very good support for read-only configurations.
+            This option is useful for programs that don't really support read-only configurations.
           '';
         };
       })
@@ -69,17 +66,14 @@ in {
 
   config = {
     home.activation.mutableFileGeneration = let
-      allFiles = concatLists (
-        map (attrPath: attrValues (getAttrFromPath attrPath config)) fileOptionAttrPaths
-      );
-
       filterMutableFiles = filter (
         file:
-          (file.mutable or false)
+          file.enable
+          && (file.mutable or false)
           && assertMsg file.force "if you specify 'mutable' to 'true' on a file, you must also set 'force' to 'true'"
       );
 
-      mutableFiles = filterMutableFiles allFiles;
+      mutableFiles = filterMutableFiles (attrValues config.home.file);
 
       toCommand = file: let
         source = escapeShellArg file.source;

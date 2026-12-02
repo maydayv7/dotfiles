@@ -1,5 +1,5 @@
 [pyprland]
-plugins = ["gamemode", "magnify", "scratchpads", "toggle_special"]
+plugins = ["gamemode", "scratchpads", "toggle_special"]
 
 [gamemode]
 auto = true

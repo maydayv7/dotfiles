@@ -1,15 +1,16 @@
 ## Compositor
 _: {
-  nixos = {pkgs, ...}: {
-    # WM
-    programs.niri = {
-      enable = true;
-      package = pkgs.niri;
-    };
-  };
+  nixos.programs.niri.enable = true;
 
-  home = {pkgs, ...}: {
-    programs.niri.package = pkgs.niri;
+  home = {
+    wayland.windowManager.niri = {
+      enable = true;
+
+      # OS manages session
+      systemd.enable = false;
+      portalPackage = null;
+      xwaylandSatellitePackage = null;
+    };
     home.persist.directories = [".config/niri"];
   };
 }
