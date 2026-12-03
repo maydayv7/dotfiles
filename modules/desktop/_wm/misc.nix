@@ -14,11 +14,14 @@ _: {
       }
     '';
 
-    # Code Editor
-    programs.zed-editor.userSettings."title_bar"."button_layout" = lib.mkForce "";
-    programs.vscode.profiles.default.userSettings = {
-      "window.titleBarStyle" = "custom";
-      "window.controlsStyle" = "hidden";
+    # Editors
+    programs = {
+      onlyoffice.settings.titlebar = "system";
+      zed-editor.userSettings."title_bar"."button_layout" = lib.mkForce "";
+      vscode.profiles.default.userSettings = {
+        "window.titleBarStyle" = "custom";
+        "window.controlsStyle" = "hidden";
+      };
     };
   };
 }

@@ -93,7 +93,7 @@ It also builds and deploys my website to [maydayv7.dev](https://maydayv7.dev).
 
 - Supports multiple users and devices
 - Configuration for multiple DEs and Compositors
-- Incorporates PipeWire, Wayland, ...!
+- Incorporates PipeWire, Wayland, `run0`, ...!
 - Automatically builds and deploys my [Website](./site)
 - Credentials management using the [`sops-nix`](https://github.com/Mic92/sops-nix) module and [`gnupg`](https://gnupg.org/) keys
 - Comprehensive User Configuration using the [`home-manager`](https://github.com/nix-community/home-manager) module
@@ -238,8 +238,7 @@ To use my configuration as-is for a fresh NixOS installation, you can try the fo
 **_Note:_** Run `nix develop` in the repository to install all required dependencies
 
 1. Prepare `/etc/nixos`:
-   <pre><code>sudo mkdir /etc/nixos
-   sudo chown $USER /etc/nixos && sudo chmod ugo+rw /etc/nixos
+   <pre><code>run0 install -d -m 0755 -o "$USER" /etc/nixos
    cd /etc/nixos
    </code></pre>
 
@@ -248,26 +247,11 @@ To use my configuration as-is for a fresh NixOS installation, you can try the fo
    git init
    </code></pre>
 
-3. Install `gnupg` and generate a GPG Key for yourself (if you don't already have one), and include it in the [`secrets.yaml`](./secrets/secrets.yaml) file (using `gpg --list-keys`). You can use the following commands to generate the GPG key (Ultimate trust and w/o passphrase is preferred):  
-   _Replace_ **_USER_** _,_ **_EMAIL_** _and_ **_COMMENT_**
-   <pre><code>gpg --full-generate-key
-   1
-   4096
-   0
-   y
-   <b><i>USER
-   EMAIL
-   COMMENT</i></b>
-   O
-   gpg --output public.pgp --armor --export <b><i>USER</i></b>@<b><i>EMAIL</i></b>
-   gpg --output private.pgp --armor --export-secret-key <b><i>USER</i></b>@<b><i>EMAIL</i></b>
-   </code></pre>
+3. Install `gnupg` and generate a GPG Key for yourself (if you don't already have one, ultimate trust and w/o passphrase is preferred), and include it in the [`secrets.yaml`](./secrets/secrets.yaml) file (using `gpg --list-keys`).
 
-   _Save the keys `public.pgp` and `private.pgp` in a secure location_
+4. Import all required GPG Keys into a convenient location (like `/etc/gpg`) using <code>gpg --homedir <i>DIR</i> --import <i>KEY_FILE</i></code> and specify it at `config.sops.gnupg.home` (required for decryption of `secrets` on boot, can also be on an external drive)
 
-4. Import all required GPG Keys into a convenient location (like `/etc/gpg`) using <code>gpg --homedir <i>DIR</i> --import <i>KEY_FILE</i></code> and specify it at `config.sops.gnupg.home` (Required for decryption of `secrets` on boot, can also be on an external drive)
-
-5. Make new `secrets` and `passwords` in the desired directories by appending the paths to `secrets.yaml` and then using the following command (The [`os`](./scripts/README.md) script can be used to simplify the process):  
+5. Make new `secrets` and `passwords` in the desired directories by appending the paths to `secrets.yaml` and then using the following command (the [`os`](./scripts/README.md) script can be used to simplify the process):  
    _Replace_ **_PATH_** _with the path to the `secret`_
    <pre><code>sops --config <i>/path/to/<b>secrets.yaml</b></i> -i <b><i>PATH</i></b></code></pre>
 
@@ -300,7 +284,7 @@ To build and run the `install` script, use the following commands:
 
 ```
 nix build github:maydayv7/dotfiles#install
-sudo ./result/bin/os-install
+run0 ./result/bin/os-install
 ```
 
 If you want to create an `.iso` image of the entire system, run the following command:  
@@ -327,9 +311,9 @@ _Replace_ **_DEVICE_** _with the name of Device to build_
 
 #### Procedure
 
-To install the OS, just boot the Live USB and run `sudo os-install`  
+To install the OS, just boot the Live USB and run `run0 os-install`.
 _If the image doesn't boot, try disabling the `secure boot` and `RAID` options from `BIOS`_  
-After the reboot, run `os setup` to finish the install  
+After the reboot, select the `recovery` boot entry, log in as `recovery`, and run `os setup` to finish the install.
 _In case you are using the `advanced` filesystem scheme, you may need to set the boot flag `zfs_force=1` on first boot_
 
 </details>
@@ -378,7 +362,3 @@ A `git` [hook](./files/git/hooks) is used to check the commit message to adhere 
 - [`GITHUB_TOKEN`](./secrets/github-token.secret): Personal Access Token
   (To create one, see [this](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token))
 - [`CACHIX_TOKEN`](./secrets/cachix-token.secret): Cachix Authentication Token
-
----
-
-If you like this project, consider leaving a [star](https://github.com/maydayv7/dotfiles)

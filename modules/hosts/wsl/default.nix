@@ -63,6 +63,7 @@ in {
       programs.gnupg.agent.pinentryPackage = pkgs.pinentry-curses;
 
       wsl.defaultUser = "v7";
+      security.run0.wheelNeedsPassword = false;
       users.users.v7.extraGroups = ["wheel" "keys" "systemd-journal"];
       home-manager.users.v7.imports = hmModules;
     };

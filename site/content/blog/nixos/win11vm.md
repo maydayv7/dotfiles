@@ -85,7 +85,7 @@ _Dynamic GPU passthrough (w/o reboot) is possible, but is cumbersome and comes w
 
 # Building the VM
 
-First, enable libvirt/QEMU on the host. The essentials are `libvirtd` itself, `swtpm` (the software TPM that Windows 11 requires), SPICE USB redirection, and `virt-manager` to drive it all - plus adding your user to the `libvirtd` and `kvm` groups so you can manage VMs and open `/dev/kvm` without `sudo`:
+First, enable libvirt/QEMU on the host. The essentials are `libvirtd` itself, `swtpm` (the software TPM that Windows 11 requires), SPICE USB redirection, and `virt-manager` to drive it all - plus adding your user to the `libvirtd` and `kvm` groups so you can manage VMs and open `/dev/kvm` without root privilege escalation:
 
 ```nix,name=configuration.nix
 { pkgs, ... }: {
@@ -374,7 +374,7 @@ Then add a USB `<hostdev>`:
 
 # Useful commands
 
-Run as your user (in the `libvirtd` + `kvm` groups, no `sudo` needed):
+Run as your user (in the `libvirtd` + `kvm` groups):
 
 ```console
 $ virsh -c qemu:///system list --all

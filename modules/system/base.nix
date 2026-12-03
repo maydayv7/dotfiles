@@ -19,12 +19,24 @@ in {
         inputs.impermanence.nixosModule
         (lib.mkAliasOptionModule ["environment" "persist"] ["environment" "persistence" files.path.persist])
       ];
+
+      # Privilege Escalation
+      security = {
+        sudo.enable = false;
+        run0 = {
+          enable = true;
+          sudo-shim.enable = true;
+        };
+      };
+      system.tools.nixos-rebuild.enableRun0Elevation = true;
+
       environment = {
         persist.enable = lib.mkDefault false;
 
         sessionVariables."LC_ALL" = with config.i18n;
           defaultLocale + lib.optionalString (!lib.hasInfix "." defaultLocale) ".${defaultCharset}";
 
+        # Essential Utilities
         systemPackages = with pkgs; [
           custom.os
           curl
@@ -162,7 +174,7 @@ in {
         # Recovery Account
         specialisation.recovery.configuration = {
           home-manager.verbose = true;
-          security.sudo.extraConfig = lib.mkAfter "recovery ALL=(ALL:ALL) NOPASSWD:ALL";
+
           users.extraUsers.recovery = {
             name = "recovery";
             description = "Recovery Account";
@@ -173,6 +185,14 @@ in {
             useDefaultShell = true;
             initialHashedPassword = lib.mkDefault (lib.fileContents ../../secrets/passwords/default);
           };
+
+          security.polkit.extraConfig = ''
+            polkit.addRule(function(action, subject) {
+              if (action.id == "org.freedesktop.systemd1.manage-units" && subject.user == "recovery") {
+                return polkit.Result.YES;
+              }
+            });
+          '';
         };
       };
     };

@@ -7,7 +7,7 @@
 }:
 with files; let
   inherit (inputs) self;
-  inherit (lib) licenses recursiveUpdate;
+  inherit (lib) getExe licenses recursiveUpdate;
 
   list = attrs: builtins.foldl' (x: y: x + y + " ") "" (builtins.attrNames attrs);
   devShells = list self.devShells."${pkgs.stdenv.system}";
@@ -27,7 +27,7 @@ with files; let
         check [ --trace ]               - Checks system configuration [ Displays error trace ]
         clean [ --all ]                 - Cleans and optimises Nix Store
         explore                         - Opens interactive shell to explore syntax and config
-        iso 'variant' [ --burn ]        - Builds image for specified device [ Burns '.iso' to USB ]
+        iso 'variant' [ --burn 'path' ] - Builds image for specified device [ Burns '.iso' to USB ]
         list [ 'pattern' ]              - Lists all installed packages [ Returns matches ]
         locate 'package'                - Locates installed package
         run [ 'path' ] 'command'        - Runs specified command [ from 'path' ] (Wraps 'nix run')
@@ -103,6 +103,7 @@ in
 
       text = ''
         set +eu
+        export NH_ELEVATION_STRATEGY=run0
         ${scripts.commands}
 
         installed() { nix-store -q -R /run/current-system | sed -n -e 's/\/nix\/store\/[0-9a-z]\{32\}-//p' | sort | uniq; }
@@ -138,15 +139,15 @@ in
               if [ -z "$SPEC" ]
               then
                 echo "Activating Configuration..."
-                sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch
+                run0 /nix/var/nix/profiles/system/bin/switch-to-configuration switch
               else
                 echo "Activating Configuration ($SPEC)..."
-                sudo /nix/var/nix/profiles/system/specialisation/"$SPEC"/bin/switch-to-configuration switch
+                run0 /nix/var/nix/profiles/system/specialisation/"$SPEC"/bin/switch-to-configuration switch
               fi
             ;;
             "home")
               echo "Applying Home Configuration..."
-              sudo systemctl restart home-manager-"$USER"
+              run0 systemctl restart "home-manager-$USER"
             ;;
             *) error "Unknown option '$3'";;
             esac
@@ -168,7 +169,7 @@ in
             case $3 in
             "")
               echo "Applying Rollback..."
-              sudo nixos-rebuild switch --rollback
+              nixos-rebuild switch --rollback --elevate=run0
             ;;
             "list")
               echo "# System Generations #"
@@ -176,7 +177,7 @@ in
             ;;
             *)
               echo "Rolling Back to Generation '$3'..."
-              sudo nix-env --switch-generation "$3" -p "/nix/var/nix/profiles/system" && os apply --activate
+              run0 nix-env --switch-generation "$3" -p "/nix/var/nix/profiles/system" && os apply --activate
             ;;
             esac
           ;;
@@ -215,13 +216,11 @@ in
           if [ "$EUID" -ne 0 ] && [ "$2" != "--all" ]
           then
             echo "Running Garbage Collection..."
-            nh clean user --optimise
+            nh clean user --optimise || exit $?
             warn "Run as 'root' or use '--all' to clean system generations"
           else
             echo "Running Garbage Collection..."
             nh clean all --optimise
-            sudo rm -rf /run/secrets/*
-            os apply --activate
           fi
         ;;
         "explore")
@@ -231,31 +230,26 @@ in
           esac
         ;;
         "iso")
-          case $2 in
-          "") error "Expected a device name";;
-          *)
-            if grep -wq "$2" <<<"${nixosConfigurations}" &> /dev/null
-            then
-              echo "Building '$2' Image..."
-              nom build ${path.system}#nixosConfigurations."$2".config.system.build.images.iso
-            else
-              error "Unknown device '$2'" "# Available devices #\n ${nixosConfigurations}"
-            fi
-          ;;
-          esac
+          [[ -n "$2" ]] || error "Expected a device name"
+          [[ " ${nixosConfigurations}" == *" $2 "* ]] || error "Unknown device '$2'" "# Available devices #\n ${nixosConfigurations}"
           case $3 in
-          "") echo "The '--burn' option can be used to flash the image to a USB";;
-          "--burn")
-            case $4 in
-            "") error "Expected 'path' to USB";;
-            *)
-              IMAGE=$(find ./result/iso -type f -name "*.iso")
-              sudo dd if="$IMAGE" of="$4" status=progress bs=1M
-            ;;
-            esac
-          ;;
+          "") ;;
+          "--burn") [[ -n "$4" ]] || error "Expected 'path' to USB";;
           *) error "Unknown option '$3'";;
           esac
+
+          echo "Building '$2' Image..."
+          output=$(nom build --print-out-paths "${path.system}#nixosConfigurations.$2.config.system.build.images.iso") || exit $?
+          if [[ "$3" == "--burn" ]]
+          then
+            [[ -n "$output" && -d "$output/iso" ]] || error "Build did not return an ISO output directory"
+            shopt -s nullglob
+            images=("$output"/iso/*.iso)
+            [[ ''${#images[@]} -eq 1 && -f "''${images[0]}" ]] || error "Expected exactly one ISO in '$output/iso'"
+            run0 dd if="''${images[0]}" of="$4" status=progress bs=1M conv=fsync
+          else
+            echo "The '--burn' option can be used to flash the image to a USB"
+          fi
         ;;
         "list")
           case $2 in
@@ -372,7 +366,7 @@ in
           ;;
           "list")
             echo "## Secrets in ${path.system} ##"
-            grep / ${path.sops} | sed -e 's|- path_regex:||' -e 's/\/\.\*\$//' -e 's|   |${path.system}/|' | xargs tree -C --noreport -P '*.secret' -I '_*' | sed 's/\.secret//'
+            tree -C --noreport --prune -P '*.secret' -I '_*' ${path.system} | sed 's/\.secret//'
           ;;
           "show")
             if secret_exists "$3"
@@ -385,7 +379,7 @@ in
           ;;
           "update")
             echo "Updating secrets..."
-            find ${path.system} -name '*.secret' ! -name '_*' -exec sops --config ${path.sops} updatekeys {} \;
+            find ${path.system} -type f -name '*.secret' ! -name '_*' -exec sops --config ${path.sops} updatekeys {} +
           ;;
           *) error "Unknown option '$2'" "${usage.secret}";;
           esac
@@ -399,11 +393,11 @@ in
           fi
 
           echo "Cloning Repository..."
-          sudo git clone --recurse-submodules ${path.repo} "$DIR"
-          sudo chgrp -R keys "$DIR"
-          sudo chmod -R u=rwX,g=rwX,o= "$DIR"
-          sudo find -P "$DIR" -type d -exec chmod g+s {} +
-          pushd "$DIR" &> /dev/null; git config core.fileMode false; popd &> /dev/null
+          run0 ${getExe pkgs.git} clone --recurse-submodules ${path.repo} "$DIR" || exit $?
+          run0 ${getExe pkgs.git} -C "$DIR" config --local core.fileMode false || exit $?
+          run0 chgrp -R keys "$DIR"
+          run0 chmod -R u=rwX,g=rwX,o= "$DIR"
+          run0 find -P "$DIR" -type d -exec chmod g+s {} +
           newline
 
           read -rp "Enter path to GPG Keys: " KEY
@@ -415,7 +409,7 @@ in
             error "Invalid directory path"
           else
             echo "Importing Keys..."
-            find "$KEY" -type f -name '*.gpg' -exec sudo gpg --homedir ${path.gpg} --import {} \+
+            find "$KEY" -type f -name '*.gpg' -exec run0 ${getExe pkgs.gnupg} --homedir ${path.gpg} --import {} \+
           fi
           newline
 

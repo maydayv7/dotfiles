@@ -49,11 +49,14 @@
     hardware.brillo.enable = true;
 
     programs = {
-      # Phone Connect
-      kdeconnect.enable = true;
-
       # Screen Record
       gpu-screen-recorder.enable = true;
+
+      # Phone Connect
+      kdeconnect = {
+        enable = true;
+        openFirewall = true;
+      };
     };
   };
 

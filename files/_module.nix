@@ -14,7 +14,7 @@ in {
       persist = "/nix/state";
 
       gpg = "/etc/gpg";
-      sops = ../secrets/secrets.yaml;
+      sops = "${system}/secrets/secrets.yaml";
 
       data = "/data";
       files = "${data}/files";
@@ -26,13 +26,6 @@ in {
 
     # Interactive Nix Shell
     repl = ./repl.nix;
-
-    # ASCII Art
-    ascii = util.map.files {
-      directory = ./ascii;
-      extension = "";
-      recursive = true;
-    };
 
     # Directory Bookmarks
     bookmarks = ''

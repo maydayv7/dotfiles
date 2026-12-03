@@ -1,21 +1,10 @@
 ## Security & Hardening Settings ##
-{config, ...}: let
-  inherit (config.flake) files;
-in {
+_: {
   flake.modules = {
     nixos.security = {lib, ...}: {
       config = {
         security = {
           protectKernelImage = false;
-
-          # Sudo
-          sudo = {
-            execWheelOnly = true;
-            extraConfig = ''
-              Defaults pwfeedback
-              Defaults lecture = always, lecture_file = ${files.ascii.groot}
-            '';
-          };
 
           # Sandbox
           # ! # https://discourse.nixos.org/t/apparmor-on-nixos-roadmap/57217

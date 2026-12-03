@@ -2,6 +2,7 @@
 
 ### December
 
+- Use `run0` instead of `sudo`
 - Upgrade to NixOS 26.11
 
 ### November

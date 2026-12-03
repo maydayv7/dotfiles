@@ -164,7 +164,7 @@ Add needed groups to `users.users.<name>.extraGroups` in the host configuration.
 
 | Module / feature   | Group(s)          | Purpose                                              |
 | ------------------ | ----------------- | ---------------------------------------------------- |
-| `security`, `nix`  | `wheel`           | Sudo and trusted Nix access                          |
+| `base`, `nix`      | `wheel`           | `run0` and trusted Nix access                        |
 | `filesystem`       | `keys`            | Edit the system configuration                        |
 | `base`             | `networkmanager`  | Manage network connections                           |
 | `printer`          | `scanner`, `lp`   | Scanners and multifunction printers                  |
