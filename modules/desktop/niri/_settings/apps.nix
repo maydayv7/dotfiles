@@ -7,7 +7,7 @@ _: _: {
     in {
       # Applications
       "Super+F" = {
-        spawn = ["strata"];
+        spawn = ["luciole"];
         _props.hotkey-overlay-title = "Files";
       };
 
@@ -104,6 +104,7 @@ _: _: {
         match app-id="nwg-displays"
         match app-id="org.gnome.Settings"
         match app-id="gnome-control-center"
+        match app-id="^warp-taskbar$"
         match app-id="zenity"
         open-floating true
       }

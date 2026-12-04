@@ -57,10 +57,7 @@
     llm.url = "github:numtide/llm-agents.nix";
 
     # File Manager
-    strata = {
-      url = "github:lgse/strata?ref=v1.2.2";
-      inputs.nixpkgs.follows = "unstable";
-    };
+    luciole.url = "github:noctalia-dev/luciole/v1.0.0";
 
     # Desktop Icons
     dicons = {
@@ -186,7 +183,7 @@
     ## Theming
     # Base16 Theming Module
     stylix = {
-      url = "github:nix-community/stylix"; # ! # ?ref=release-26.11
+      url = "github:nix-community/stylix?ref=release-26.11";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";

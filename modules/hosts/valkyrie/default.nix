@@ -66,6 +66,7 @@
     "git"
     "network"
     "syncthing"
+    "warp"
     "office"
     "obs-studio"
     "games"

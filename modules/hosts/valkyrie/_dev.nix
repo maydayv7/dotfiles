@@ -1,16 +1,6 @@
 ## Development
 _: {
-  nixos = {
-    config,
-    pkgs,
-    ...
-  }: {
-    # VPN
-    services.cloudflare-warp = {
-      enable = true;
-      openFirewall = true;
-    };
-
+  nixos = {pkgs, ...}: {
     # VPN Tunnel
     services.tailscale = {
       enable = true;
@@ -30,10 +20,7 @@ _: {
     };
 
     environment = {
-      persist.directories = [
-        "/var/lib/tailscale"
-        config.services.cloudflare-warp.rootDir
-      ];
+      persist.directories = ["/var/lib/tailscale"];
 
       # Tools
       systemPackages = with pkgs; [
@@ -60,7 +47,6 @@ _: {
         ".mongodb"
         ".npm"
         ".config/MongoDB Compass"
-        ".local/share/cloudflare-warp-gui"
       ];
 
       # NPM

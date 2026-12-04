@@ -132,7 +132,7 @@ with lib.hm.gvariant; {
       name = "Social";
       apps = [
         "Zoom.desktop"
-        "com.rtosta.zapzap.desktop"
+        "io.github.tobagin.karere.desktop"
         "teams-for-linux.desktop"
         "org.gnome.Fractal.desktop"
         "discord.desktop"

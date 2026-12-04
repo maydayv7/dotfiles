@@ -2,6 +2,9 @@
 
 ### December
 
+- Use `luciole` instead of `strata`
+- Add Cloudflare WARP module
+- Use [`karere`](https://github.com/tobagin/karere) instead of `zapzap`
 - Use `run0` instead of `sudo`
 - Upgrade to NixOS 26.11
 

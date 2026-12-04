@@ -9,7 +9,6 @@
     output = osConfig.gui.display or "";
     sync = config.services.syncthing.enable;
   in {
-    gui._unmanaged = ["noctalia"];
     home.persist.directories = [
       ".cache/noctalia"
       ".local/state/noctalia"
@@ -23,12 +22,12 @@
       Before = ["graphical-session.target"];
     };
 
+    stylix.targets.noctalia.enable = true;
     programs.noctalia = {
       enable = true;
       systemd.enable = true;
       settings = {
         shell = {
-          font_family = config.stylix.fonts.sansSerif.name;
           avatar_path = "~/.face";
           polkit_agent = true;
           password_style = "random";
@@ -85,16 +84,9 @@
           };
         };
 
-        theme = {
-          source = "custom";
-          custom_palette = "stylix";
-          mode = "dark";
-          builtin = "Catppuccin";
-          templates = {
-            builtin_ids = ["qt"];
-            enable_builtin_templates = false;
-            enable_community_templates = false;
-          };
+        theme.templates = {
+          enable_builtin_templates = true;
+          enable_community_templates = false;
         };
 
         # Bar
@@ -226,14 +218,12 @@
             show_toast = true;
           };
         };
-        osd.background_opacity = 0.75;
 
         # Wallpaper
         wallpaper = {
           enabled = true;
           fill_mode = "crop";
           transition_on_startup = true;
-          default.path = config.stylix.image;
         };
 
         # Desktop Widgets
@@ -388,54 +378,6 @@
         plugin_settings."noctalia/screen_recorder" = {
           copy_to_clipboard = true;
           video_source = "portal";
-        };
-      };
-
-      # Color Palette
-      customPalettes.stylix.dark = with config.lib.stylix.colors.withHashtag; {
-        primary = base0D;
-        onPrimary = base00;
-        secondary = base0E;
-        onSecondary = base00;
-        tertiary = base0C;
-        onTertiary = base00;
-        error = base08;
-        onError = base00;
-        surface = base00;
-        onSurface = base05;
-        surfaceVariant = base01;
-        onSurfaceVariant = base04;
-        outline = base03;
-        shadow = base00;
-        hover = base0C;
-        onHover = base00;
-        terminal = {
-          normal = {
-            black = base00;
-            red = base08;
-            green = base0B;
-            yellow = base0A;
-            blue = base0D;
-            magenta = base0E;
-            cyan = base0C;
-            white = base05;
-          };
-          bright = {
-            black = base03;
-            red = base08;
-            green = base0B;
-            yellow = base0A;
-            blue = base0D;
-            magenta = base0E;
-            cyan = base0C;
-            white = base07;
-          };
-          foreground = base05;
-          background = base00;
-          cursor = base05;
-          cursorText = base00;
-          selectionFg = base05;
-          selectionBg = base02;
         };
       };
     };

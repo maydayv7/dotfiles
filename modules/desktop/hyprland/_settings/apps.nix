@@ -40,7 +40,7 @@ in {
     ## Shortcuts
     bind = [
       # Applications
-      (bind (combo ["SUPER"] "F") (exec "strata"))
+      (bind (combo ["SUPER"] "F") (exec "luciole"))
       (bind (combo ["SUPER" "SHIFT"] "F") (exec "xed"))
       (bind (combo ["SUPER"] "T") (exec "kitty"))
       (bind (combo ["SUPER"] "W") (exec "firefox"))
@@ -150,7 +150,11 @@ in {
           immediate = true;
         }
 
-        # Prompt Windows
+        # Floating Windows
+        {
+          match.class = "^(warp-taskbar)$";
+          float = true;
+        }
         {
           match.class = "^(xdg-desktop-portal-gtk)$";
           float = true;

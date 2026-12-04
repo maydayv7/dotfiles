@@ -535,6 +535,25 @@
         "type": "github"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1796336507,
+        "narHash": "sha256-RG+wFLJzWI58MYYsb4v0D716NYIXMO8vHc/CYX0OqV0=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "785dcadc9e39d3f1b8aaad7866c1285a4be66460",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "ref": "v1.0.0",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "minecraft": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -710,6 +729,19 @@
         "type": "github"
       }
     },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1795761588,
+        "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk=",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
     "nixvirt": {
       "inputs": {
         "nixpkgs": [
@@ -815,6 +847,7 @@
         "import-tree": "import-tree",
         "index": "index",
         "llm": "llm",
+        "luciole": "luciole",
         "minecraft": "minecraft",
         "nixcord": "nixcord",
         "nixos-wsl": "nixos-wsl",
@@ -827,7 +860,6 @@
         "sops": "sops",
         "spicetify": "spicetify",
         "stable": "stable",
-        "strata": "strata",
         "stylix": "stylix",
         "systems": "systems_3",
         "unstable": "unstable",
@@ -914,27 +946,6 @@
         "type": "github"
       }
     },
-    "strata": {
-      "inputs": {
-        "nixpkgs": [
-          "unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795541479,
-        "narHash": "sha256-V5FcVvY099hyylEcTWkPckslHhXsYIJLfgh3zlO+dGY=",
-        "owner": "lgse",
-        "repo": "strata",
-        "rev": "ed544cf3bbb3968299ed8223148a65823739d48f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lgse",
-        "ref": "v1.2.2",
-        "repo": "strata",
-        "type": "github"
-      }
-    },
     "stylix": {
       "inputs": {
         "base16": "base16",
@@ -968,6 +979,7 @@
       },
       "original": {
         "owner": "nix-community",
+        "ref": "release-26.11",
         "repo": "stylix",
         "type": "github"
       }

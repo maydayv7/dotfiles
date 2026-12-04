@@ -53,7 +53,8 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 | `thunderbird`       | Home Manager | Mail Client                        |
 | `youtube`           | Home Manager | YouTube Music & TUI                |
 | `vscode`            | Home Manager | Visual Studio Code editor          |
-| `whatsapp`          | Home Manager | ZapZap WhatsApp client             |
+| `warp`              | Both         | Cloudflare WARP VPN                |
+| `whatsapp`          | Home Manager | Karere WhatsApp client             |
 | `zed`               | Home Manager | Zed Editor                         |
 | `zoom`              | Home Manager | Zoom meeting client                |
 | `flatpak`           | Both         | Flatpak app sandboxing             |
