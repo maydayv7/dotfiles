@@ -1,15 +1,12 @@
 ## Discord Configuration ##
 {inputs, ...}: {
-  flake.modules.homeManager.discord = {
-    config,
-    osConfig ? {},
-    ...
-  }: let
-    isGnome = osConfig.services.desktopManager.gnome.enable or false;
-    isWM = (osConfig.programs.hyprland.enable or false) || (osConfig.programs.niri.enable or false);
+  flake.modules.homeManager.discord = {config, ...}: let
+    isGnome = config.gui.desktop == "gnome";
+    isWM = builtins.elem config.gui.desktop ["hyprland" "niri"];
   in {
     imports = [inputs.nixcord.homeModules.nixcord];
     home.persist.directories = [".config/discord"];
+    stylix.targets.nixcord.enable = false;
     programs.nixcord = {
       enable = true;
       discord = {

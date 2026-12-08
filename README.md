@@ -103,7 +103,7 @@ It also builds and deploys my website to [maydayv7.dev](https://maydayv7.dev).
 - Support for Secure Boot using [`lanzaboote`](https://github.com/nix-community/lanzaboote)
 - Multiple development [`shells`](./shells) integrated with [`nix-direnv`](https://github.com/nix-community/nix-direnv)
 - Automatic `packages` updates using [`update.sh`](./packages/update.sh)
-- Syntax [formatting](./modules/core/checks.nix) using [`treefmt`](https://github.com/numtide/treefmt)
+- Syntax [formatting](./modules/flake/checks.nix) using [`treefmt`](https://github.com/numtide/treefmt)
 - Support for `source` filters with [`nix-filter`](https://github.com/numtide/nix-filter)
 - Support for Base16 color theming using [`stylix`](https://github.com/danth/stylix)
 - Support for declaratively installing [Flatpak](./modules/apps/flatpak.nix) applications using [`nix-flatpak`](https://github.com/gmodena/nix-flatpak)
@@ -201,7 +201,7 @@ github:maydayv7/dotfiles
 │   ├── overlays
 │   └── patches
 └── modules
-    ├── core
+    ├── flake
     ├── lib
     ├── hosts
     ├── users

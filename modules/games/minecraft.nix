@@ -6,6 +6,7 @@ _: {
     osConfig ? {},
     ...
   }: {
+    stylix.targets.prismlauncher.enable = true;
     programs.prismlauncher = {
       enable = true;
       package = pkgs.prismlauncher.override {jdks = [pkgs.jdk25 pkgs.jdk21];};
@@ -25,7 +26,6 @@ _: {
         ShowConsoleOnError = true;
       };
     };
-
     home.persist.directories = [".local/share/PrismLauncher"];
   };
 }

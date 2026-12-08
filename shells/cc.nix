@@ -2,6 +2,7 @@ pkgs: {
   name = "C";
   packages = with pkgs; [
     clang
+    clang-tools
     cmake
     gcc
     gdb

@@ -20,6 +20,8 @@ _: {
       '';
     };
 
+    services.kmscon.config.font-size = lib.mkForce 24;
+
     services = {
       fwupd.enable = true;
 

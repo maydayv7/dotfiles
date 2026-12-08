@@ -1,12 +1,12 @@
 ## Spotify Configuration ##
 {inputs, ...}: {
   flake.modules.homeManager.spotify = {
+    config,
     lib,
     pkgs,
-    osConfig ? {},
     ...
   }: let
-    isWM = (osConfig.programs.hyprland.enable or false) || (osConfig.programs.niri.enable or false);
+    isWM = builtins.elem config.gui.desktop ["hyprland" "niri"];
   in {
     imports = [inputs.spicetify.homeManagerModules.default];
     home.persist.directories = [
@@ -14,6 +14,7 @@
       ".cache/spotify"
     ];
 
+    stylix.targets.spicetify.enable = false;
     programs.spicetify =
       {
         enable = true;

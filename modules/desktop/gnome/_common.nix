@@ -1,15 +1,9 @@
-_: {
+{
   config,
   lib,
   pkgs,
   ...
-}: let
-  inherit
-    (lib)
-    gvariant
-    mkForce
-    ;
-in {
+}: {
   services = {
     # Session
     desktopManager.gnome.enable = true;
@@ -19,7 +13,7 @@ in {
     };
 
     # Initial Setup
-    gnome.gnome-initial-setup.enable = mkForce false;
+    gnome.gnome-initial-setup.enable = lib.mkForce false;
   };
 
   # Excluded Packages
@@ -35,7 +29,7 @@ in {
         "org/gnome/desktop/peripherals/touchpad".tap-to-click = true;
         "org/gnome/desktop/interface" = {
           cursor-theme = config.stylix.cursor.name;
-          cursor-size = gvariant.mkInt32 config.stylix.cursor.size;
+          cursor-size = lib.gvariant.mkInt32 config.stylix.cursor.size;
         };
       };
     }

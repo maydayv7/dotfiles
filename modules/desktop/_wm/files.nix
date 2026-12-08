@@ -14,6 +14,7 @@
   in {
     imports = [inputs.luciole.nixosModules.default];
 
+    programs.luciole.enable = true;
     services.udisks2.enable = true;
     services.dbus.packages = [package];
     xdg.portal = {

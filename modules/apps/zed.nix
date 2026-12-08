@@ -20,6 +20,7 @@ in {
       ".local/share/zed"
     ];
 
+    stylix.targets.zed.enable = true;
     programs.zed-editor = {
       enable = true;
       package = pkgs.zed-editor;

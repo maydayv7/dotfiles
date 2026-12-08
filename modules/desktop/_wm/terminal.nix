@@ -6,6 +6,7 @@
     lib,
     ...
   }: {
+    stylix.targets.kitty.enable = true;
     programs.kitty = {
       enable = true;
       themeFile = lib.mkDefault "Catppuccin-Macchiato";

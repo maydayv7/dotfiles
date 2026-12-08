@@ -3,53 +3,35 @@ _: {
   flake.modules = {
     nixos.qt = {
       config,
-      lib,
       pkgs,
       ...
     }: let
-      inherit (lib) mkOption types;
       cfg = config.gui.qt;
     in {
-      options.gui.qt = {
-        theme = mkOption {
-          description = "QT Application Theme";
-          type = types.str;
-          default = "";
-        };
-
-        package = mkOption {
-          description = "QT Theme Package";
-          type = types.package;
-          default = pkgs.adwaita-qt;
-        };
+      # Kvantum Style
+      stylix.targets.qt.enable = false;
+      qt = {
+        enable = true;
+        platformTheme = "qt5ct";
+        style = "kvantum";
       };
 
-      # Kvantum Style
-      config = {
-        stylix.targets.qt.enable = false;
-        qt = {
-          enable = true;
-          platformTheme = "qt5ct";
-          style = "kvantum";
+      environment = {
+        sessionVariables = {
+          QT_QPA_PLATFORMTHEME = config.qt.platformTheme;
+          QT_STYLE_OVERRIDE = config.qt.style;
         };
 
-        environment = {
-          sessionVariables = {
-            QT_QPA_PLATFORMTHEME = config.qt.platformTheme;
-            QT_STYLE_OVERRIDE = config.qt.style;
-          };
+        systemPackages = [
+          cfg.package
+          pkgs.libsForQt5.qt5ct
+          pkgs.kdePackages.qt6ct
+        ];
 
-          systemPackages = [
-            cfg.package
-            pkgs.libsForQt5.qt5ct
-            pkgs.kdePackages.qt6ct
-          ];
-
-          etc."xdg/Kvantum/kvantum.kvconfig".text = ''
-            [General]
-            theme=${cfg.theme}
-          '';
-        };
+        etc."xdg/Kvantum/kvantum.kvconfig".text = ''
+          [General]
+          theme=${cfg.theme}
+        '';
       };
     };
 
@@ -65,8 +47,7 @@ _: {
         standard_dialogs=xdgdesktopportal
       '';
     in {
-      gui._unmanaged = ["qt"];
-
+      stylix.targets.qt.enable = false;
       home.file = {
         ".config/Kvantum" = lib.mkIf (cfg ? package) {
           source = "${cfg.package}/share/Kvantum";

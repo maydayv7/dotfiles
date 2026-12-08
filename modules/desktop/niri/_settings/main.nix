@@ -1,5 +1,5 @@
 ## Compositor Settings
-_: {
+{
   config,
   lib,
   pkgs,

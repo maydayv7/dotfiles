@@ -116,6 +116,8 @@ in {
     };
 
     homeManager.shell = {config, ...}: {
+      stylix.targets.micro.enable = true;
+
       home.persist = {
         files = [
           ".bash_history"

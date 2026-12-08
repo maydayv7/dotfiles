@@ -9,21 +9,24 @@
 in {
   flake.modules = {
     nixos.gnome.imports = [
+      ./_common.nix
       (base.nixos or {})
-      (import ./_common.nix {})
       (main.nixos or {})
       nixos.qt
       nixos.gtk
     ];
 
-    homeManager.gnome.imports =
-      [
-        (base.home or {})
-        (main.home or {})
-        homeManager.qt
-        homeManager.gtk
-      ]
-      ++ # Desktop Settings
-      builtins.map (p: import p {inherit util files;}) (util.map.modules.list ./_settings);
+    homeManager.gnome = {
+      gui.desktop = "gnome";
+      imports =
+        [
+          (base.home or {})
+          (main.home or {})
+          homeManager.qt
+          homeManager.gtk
+        ]
+        ++ # Desktop Settings
+        map (p: import p {inherit util files;}) (util.map.modules.list ./_settings);
+    };
   };
 }

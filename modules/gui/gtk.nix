@@ -4,7 +4,11 @@
 in {
   flake.modules = {
     nixos.gtk = {pkgs, ...}: {
-      # Environment Setup
+      stylix.targets = {
+        gtk.enable = false;
+        gtksourceview.enable = true;
+      };
+
       programs.dconf.enable = true;
       services.dbus.packages = [pkgs.dconf];
       environment = {
@@ -21,8 +25,12 @@ in {
       pkgs,
       ...
     }: {
+      stylix.targets = {
+        gtk.enable = false;
+        gtksourceview.enable = true;
+      };
+
       home = {
-        # Configuration
         persist.directories = [
           ".config/dconf"
           ".config/gtk-3.0"
@@ -36,8 +44,6 @@ in {
         };
       };
 
-      # Theming
-      gui._unmanaged = ["gtk"];
       dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
       gtk = let
         theme = {

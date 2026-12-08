@@ -41,12 +41,7 @@ in {
                 }
               )
             ]
-            ++
-            # Default Modules
-            lib.optionals defaults [
-              modules.homeManager.default
-              inputs.stylix.homeModules.stylix
-            ];
+            ++ lib.optional defaults modules.homeManager.standalone;
         }
     )
     config.configurations.homeManager;

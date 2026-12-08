@@ -27,22 +27,7 @@ in {
                   nixpkgs.pkgs = flake.legacyPackages.${system};
                 }
               ]
-              ++
-              # Default Modules
-              lib.optionals defaults (util.map.array [
-                  "base"
-                  "boot"
-                  "filesystem"
-                  "cpu"
-                  "gpu"
-                  "nix"
-                  "user"
-                  "secrets"
-                  "shell"
-                  "theme"
-                  "fonts"
-                ]
-                flake.modules.nixos);
+              ++ lib.optional defaults flake.modules.nixos.default;
           }
       )
       config.configurations.nixos;

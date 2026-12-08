@@ -33,6 +33,7 @@
 
     # Media Player
     services.playerctld.enable = true;
+    stylix.targets.mpv.enable = true;
     programs.mpv = {
       enable = true;
       defaultProfiles = ["gpu-hq"];

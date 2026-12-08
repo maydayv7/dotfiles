@@ -9,22 +9,22 @@
       {
         name = "FabricAPI";
         id = "P7dR8mSH";
-        url = "https://cdn.modrinth.com/data/P7dR8mSH/versions/998R2rNP/fabric-api-0.166.0%2B26.3.jar";
-        hash = "sha512-3g0aUCz8/MWU4DOOkcL8+SoSOdR5BKwsPFCYDuEyxnbbpqvYHNlEnNsDg2V2g8KG9b/FwbwWCcaxO9Vp02NR0g==";
+        url = "https://cdn.modrinth.com/data/P7dR8mSH/versions/MkVuWdxf/fabric-api-0.168.0%2B26.3.jar";
+        hash = "sha512-VjfcLK62scOXNA+AZrTsPbRCuhsaSAGhCo926UZrL9e64NqFb9fMONHzLQtA1TDj5bGDleTrJvn1TIYInnceIQ==";
       }
       {
         name = "FabricKotlin";
         id = "Ha28R6CL";
-        url = "https://cdn.modrinth.com/data/Ha28R6CL/versions/SKW1BTL3/fabric-language-kotlin-1.14.2%2Bkotlin.2.4.21.jar";
-        hash = "sha512-f7R1xKfnvfjQrKS1eYpYo1TFFEPVsfvePozzTfv3GR70I4tfB9COyUkOwYCzcWJFIzJsOtRdTtKyvlQd6UB+XQ==";
+        url = "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar";
+        hash = "sha512-q7pZVXok8ajQHV00EGvqSrOvXiCjMpygnsg4JHEF6s3K34xrv4yUp4SWI99rKO+rF91vvjcppXyDr5gttumqxw==";
       }
 
       # Performance
       {
         name = "Lithium";
         id = "gvQqBUqZ";
-        url = "https://cdn.modrinth.com/data/gvQqBUqZ/versions/fWv5bnZk/lithium-fabric-0.26.3%2Bmc26.3.jar";
-        hash = "sha512-LKkvtTATXSut3wukzE+Tl2I0h2o4xKoCtIeyVSQA8AWvz77r9Tc/tDlv4gIFN6QtdZe42lpSuQQ1XvUdX+8HrQ==";
+        url = "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Lal8mJGR/lithium-fabric-0.26.4%2Bmc26.3.jar";
+        hash = "sha512-Az+FgTsLyv6EilXddBubGjBoXc33dKkiUHv2Nxaxa/0PwShW/8TKPHajb23HMxCn39xLbcnjXCGkSCYnsdMLhQ==";
       }
       {
         name = "Krypton";
@@ -41,14 +41,14 @@
       {
         name = "ScalableLux";
         id = "Ps1zyz6x";
-        url = "https://cdn.modrinth.com/data/Ps1zyz6x/versions/g4eqNSKd/ScalableLux-fabric-mc26.3-0.3.0-alpha.0.6-all.jar";
-        hash = "sha512-3tWpOfsgq4HB8zsUfKm5gFB3Pbso3/Ft+TnH1We2JoCVIplOyNv7mef0mNxqTmLyXhQah9GO+0P3P8WtFWnMyQ==";
+        url = "https://cdn.modrinth.com/data/Ps1zyz6x/versions/Rk0njkTn/ScalableLux-fabric-mc26.3-0.3.0-alpha.0.7-all.jar";
+        hash = "sha512-IqF2ye+Lk5tWkvuCDnsvBR/o01vjeZqifzUv+yTjMg2xRjvPXc6XDQ6KDTzwm3zyALeEdvuBVWy2w18Ve8YWrw==";
       }
       {
         name = "C2ME";
         id = "VSNURh3q";
-        url = "https://cdn.modrinth.com/data/VSNURh3q/versions/aOP6eqZA/c2me-fabric-mc26.3-0.4.2-alpha.0.116.jar";
-        hash = "sha512-XbUT0F+QnXsJ0DW0Dw0xlF7IkR9Ne3X6JYu25jOHYbiEfJ0YBNQLZH4Xgc/BQ/990OCkOJ8Z7EbgMb57u3tQUg==";
+        url = "https://cdn.modrinth.com/data/VSNURh3q/versions/uJXIGMNg/c2me-fabric-mc26.3-0.4.2-alpha.0.126.jar";
+        hash = "sha512-dmftFU8hFeqAduCiXFhQ+CJMTL4OiZ8jbxzAUop3L9ub0Mhw8GWvlz/P453csfkEZM3xrZ4shKMOfl4I5zD+xQ==";
       }
 
       # Server-side
@@ -67,28 +67,28 @@
       {
         name = "Veinminer";
         id = "OhduvhIc";
-        url = "https://cdn.modrinth.com/data/OhduvhIc/versions/QMYktnGo/veinminer-fabric-2.13.0.jar";
-        hash = "sha512-YiXgklZ+xXiDRYX4+VvGOEhxjisxdXmCk0xptd05w7T1xe4qlURxhKR2Q1vVzh+2DfYonZnAZWLjN96eaAGsUg==";
+        url = "https://cdn.modrinth.com/data/OhduvhIc/versions/drjxSKGX/veinminer-fabric-2.14.1.jar";
+        hash = "sha512-Zmm2zOJq+6Z4y9lejpNk7+VzOuUkvmdzvWvBqzfNQAucUjUQ33v4WfewM84O6UqxG0eFwQHtvy5JWmbaWYZI6g==";
       }
       {
         name = "VeinminerEnchant";
         id = "4sP0LXxp";
-        url = "https://cdn.modrinth.com/data/4sP0LXxp/versions/2Y8IKaDH/veinminer-enchant-2.13.0.jar";
-        hash = "sha512-qn2o9vVSYM1jxnNiEslji/S/0UlisffMUHhU5srhR77ZRccZElYbFavXa5M/P+EiQuscRBz1TS+HYbI7qIBXEg==";
+        url = "https://cdn.modrinth.com/data/4sP0LXxp/versions/8PcSaPJW/veinminer-enchant-2.14.1.jar";
+        hash = "sha512-3bptUVh+jtz2qZYyGXepyKjsjLeUTMsUArl7jucHnJkVptvKc1sK4NwHhR5JExqTGHO4sSNzLj7rDjNQLmx/0Q==";
       }
 
       # Server and Client
       {
         name = "DistantHorizons";
         id = "uCdwusMi";
-        url = "https://cdn.modrinth.com/data/uCdwusMi/versions/TGgEbP9A/DistantHorizons-3.3.4-26.3-fabric-neoforge.jar";
-        hash = "sha512-C5CxsI2Zl0v8PI6Gss6yUuL5FxXtZrklAEwoM1+0Thvdu7a4BD5NTVPIftJHeJzReIsbpOP0OU7+FU4MWc/yNg==";
+        url = "https://cdn.modrinth.com/data/uCdwusMi/versions/76CRwgQe/DistantHorizons-3.4.0-26.3-fabric-neoforge.jar";
+        hash = "sha512-uFTh37dgaEAx5Ck3rJcq/vhw9phhF30z9Zh8WDneXS20dHpqzHOBWq5zi/8m6t5zSKD57vL3oct2nVBOGyqrHw==";
       }
       {
         name = "JEI";
         id = "u6dRKJwZ";
-        url = "https://cdn.modrinth.com/data/u6dRKJwZ/versions/hif1VmML/jei-26.3-fabric-31.17.0.109.jar";
-        hash = "sha512-JuFLNc2KxqJg50t5Msb0gWcUYF2VPgoYlDdh7Z8uL/LGKQ5T9aWBgRgJ5stdzoHI2Jt8oq9B+sDNeAB2hAN7sw==";
+        url = "https://cdn.modrinth.com/data/u6dRKJwZ/versions/s5IfQyC6/jei-26.3-fabric-31.24.0.132.jar";
+        hash = "sha512-WyPU15wp3/H3C949PHHxrc2YmcfMVANEatSvcn8XNy81IutO4kxHXZiKYgvTk7jaujKk10S8xVIrE75wUgf4Vg==";
       }
       {
         name = "Jade";

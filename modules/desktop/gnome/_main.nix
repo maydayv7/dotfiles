@@ -15,7 +15,10 @@ in {
     # Color Scheme
     stylix = {
       base16Scheme = scheme;
-      targets.gnome.enable = false;
+      targets = {
+        gnome.enable = false;
+        gnome-text-editor.enable = true;
+      };
     };
 
     # Essential Utilities
@@ -170,6 +173,7 @@ in {
         base16Scheme = lib.mkIf (osConfig == null) scheme;
         targets = {
           gnome.enable = true;
+          gnome-text-editor.enable = true;
           ghostty.enable = true;
           firefox = {
             enable = true;

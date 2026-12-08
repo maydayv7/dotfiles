@@ -1,29 +1,33 @@
 ## Font Configuration ##
 _: let
-  shared = {pkgs, ...}: {
-    stylix.fonts = {
-      sansSerif = {
-        package = pkgs.adwaita-fonts;
-        name = "Adwaita Sans";
-      };
-      serif = {
-        package = pkgs.eb-garamond;
-        name = "EB Garamond";
-      };
-      monospace = {
-        package = pkgs.custom.fonts;
-        name = "Iosvmata";
-      };
-      emoji = {
-        package = pkgs.twitter-color-emoji;
-        name = "Twitter Color Emoji";
-      };
-      sizes = {
-        applications = 11;
-        desktop = 11;
-        popups = 10;
-        terminal = 12;
-      };
+  targets = {
+    font-packages.enable = true;
+    fontconfig.enable = true;
+  };
+
+  emojiFont = "Twitter Color Emoji";
+  fonts = pkgs: {
+    sansSerif = {
+      package = pkgs.adwaita-fonts;
+      name = "Adwaita Sans";
+    };
+    serif = {
+      package = pkgs.eb-garamond;
+      name = "EB Garamond";
+    };
+    monospace = {
+      package = pkgs.custom.fonts;
+      name = "Iosvmata";
+    };
+    emoji = {
+      package = pkgs.twitter-color-emoji;
+      name = emojiFont;
+    };
+    sizes = {
+      applications = 11;
+      desktop = 11;
+      popups = 10;
+      terminal = 12;
     };
   };
 in {
@@ -32,7 +36,10 @@ in {
     pkgs,
     ...
   }: {
-    imports = [shared];
+    stylix = {
+      inherit targets;
+      fonts = fonts pkgs;
+    };
 
     fonts = {
       enableDefaultPackages = true;
@@ -85,6 +92,8 @@ in {
     pkgs,
     osConfig ? null,
     ...
-  }:
-    lib.mkIf (osConfig == null) (shared {inherit pkgs;});
+  }: {
+    stylix.targets = targets;
+    stylix.fonts = lib.mkIf (osConfig == null) (fonts pkgs);
+  };
 }

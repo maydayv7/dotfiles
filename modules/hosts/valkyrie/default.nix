@@ -111,11 +111,11 @@ in {
         scheme = "secure";
 
         # Kernel
-        kernel = "lts";
+        kernel = "zen";
         kernelModules = [
           "nvme"
           "thunderbolt"
-          "asus-wmi" # ! # asus-armoury
+          "asus-armoury"
         ];
 
         # Nix Tools

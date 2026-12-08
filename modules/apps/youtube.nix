@@ -6,10 +6,9 @@ in {
     config,
     lib,
     pkgs,
-    osConfig ? {},
     ...
   }: let
-    isWM = (osConfig.programs.hyprland.enable or false) || (osConfig.programs.niri.enable or false);
+    isWM = builtins.elem config.gui.desktop ["hyprland" "niri"];
     style =
       if isWM
       then "@import url('https://youtubemusic.catppuccin.com/src/${config.catppuccin.flavor}.css');"

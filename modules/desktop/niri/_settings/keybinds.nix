@@ -1,5 +1,5 @@
 ## Compositor Binds
-_: {lib, ...}: {
+{lib, ...}: {
   wayland.windowManager.niri.settings = {
     input.disable-power-key-handling = true;
     binds = let

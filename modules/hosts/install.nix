@@ -1,12 +1,5 @@
 # Install Media
 {
-  config,
-  inputs,
-  ...
-}: let
-  inherit (config) util;
-  inherit (config.flake) files;
-in {
   configurations.nixos.install = {
     system = "x86_64-linux";
     module = {
@@ -14,17 +7,10 @@ in {
       pkgs,
       ...
     }: {
-      imports = [
-        (import ../desktop/_install.nix {inherit util files inputs;})
+      imports = [../desktop/_install.nix];
 
-        # Disabled Modules
-        (
-          {lib, ...}: {
-            sops.secrets = lib.mkForce {};
-            home-manager.sharedModules = lib.mkForce [];
-          }
-        )
-      ];
+      sops.secrets = lib.mkForce {};
+      home-manager.sharedModules = lib.mkForce [];
 
       # Environment
       networking.hostId = builtins.substring 0 8 (builtins.hashString "md5" "install");

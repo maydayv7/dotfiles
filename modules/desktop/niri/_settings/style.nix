@@ -1,5 +1,5 @@
 ## Style
-_: {
+{
   config,
   lib,
   osConfig ? null,

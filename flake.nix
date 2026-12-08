@@ -118,7 +118,7 @@
 
     # Windows Subsystem for Linux
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL"; # ! # ?ref=release-26.11
+      url = "github:nix-community/NixOS-WSL?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

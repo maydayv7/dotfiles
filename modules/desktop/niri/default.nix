@@ -24,13 +24,16 @@ in {
       ]
       ++ map (f: f.nixos or {}) features;
 
-    homeManager.niri.imports =
-      [
-        (base.home or {})
-        homeManager.qt
-        homeManager.gtk
-      ]
-      ++ map (f: f.home or {}) features
-      ++ map (p: import p args) (util.map.modules.list ./_settings);
+    homeManager.niri = {
+      gui.desktop = "niri";
+      imports =
+        [
+          (base.home or {})
+          homeManager.qt
+          homeManager.gtk
+        ]
+        ++ map (f: f.home or {}) features
+        ++ util.map.modules.list ./_settings;
+    };
   };
 }

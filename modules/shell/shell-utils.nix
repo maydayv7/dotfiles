@@ -50,7 +50,14 @@ in {
       };
     };
 
-    homeManager.shell-utils = _: {
+    homeManager.shell-utils = {
+      stylix.targets = {
+        bat.enable = true;
+        btop.enable = true;
+        yazi.enable = true;
+        zellij.enable = true;
+      };
+
       home.persist = {
         files = [".hstr_favorites"];
         directories = [

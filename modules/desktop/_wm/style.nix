@@ -28,25 +28,27 @@ in {
 
   home = {
     config,
+    options,
     lib,
     pkgs,
-    options,
     osConfig ? null,
     ...
   }: let
-    inherit (lib) attrNames elem filter genAttrs hasPrefix;
     theme = "${pkgs.custom.adw-catppuccin}/share/adw-catppuccin/macchiato";
 
     # Use Catppuccin over Stylix
     alias = {qt = "kvantum";};
     except = ["kitty"];
-    targets = filter (n: !hasPrefix "_" n) (attrNames options.stylix.targets);
-    derived = filter (t: elem (alias.${t} or t) (attrNames config.catppuccin) && !elem t except) targets;
+    targets = lib.filter (name: !lib.hasPrefix "_" name) (lib.attrNames options.stylix.targets);
+    overlaps = lib.filter (name: builtins.hasAttr (alias.${name} or name) config.catppuccin && !lib.elem name except) targets;
   in {
     imports = [inputs.catppuccin.homeModules.catppuccin];
     config = {
-      stylix = lib.mkIf (osConfig == null) (stylix pkgs);
-      gui._unmanaged = derived ++ ["spicetify"];
+      stylix = lib.mkMerge [
+        (lib.mkIf (osConfig == null) (stylix pkgs))
+        {targets = lib.genAttrs overlaps (_: {enable = lib.mkForce false;});}
+      ];
+
       catppuccin =
         {
           enable = true;
@@ -56,10 +58,10 @@ in {
           hyprland.enable = false;
           obsidian.enable = false;
           gtk.icon.enable = false;
-          firefox.force = true;
           kvantum.enable = false;
+          firefox.force = true;
         }
-        // genAttrs except (_: {enable = false;});
+        // lib.genAttrs except (_: {enable = false;});
 
       # GTK Theme
       gtk = {

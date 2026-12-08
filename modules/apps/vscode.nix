@@ -7,12 +7,11 @@ in {
     config,
     lib,
     pkgs,
-    osConfig ? {},
     ...
   }: let
     font = config.stylix.fonts.monospace.name;
     terminal = config.home.sessionVariables."TERMINAL" or "";
-    isGnome = osConfig.services.desktopManager.gnome.enable or false;
+    isGnome = config.gui.desktop == "gnome";
   in {
     xdg.mimeApps = let
       mime = util.build.mime {
@@ -25,6 +24,7 @@ in {
       associations.added = mime;
     };
 
+    stylix.targets.vscode.enable = false;
     programs.vscode = {
       enable = true;
       package = pkgs.unstable.vscode.override {

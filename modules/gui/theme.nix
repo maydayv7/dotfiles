@@ -37,35 +37,27 @@
   cli = {lib, ...}: {
     stylix = {
       enable = lib.mkDefault true;
+      autoEnable = false;
       image = lib.mkDefault files.wallpapers.Beauty;
       polarity = lib.mkDefault "dark";
       base16Scheme = files.colors.campbell;
     };
+  };
+
+  desktopTargets.stylix = {
+    autoEnable = false;
+    targets.nixos-icons.enable = true;
   };
 in {
   flake.modules = {
     nixos.theme-cli = {
       imports = [inputs.stylix.nixosModules.stylix cli];
       home-manager.sharedModules = [{stylix.overlays.enable = false;}];
-      stylix = {
-        autoEnable = false;
-        homeManagerIntegration.autoImport = false;
-      };
+      stylix.homeManagerIntegration.autoImport = false;
     };
 
     homeManager.theme-cli = {
-      config,
-      lib,
-      options,
-      ...
-    }: {
       imports = [inputs.stylix.homeModules.stylix cli];
-      stylix = {
-        autoEnable = true;
-        targets =
-          lib.mapAttrs (name: _: {enable = lib.mkDefault (config.programs.${name}.enable or false);})
-          (lib.filterAttrs (_: target: (target.enable.type.name or null) == "bool") options.stylix.targets);
-      };
     };
 
     nixos.theme = {
@@ -78,70 +70,40 @@ in {
       stl = config.stylix;
       inherit (cfg) enable;
     in {
-      imports = [inputs.stylix.nixosModules.stylix desktop];
+      imports = [inputs.stylix.nixosModules.stylix desktop desktopTargets];
 
-      options.gui = {
-        enable = lib.mkEnableOption "Graphical Desktop Session";
-        fancy = lib.mkEnableOption "Enable Fancy GUI Effects";
-        display = lib.mkOption {
-          description = "Main GUI Display";
-          type = lib.types.str;
-          default = "eDP-1";
-          example = "HDMI-A-1";
+      stylix = {
+        inherit enable;
+        homeManagerIntegration = {
+          autoImport = true;
+          followSystem = true;
         };
-        wallpaper = lib.mkOption {
-          type = lib.types.enum (lib.attrNames files.wallpapers);
-          default = "Beauty";
-          apply = image: files.wallpapers."${image}";
-        };
+
+        image = cfg.wallpaper;
+        targets.console.enable = true;
       };
 
-      config = {
-        stylix = {
-          inherit enable;
-          autoEnable = true;
-          homeManagerIntegration = {
-            autoImport = true;
-            followSystem = true;
-          };
+      home-manager.sharedModules = lib.optionals (!enable) [
+        config.stylix.homeManagerIntegration.module
+      ];
 
-          image = cfg.wallpaper;
-          targets = {
-            console.enable = true;
-            plymouth.enable = false;
-            chromium.enable = false;
-          };
-        };
+      environment.systemPackages = lib.optionals enable [
+        stl.icons.package
+        stl.cursor.package
+      ];
 
-        home-manager.sharedModules = lib.optionals (!enable) [
-          config.stylix.homeManagerIntegration.module
-        ];
-
-        environment.systemPackages = lib.optionals enable [
-          stl.icons.package
-          stl.cursor.package
-        ];
-
-        programs.gnupg.agent.pinentryPackage = pkgs.pinentry-egui;
-      };
+      programs.gnupg.agent.pinentryPackage = pkgs.pinentry-egui;
     };
 
     homeManager.theme = {
-      config,
       lib,
       pkgs,
       osConfig ? null,
       ...
     }: {
-      imports = [modules.homeManager.fonts];
+      imports = [modules.homeManager.fonts desktopTargets];
 
-      options.gui._unmanaged = lib.mkOption {
-        description = "Stylix targets handled manually";
-        type = lib.types.listOf lib.types.str;
-        default = [];
-      };
-
-      config.stylix = lib.mkMerge [
+      stylix = lib.mkMerge [
         (lib.mkIf (osConfig == null) (
           (desktop {inherit lib pkgs;}).stylix
           // {
@@ -151,16 +113,7 @@ in {
         ))
         {
           enable = lib.mkDefault true;
-          targets = lib.mkMerge [
-            {
-              gnome.enable = lib.mkDefault false;
-              firefox.enable = lib.mkDefault false;
-              vscode.enable = lib.mkDefault false;
-              obsidian.enable = lib.mkDefault false;
-              nixcord.enable = lib.mkDefault false;
-            }
-            (lib.genAttrs (lib.unique config.gui._unmanaged) (_: {enable = false;}))
-          ];
+          targets.x11.enable = true;
         }
       ];
     };

@@ -4,15 +4,14 @@
     config,
     lib,
     pkgs,
-    osConfig ? {},
     ...
   }: let
     inherit (config.apps.obsidian) vault;
     target = "Documents/Notes";
     targetPath = "${config.home.homeDirectory}/${target}";
 
-    isGnome = osConfig.services.desktopManager.gnome.enable or false;
-    isWM = (osConfig.programs.hyprland.enable or false) || (osConfig.programs.niri.enable or false);
+    isGnome = config.gui.desktop == "gnome";
+    isWM = builtins.elem config.gui.desktop ["hyprland" "niri"];
     theme =
       if isGnome
       then pkgs.custom.obsidian-adwaita
@@ -37,6 +36,7 @@
         '';
       };
 
+      stylix.targets.obsidian.enable = false;
       programs.obsidian = {
         enable = true;
         vaults.${target} = {};

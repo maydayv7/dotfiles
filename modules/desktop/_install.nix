@@ -1,12 +1,12 @@
 ## Install Media Desktop Configuration ##
-_: {
+{
   lib,
   pkgs,
   ...
 }: let
   inherit (lib) mkForce;
 in {
-  imports = [(import ./gnome/_common.nix {})];
+  imports = [./gnome/_common.nix];
 
   services = {
     displayManager.gdm = {

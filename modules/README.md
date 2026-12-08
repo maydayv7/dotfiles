@@ -4,7 +4,7 @@ The `modules` directory contains the custom configuration modules that form the 
 
 - Directories are purely organizational
 - Files prefixed with `_` are not auto-imported
-- [`core`](./core): `flake-parts` plumbing that wires everything together
+- [`flake`](./flake) defines the flake outputs and default import profiles
 - [`lib`](./lib/README.md): custom utility functions exposed through `util`, with helper files excluded from auto-import
 - [`hosts`](./hosts): per-device configuration, declared as `configurations.nixos.<host>` and `configurations.homeManager.<user@host>`, composing the modules below
 - [`users`](./users/): user accounts and user-specific Home Manager configurations
@@ -16,6 +16,8 @@ An overview of every configuration module in this repository.
 - **Type** indicates whether a module extends `flake.modules.nixos`, `flake.modules.homeManager`, or both
 - **★** marks modules imported by default
 - **◇** marks WSL-compatible modules (' for HM-only)
+
+The [profiles](./flake/profiles.nix) define the NixOS defaults and the Home Manager `default`, `standalone`, and `cli` imports.
 
 #### WSL
 
@@ -94,6 +96,7 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 
 | Module        | Type | Description         |
 | ------------- | ---- | ------------------- |
+| `gui` ★       | Both | Shared GUI options  |
 | `theme` ★     | Both | System-wide theming |
 | `theme-cli` ◇ | Both | CLI/TUI theming     |
 | `fonts` ★     | Both | System fonts        |
@@ -138,11 +141,6 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 | `user-cli` ◇      | Both  | User CLI setup                       |
 | `user` ★          | Both  | User accounts & Home Manager wiring  |
 | `security`        | Both  | Security & hardening                 |
-
-### [`users`](./users)
-
-The `core` Home Manager profiles `default` and `cli` compose the standard and
-CLI base modules respectively.
 
 ### [`virt`](./virt)
 
@@ -211,10 +209,11 @@ The following are the custom configuration options exposed by the modules above.
     - `vc-port`: Port for [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) - Ex. `24454`
 
 - [`gui`](./gui) -
-  - `enable`: Enable Graphical Desktop Session - `true / false`
-  - `fancy`: Enable Fancy GUI Effects - `true / false`
-  - `display`: Main GUI Display - Ex. `"HDMI-A-1"`
-  - `wallpaper`: Desktop Wallpaper Choice (taken from `files.wallpapers`)
+  - `enable`: Enable graphical desktop session - `true / false`
+  - `desktop`: Selected desktop profile - `"gnome"`, `"hyprland"`, `"niri"`, or `null`
+  - `fancy`: Enable fancy GUI effects - `true / false`
+  - `display`: Main GUI display - Ex. `"HDMI-A-1"`
+  - `wallpaper`: Desktop Wallpaper choice (taken from `files.wallpapers`)
   - `qt` -
     - `theme`: Qt application theme name
     - `package`: Qt theme package - Ex. `pkgs.adwaita-qt`

@@ -1,5 +1,5 @@
 ## Compositor Settings
-_: {
+{
   config,
   lib,
   osConfig ? {},
@@ -17,7 +17,7 @@ _: {
     angle = 90;
   };
 in {
-  gui._unmanaged = ["hyprland"];
+  stylix.targets.hyprland.enable = false;
   wayland.windowManager.hyprland = {
     # ? # Use 'nwg-displays' to configure monitors
     extraConfig = ''

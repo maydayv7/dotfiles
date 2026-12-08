@@ -1,4 +1,4 @@
-_: _: {
+{
   wayland.windowManager.niri = {
     ## Keybindings
     settings.binds = let

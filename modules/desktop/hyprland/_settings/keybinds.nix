@@ -1,5 +1,5 @@
 ## Compositor Binds
-_: {lib, ...}: let
+{lib, ...}: let
   lua = import ./_lib.nix lib;
   inherit (lua) combo bind bindOpts exec;
 

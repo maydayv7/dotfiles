@@ -1,5 +1,5 @@
 ## Compositor Plugins
-_: {
+{
   lib,
   pkgs,
   osConfig ? {},
