@@ -540,16 +540,16 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796336507,
-        "narHash": "sha256-RG+wFLJzWI58MYYsb4v0D716NYIXMO8vHc/CYX0OqV0=",
+        "lastModified": 1796736817,
+        "narHash": "sha256-xAcx7kw0XKDF33/76PbunuN19CEMWNm08Wsde/cvU48=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "785dcadc9e39d3f1b8aaad7866c1285a4be66460",
+        "rev": "cee9d89f85be28be2a7439f300edaccf13da9454",
         "type": "github"
       },
       "original": {
         "owner": "noctalia-dev",
-        "ref": "v1.0.0",
+        "ref": "v1.1.0",
         "repo": "luciole",
         "type": "github"
       }
@@ -732,11 +732,24 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1795761588,
-        "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk=",
-        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "lastModified": 1796087880,
+        "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -761,6 +774,25 @@
         "owner": "AshleyYakeley",
         "ref": "v0.6.0",
         "repo": "NixVirt",
+        "type": "github"
+      }
+    },
+    "noctalia": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1796736917,
+        "narHash": "sha256-cYii5OGvs1KscSM72T1zr0BuTxSM6OyaRiGtIzCTwxs=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "rev": "e0a4374110154eda3c0d012f70a4e375f0f33a27",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "ref": "v5.7.0",
+        "repo": "noctalia",
         "type": "github"
       }
     },
@@ -857,6 +889,7 @@
           "stable"
         ],
         "nixvirt": "nixvirt",
+        "noctalia": "noctalia",
         "proprietary": "proprietary",
         "sops": "sops",
         "spicetify": "spicetify",

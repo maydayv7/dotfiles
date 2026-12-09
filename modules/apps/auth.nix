@@ -9,7 +9,11 @@ in {
   };
 
   flake.modules.homeManager.auth = {pkgs, ...}: {
-    home.packages = [pkgs.ente-auth];
+    home.packages = with pkgs; [
+      ente-auth
+      keepass-diff
+    ];
+
     programs.keepassxc = {
       enable = true;
       autostart = false;

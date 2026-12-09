@@ -12,7 +12,6 @@
       resources
 
       # Utilities
-      hyprpicker
       nwg-displays
       pwvucontrol
       wev

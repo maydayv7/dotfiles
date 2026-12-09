@@ -47,11 +47,12 @@ in {
       (bind (combo ["SUPER"] "Return") (exec (runOnce "resources")))
       (bind (combo ["SUPER" "SHIFT"] "equal") (exec "pypr toggle calc"))
       (bind (combo [] "XF86Calculator") (exec "qalculate-gtk"))
+      (bind (combo [] "XF86WebCam") (exec "snapshot"))
 
       # Utilities
       (bind (combo ["SUPER"] "A") (exec "noctalia msg panel-toggle launcher"))
       (bind (combo ["SUPER"] "slash") (exec "noctalia msg plugin maydayv7/keyhelp:controller all toggle hyprland"))
-      (bind (combo ["SUPER" "SHIFT"] "C") (exec "${runOnce "hyprpicker"} -arf hex"))
+      (bind (combo ["SUPER" "SHIFT"] "C") (exec "noctalia msg color-pick"))
       (bind (combo ["SUPER" "SHIFT"] "B") (exec (runOnce "overskride")))
       (bind (combo ["SUPER"] "D") (exec (runOnce "nwg-displays")))
       (bind (combo ["SUPER" "SHIFT"] "P") (exec "pwvucontrol"))
@@ -74,7 +75,6 @@ in {
     permission =
       (map (path: permission (exact path) "screencopy" "allow") [
         "${config.wayland.windowManager.hyprland.portalPackage}/libexec/.xdg-desktop-portal-hyprland-wrapped"
-        (lib.getExe pkgs.hyprpicker)
         "${pkgs.gpu-screen-recorder}/bin/.wrapped/gpu-screen-recorder"
         "${config.programs.noctalia.package}/bin/.noctalia-wrapped"
       ])
@@ -84,10 +84,6 @@ in {
 
     ## Layer Rules
     layer_rule = [
-      {
-        match.namespace = "^(hyprpicker)$";
-        no_anim = true;
-      }
       {
         match.namespace = "^(noctalia-.*)$";
         no_anim = true;

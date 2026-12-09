@@ -42,6 +42,7 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 | `inkscape`          | Home Manager | Vector editor                      |
 | `libreoffice`       | Home Manager | LibreOffice suite                  |
 | `media`             | Home Manager | Media utilities                    |
+| `mpv`               | Home Manager | Media player                       |
 | `network`           | Both         | Network tools & Wireshark          |
 | `notes`             | Home Manager | Obsidian Notes                     |
 | `onlyoffice`        | Home Manager | OnlyOffice suite                   |

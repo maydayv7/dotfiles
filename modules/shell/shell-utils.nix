@@ -68,7 +68,12 @@ in {
 
       programs = {
         btop.enable = true; # Resource Monitor
-        zellij.enable = true; # Terminal Multiplexer
+
+        # Terminal Multiplexer
+        zellij = {
+          enable = true;
+          extraConfig = files.zellij;
+        };
 
         # Text Search
         ripgrep = {

@@ -7,7 +7,6 @@
   nixos = {
     config,
     lib,
-    pkgs,
     ...
   }: let
     inherit (config.programs.luciole) package;
@@ -23,8 +22,6 @@
         "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
       });
     };
-
-    environment.systemPackages = [pkgs.file-roller];
   };
 
   home = _: {
@@ -58,7 +55,7 @@
     };
 
     xdg.mimeApps.defaultApplications = util.build.mime {
-      archive = ["org.gnome.FileRoller.desktop"];
+      archive = ["dev.noctalia.luciole.desktop"];
       directory = ["dev.noctalia.luciole.desktop"];
     };
 

@@ -3,6 +3,7 @@ _: {
   flake.modules.nixos.docker = {pkgs, ...}: {
     virtualisation.docker = {
       enable = true;
+      enableOnBoot = false;
       daemon.settings = {
         bip = "10.203.0.1/24";
         "default-address-pools" = [

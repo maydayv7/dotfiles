@@ -11,24 +11,27 @@ _: {
 
     boot = {
       plymouth.extraConfig = "DeviceScale=2";
-      kernelParams = ["amdgpu.abmlevel=0"] ++ lib.optionals perf ["usbcore.autosuspend=-1"];
+      kernelParams =
+        [
+          "amdgpu.abmlevel=0"
+          "pcie_aspm.policy=powersupersave"
+        ]
+        ++ lib.optional perf "usbcore.autosuspend=-1";
     };
 
     environment.etc."xdg/uwsm/env-hyprland" = lib.mkIf (config.hardware.gpu.enable && perf) {
-      text = ''
-        export AQ_DRM_DEVICES=/dev/dri/nvidia-dgpu:/dev/dri/integrated-gpu
-      '';
+      text = "export AQ_DRM_DEVICES=/dev/dri/nvidia-dgpu:/dev/dri/integrated-gpu";
     };
-
-    services.kmscon.config.font-size = lib.mkForce 24;
 
     services = {
       fwupd.enable = true;
+      kmscon.config.font-size = lib.mkForce 24;
 
       # Remap Keys
       udev.extraHwdb = ''
         evdev:name:ASUSTek Computer Inc. N-KEY Device:*
-          KEYBOARD_KEY_7003f=sysrq # F6 -> PrtSc Key
+          KEYBOARD_KEY_ff31007c=f20 # Mic mute -> F20
+          KEYBOARD_KEY_7003f=sysrq  # F6 -> Print Screen
       '';
 
       # ASUS Software

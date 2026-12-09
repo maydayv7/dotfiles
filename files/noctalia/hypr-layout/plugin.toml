@@ -1,9 +1,8 @@
 # Hyprland Layout Indicator
 id = "maydayv7/hyprland-layout"
 name = "Hyprland Layout"
-version = "1.1.0"
+version = "1.1.1"
 plugin_api = 54
-min_noctalia = "5.6.0"
 author = "maydayv7"
 license = "GPL-3.0-only"
 tags = ["hyprland", "layout"]

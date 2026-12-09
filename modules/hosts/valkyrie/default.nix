@@ -1,4 +1,4 @@
-# Valkyrie - ASUS ROG Zephyrus G14
+# Valkyrie - ASUS ROG Zephyrus G14 (GA402XV)
 {
   config,
   inputs,
@@ -36,6 +36,7 @@
     "handbrake"
     "inkscape"
     "media"
+    "mpv"
     "audio"
     "easyeffects"
     "gearlever"
@@ -99,7 +100,13 @@ in {
           (dev.nixos or {})
           #vm.nixos
         ]
-        ++ util.map.array ["asus-zephyrus-ga402x-nvidia"] inputs.hardware.nixosModules;
+        ++ util.map.array [
+          "common-cpu-amd-pstate"
+          "common-gpu-amd"
+          "common-pc-laptop"
+          "common-pc-ssd"
+        ]
+        inputs.hardware.nixosModules;
 
       networking.hostId = builtins.substring 0 8 (builtins.hashString "md5" "valkyrie");
 
@@ -132,9 +139,17 @@ in {
           cores = 8;
           mode = "performance";
         };
+
         gpu = {
           enable = true;
           model = "nvidia";
+        };
+        nvidia = {
+          open = true;
+          prime = {
+            amdgpuBusId = "PCI:101:0:0";
+            nvidiaBusId = "PCI:1:0:0";
+          };
         };
       };
 

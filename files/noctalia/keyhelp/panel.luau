@@ -315,7 +315,7 @@ function onExit()
   onClose()
 end
 
-function onKey(chord, pressed)
+function onKey(chord, pressed, repeated)
   if not pressed or loading or errorMessage then
     return
   end
@@ -327,6 +327,8 @@ function onKey(chord, pressed)
     revealResult(selectedRow + 8)
   elseif chord == "Page_Up" then
     revealResult(selectedRow - 8)
+  elseif repeated then
+    return
   elseif chord == "ctrl+Home" then
     resetResults()
     revealResult(1)

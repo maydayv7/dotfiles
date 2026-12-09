@@ -7,11 +7,12 @@
       papers
       pix
       playerctl
+      snapshot
       transmission_4-gtk
     ];
   };
 
-  home = {pkgs, ...}: {
+  home = {
     # Default Applications
     xdg.mimeApps.defaultApplications = util.build.mime {
       audio = ["org.gnome.Lollypop.desktop"];
@@ -24,7 +25,6 @@
 
     # Persisted Files
     home.persist.directories = [
-      ".config/mpv"
       ".local/share/lollypop"
       ".config/pix"
       ".local/share/pix"
@@ -33,11 +33,5 @@
 
     # Media Player
     services.playerctld.enable = true;
-    stylix.targets.mpv.enable = true;
-    programs.mpv = {
-      enable = true;
-      defaultProfiles = ["gpu-hq"];
-      scripts = [pkgs.mpvScripts.mpris];
-    };
   };
 }

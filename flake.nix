@@ -56,8 +56,9 @@
     # LLM Agents
     llm.url = "github:numtide/llm-agents.nix";
 
-    # File Manager
-    luciole.url = "github:noctalia-dev/luciole/v1.0.0";
+    # Noctalia Shell
+    noctalia.url = "github:noctalia-dev/noctalia/v5.7.0";
+    luciole.url = "github:noctalia-dev/luciole/v1.1.0";
 
     # Desktop Icons
     dicons = {

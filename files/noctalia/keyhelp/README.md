@@ -7,8 +7,8 @@ The focused application selects the initial tab.
 - Tab / Shift+Tab: move between controls
 - Ctrl+Tab / Ctrl+Shift+Tab: switch application tabs and clear search
 - Mouse wheel / touchpad: scroll through all matching shortcuts
-- Up / Down: highlight and reveal the previous/next result
-- Page Up / Page Down: move 8 results backward/forward
+- Up / Down: Press or hold to move through results one at a time
+- Page Up / Page Down: Press or hold to move through results eight at a time
 - Ctrl+Home / Ctrl+End: jump to the first/last result
 - Ctrl+F: focus search without losing its text
 - Clear: clear search and focus the input

@@ -36,6 +36,11 @@
         _props.hotkey-overlay-title = "Calculator";
       };
 
+      "XF86WebCam" = {
+        spawn = ["snapshot"];
+        _props.hotkey-overlay-title = "Camera";
+      };
+
       # Shell
       "Super+A" = {
         spawn = sh "noctalia msg panel-toggle launcher";
@@ -64,7 +69,7 @@
 
       # Utilities
       "Super+Shift+C" = {
-        spawn = runOnce "hyprpicker" "-arf hex";
+        spawn = ["noctalia" "msg" "color-pick"];
         _props.hotkey-overlay-title = "Color Picker";
       };
 

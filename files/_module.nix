@@ -119,5 +119,8 @@ in {
       apply = file: builtins.fromJSON (builtins.readFile file);
       extension = ".json";
     };
+
+    # Terminal Multiplexer
+    zellij = builtins.readFile ./zellij.kdl;
   };
 }

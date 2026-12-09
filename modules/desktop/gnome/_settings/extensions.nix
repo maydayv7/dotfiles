@@ -39,8 +39,8 @@
         disable = true;
       }
       {
-        package = gpu-supergfxctl-switch;
-        disable = !osConfig.services.supergfxd.enable or false;
+        package = asus-gpu-switcher;
+        disable = !osConfig.services.asusd.enable or false;
       }
       {
         package = solaar-extension;

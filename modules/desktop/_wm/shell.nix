@@ -4,11 +4,14 @@
     config,
     osConfig ? {},
     lib,
+    inputs,
     ...
   }: let
     output = osConfig.gui.display or "";
     sync = config.services.syncthing.enable;
   in {
+    imports = [inputs.noctalia.homeModules.default];
+
     home.persist.directories = [
       ".cache/noctalia"
       ".local/state/noctalia"

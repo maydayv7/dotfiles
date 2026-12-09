@@ -2,6 +2,7 @@
 
 ### December
 
+- Add `mpv`
 - Use `luciole` instead of `strata`
 - Add Cloudflare WARP module
 - Use [`karere`](https://github.com/tobagin/karere) instead of `zapzap`
