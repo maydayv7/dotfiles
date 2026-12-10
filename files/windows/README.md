@@ -8,9 +8,7 @@ Use [UniGetUI](https://github.com/devolutions/unigetui) to install all [programs
 
 ## Windhawk
 
-Can't live without this quintessential piece of software on this otherwise dysfunctional OS.
-
-Use [Windhawk-Backup-Manager](https://github.com/osmanonurkoc/Windhawk-Backup-Manager) to backup/restore all mods.
+Can't live without [this](https://windhawk.net/) quintessential piece of software on this otherwise dysfunctional OS.
 
 ## AutoHotKey v2
 

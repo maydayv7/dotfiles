@@ -1,0 +1,427 @@
+{
+  "format": "windhawk-user-data-v1",
+  "appSettings": {
+    "language": "en",
+    "theme": "dark",
+    "disableUpdateCheck": false,
+    "devModeOptOut": false,
+    "hideTrayIcon": false,
+    "alwaysCompileModsLocally": false,
+    "dontAutoShowToolkit": false,
+    "disableToolkitHotkey": false,
+    "modTasksDialogDelay": 5000,
+    "loggingVerbosity": 0,
+    "engine": {
+      "loggingVerbosity": 0,
+      "include": ["dwm.exe"],
+      "exclude": [],
+      "injectIntoCriticalProcesses": false,
+      "injectIntoIncompatiblePrograms": false,
+      "injectIntoGames": false
+    }
+  },
+  "mods": [
+    {
+      "modId": "alt-tab-delayer",
+      "version": "1.2.0",
+      "name": "Alt+Tab window delayer",
+      "settings": {
+        "delay": 150
+      }
+    },
+    {
+      "modId": "alt-tab-per-monitor",
+      "version": "1.2.1",
+      "name": "Alt+Tab per monitor",
+      "settings": {
+        "altTabLocation": "cursor",
+        "altTabWindows": "cursorMonitor",
+        "winAltTabLocation": "primary",
+        "winAltTabWindows": "allMonitors"
+      }
+    },
+    {
+      "modId": "caffeine",
+      "version": "0.7",
+      "name": "Caffeine",
+      "settings": {
+        "autoActivate": 0,
+        "preventSleep": 1,
+        "preventDisplayOff": 1,
+        "iconSize": 16,
+        "activeColorR": 255,
+        "activeColorG": 180,
+        "activeColorB": 0,
+        "inactiveColorR": 128,
+        "inactiveColorG": 128,
+        "inactiveColorB": 128,
+        "iconShape": 0,
+        "logVerbose": 1
+      }
+    },
+    {
+      "modId": "custom-desktop-watermark",
+      "version": "1.2.0",
+      "name": "Custom Desktop Watermark",
+      "settings": {
+        "lines[0].text": "Windows 11 Pro x64 (25H2)",
+        "lines[0].title": 0,
+        "lines[0].bold": 1,
+        "lines[0].align": "right",
+        "lines[1].text": "ASUS ROG Zephyrus G14 2023",
+        "lines[1].title": 0,
+        "lines[1].bold": 1,
+        "lines[2].text": "Owned by V7",
+        "classic": 1
+      }
+    },
+    {
+      "modId": "disable-windows-shortcuts",
+      "version": "1.3.1",
+      "name": "Disable Windows Shortcuts",
+      "settings": {
+        "SpecialShortcuts.DisableWinA": "off",
+        "SpecialShortcuts.DisableWinC": "block",
+        "SpecialShortcuts.DisableWinK": "off",
+        "SpecialShortcuts.DisableWinN": "off",
+        "SpecialShortcuts.DisableWinP": "off",
+        "SpecialShortcuts.DisableWinU": "off",
+        "SpecialShortcuts.DisableWinSlash": "off",
+        "StandardShortcuts.DisableWinKey": 0,
+        "StandardShortcuts.DisableCtrlEsc": 0,
+        "StandardShortcuts.DisableAltShift": 0,
+        "StandardShortcuts.DisableWinSpace": 0,
+        "StandardShortcuts.DisableOfficeHotkeys": 0,
+        "StandardShortcuts.DisableWinTab": 0,
+        "StandardShortcuts.DisableWinUp": 0,
+        "StandardShortcuts.DisableWinDown": 0,
+        "StandardShortcuts.DisableWinLeft": 0,
+        "StandardShortcuts.DisableWinRight": 0,
+        "StandardShortcuts.DisableWinShiftUp": 0,
+        "StandardShortcuts.DisableWinShiftDown": 0,
+        "StandardShortcuts.DisableWinShiftLeft": 0,
+        "StandardShortcuts.DisableWinShiftRight": 0,
+        "StandardShortcuts.DisableWinCtrlShiftB": 0,
+        "StandardShortcuts.DisableWinB": 0,
+        "StandardShortcuts.DisableWinD": 0,
+        "StandardShortcuts.DisableWinE": 0,
+        "StandardShortcuts.DisableWinF": 0,
+        "StandardShortcuts.DisableWinF1": 0,
+        "StandardShortcuts.DisableWinG": 1,
+        "StandardShortcuts.DisableWinH": 0,
+        "StandardShortcuts.DisableWinI": 0,
+        "StandardShortcuts.DisableWinJ": 0,
+        "StandardShortcuts.DisableWinM": 0,
+        "StandardShortcuts.DisableWinO": 0,
+        "StandardShortcuts.DisableWinQ": 0,
+        "StandardShortcuts.DisableWinR": 1,
+        "StandardShortcuts.DisableWinS": 0,
+        "StandardShortcuts.DisableWinT": 0,
+        "StandardShortcuts.DisableWinV": 0,
+        "StandardShortcuts.DisableWinW": 0,
+        "StandardShortcuts.DisableWinX": 0,
+        "StandardShortcuts.DisableWinY": 0,
+        "StandardShortcuts.DisableWinZ": 0,
+        "StandardShortcuts.DisableWinHome": 0,
+        "StandardShortcuts.DisableWinShiftC": 0,
+        "StandardShortcuts.DisableWinShiftM": 0,
+        "StandardShortcuts.DisableWinComma": 0,
+        "StandardShortcuts.DisableWinPause": 0,
+        "StandardShortcuts.DisableWinCtrlD": 0,
+        "StandardShortcuts.DisableWinCtrlF": 0,
+        "StandardShortcuts.DisableWinCtrlF4": 0,
+        "StandardShortcuts.DisableWinCtrlLeft": 0,
+        "StandardShortcuts.DisableWinCtrlRight": 0,
+        "StandardShortcuts.DisableWinNumbers": 0,
+        "StandardShortcuts.DisableWinShiftNumbers": 0,
+        "StandardShortcuts.DisableWinCtrlNumbers": 0,
+        "StandardShortcuts.DisableWinAltNumbers": 0,
+        "StandardShortcuts.DisableWinPlus": 0,
+        "StandardShortcuts.DisableWinMinus": 0,
+        "StandardShortcuts.DisableWinEsc": 0,
+        "StandardShortcuts.DisableWinCtrlEnter": 0,
+        "StandardShortcuts.DisableWinCtrlC": 0,
+        "StandardShortcuts.DisableWinCtrlN": 0,
+        "StandardShortcuts.DisableWinCtrlO": 0,
+        "StandardShortcuts.DisableWinCtrlS": 0,
+        "StandardShortcuts.DisableWinShiftR": 0,
+        "StandardShortcuts.DisableWinShiftS": 0,
+        "StandardShortcuts.DisableWinShiftT": 0,
+        "StandardShortcuts.DisableWinAltK": 0,
+        "StandardShortcuts.DisableWinPeriod": 0,
+        "StandardShortcuts.DisableWinSemicolon": 0,
+        "StandardShortcuts.DisableWinPrtSc": 0,
+        "StandardShortcuts.DisableWinAltD": 0,
+        "StandardShortcuts.DisableWinAltB": 0,
+        "StandardShortcuts.DisableWinAltR": 0,
+        "StandardShortcuts.DisableWinAltG": 0,
+        "StandardShortcuts.DisableWinAltPrtSc": 0,
+        "StandardShortcuts.DisableWinAltT": 0,
+        "StandardShortcuts.DisableWinAltM": 0,
+        "StandardShortcuts.DisableWinCtrlQ": 0
+      }
+    },
+    {
+      "modId": "explorer-details-better-file-sizes",
+      "version": "1.6",
+      "name": "Better file sizes in Explorer details",
+      "settings": {
+        "calculateFolderSizes": "everything",
+        "sortSizesMixFolders": 1,
+        "disableKbOnlySizes": "1",
+        "useIecTerms": 0
+      }
+    },
+    {
+      "modId": "keep-rainmeter-always-bottom",
+      "version": "1.1.2",
+      "name": "Keep Rainmeter Always on Desktop"
+    },
+    {
+      "modId": "keyboard-shortcut-actions",
+      "version": "1.0.1",
+      "name": "Keyboard Shortcut Actions",
+      "settings": {
+        "HotkeyActions[0].Hotkey": "Win+Q",
+        "HotkeyActions[0].Action": "ACTION_SEND_KEYPRESS",
+        "HotkeyActions[0].AdditionalArgs": "Alt+F4",
+        "HotkeyActions[1].Hotkey": "Win+T",
+        "HotkeyActions[1].Action": "ACTION_START_PROCESS",
+        "HotkeyActions[1].AdditionalArgs": "wt.exe",
+        "HotkeyActions[2].Hotkey": "Win+F",
+        "HotkeyActions[2].Action": "ACTION_START_PROCESS",
+        "HotkeyActions[2].AdditionalArgs": "notepad.exe",
+        "HotkeyActions[3].Hotkey": "Win+W",
+        "HotkeyActions[3].Action": "ACTION_START_PROCESS",
+        "HotkeyActions[3].AdditionalArgs": "firefox.exe"
+      }
+    },
+    {
+      "modId": "modernize-folder-picker-dialog",
+      "version": "1.0.0",
+      "name": "Modernize Folder Picker Dialog"
+    },
+    {
+      "modId": "notifications-placement",
+      "version": "1.2.4",
+      "name": "Customize Windows notifications placement",
+      "settings": {
+        "monitor": 1,
+        "monitorInterfaceName": "",
+        "horizontalPlacement": "center",
+        "horizontalDistanceFromScreenEdge": 0,
+        "verticalPlacement": "top",
+        "verticalDistanceFromScreenEdge": -20,
+        "animationDirection": "fromRight"
+      }
+    },
+    {
+      "modId": "perform-speedtest-redirect",
+      "version": "1.3.0",
+      "name": "Perform Speed Test Redirect",
+      "settings": {
+        "commandMode": 0,
+        "actionText": "https://speed.cloudflare.com/",
+        "targetSubstrings[0]": "linkid=2324916",
+        "targetSubstrings[1]": "linkid=2325015"
+      }
+    },
+    {
+      "modId": "shell-flyout-positions",
+      "version": "1.3.1",
+      "name": "Shell Flyout Positions",
+      "settings": {
+        "notificationCenter.horizontalAlignment": "right",
+        "notificationCenter.horizontalShift": -200,
+        "actionCenter.horizontalAlignment": "same",
+        "actionCenter.horizontalShift": 0,
+        "startMenu.horizontalAlignment": "windowsDefault",
+        "startMenu.horizontalShift": 0,
+        "startMenu.verticalAlignment": "bottom",
+        "startMenu.verticalShift": 0
+      }
+    },
+    {
+      "modId": "slick-window-arrangement",
+      "version": "1.0.2",
+      "name": "Slick Window Arrangement",
+      "settings": {
+        "SnapWindowsWhenDragging": 1,
+        "SnapWindowsDistance": 25,
+        "KeysToDisableSnapping.Ctrl": 0,
+        "KeysToDisableSnapping.Alt": 1,
+        "KeysToDisableSnapping.Shift": 0,
+        "SlidingAnimation": 1,
+        "SnapWindowsWhenSliding": 1,
+        "SlidingAnimationSlowdown": 15
+      }
+    },
+    {
+      "modId": "taskbar-auto-hide-keyboard-only",
+      "version": "2.3.1",
+      "name": "Taskbar auto-hide fine tuning",
+      "settings": {
+        "mode": "windowsDefault",
+        "showTemporarilyHotkey": "Alt+Escape",
+        "toggleAlwaysShowHotkey": "Win+Z",
+        "toggleAlwaysShowMouseEvent": "disabled",
+        "showTemporarilyDurationMs": 1000,
+        "winKeyAction": "showTaskbarOpenStartIfShown",
+        "oldTaskbarOnWin11": 0
+      }
+    },
+    {
+      "modId": "taskbar-auto-hide-when-maximized",
+      "version": "1.2.6",
+      "name": "Taskbar auto-hide when maximized",
+      "settings": {
+        "mode": "intersected",
+        "foregroundWindowOnly": 1,
+        "excludedPrograms[0]": "GHelper.exe",
+        "primaryMonitorOnly": 0,
+        "oldTaskbarOnWin11": 0
+      }
+    },
+    {
+      "modId": "taskbar-dock-animation-plus",
+      "version": "2.0.1",
+      "name": "Taskbar Dock Animation Plus",
+      "settings": {
+        "AnimationType": 0,
+        "MaxScale": 130,
+        "EffectRadius": 50,
+        "SpacingFactor": 50,
+        "BounceDelay": 500,
+        "FocusDuration": 150,
+        "DisableVerticalBounce": 1,
+        "TaskbarLabelsMode": 0,
+        "ExcludeSystemButtonsMode": 1,
+        "LerpSpeed": 60,
+        "DisableBounce": 0
+      }
+    },
+    {
+      "modId": "taskbar-icon-size",
+      "version": "1.3.11",
+      "name": "Taskbar height and icon size",
+      "settings": {
+        "TaskbarHeight": 54,
+        "IconSize": 24,
+        "TaskbarButtonWidth": 48,
+        "IconSizeSmall": 20,
+        "TaskbarButtonWidthSmall": 32
+      }
+    },
+    {
+      "modId": "taskbar-show-desktop-button-aero-peek",
+      "version": "1.0.2",
+      "name": "Aero Peek on \"Show desktop\" button hover",
+      "settings": {
+        "hoverDelay": 500
+      }
+    },
+    {
+      "modId": "taskbar-start-button-position",
+      "version": "1.3.4",
+      "name": "Start button always on the left",
+      "settings": {
+        "otherSystemButtonsOnTheLeft": 0,
+        "startMenuOnTheLeft": 1,
+        "searchMenuPositionInAllCases": 0
+      }
+    },
+    {
+      "modId": "taskbar-thumbnail-reorder",
+      "version": "1.1.5",
+      "name": "Taskbar Thumbnail Reorder",
+      "settings": {
+        "oldTaskbarOnWin11": 0
+      }
+    },
+    {
+      "modId": "taskbar-tray-system-icon-tweaks",
+      "version": "1.3.2",
+      "name": "Taskbar tray system icon tweaks",
+      "settings": {
+        "hideVolumeIcon": 0,
+        "hideNetworkIcon": 0,
+        "hideBatteryIcon": 0,
+        "grayscaleBatteryIcon": 0,
+        "hideMicrophoneIcon": 0,
+        "hideGeolocationIcon": 0,
+        "hideStudioEffectsIcon": 0,
+        "hideRecallIcon": 0,
+        "hideLanguageBar": 1,
+        "hideLanguageSupplementaryIcons": 0,
+        "hideBellIcon": "never",
+        "showDesktopButtonWidth": 15
+      }
+    },
+    {
+      "modId": "toggle-hidden-files",
+      "version": "1.1.0",
+      "name": "Toggle Hidden Files",
+      "settings": {
+        "toggleProtectedFiles": 1,
+        "systemFilesShortcutModifier": "shift"
+      }
+    },
+    {
+      "modId": "virtual-desktop-helper",
+      "version": "2.6.0",
+      "name": "Virtual Desktop Helper",
+      "settings": {
+        "WindowsVersion": "win11_26100",
+        "EnableSwitchDesktop": 1,
+        "SwitchDesktopModifier": "alt",
+        "EnableMoveWindow": 1,
+        "MoveWindowModifier": "alt+shift",
+        "MovePrevDesktopKey": "",
+        "MoveNextDesktopKey": "",
+        "FollowMovedWindow": 0,
+        "MaxDesktops": 9,
+        "AnimateDesktopSwitch": 1,
+        "EnablePrevNextDesktop": 1,
+        "UtilityModifier": "alt",
+        "PrevDesktopKey": "Q",
+        "NextDesktopKey": "X",
+        "LastDesktopKey": "Q",
+        "EnablePinWindow": 0,
+        "PinKey": "P",
+        "UnpinKey": ""
+      }
+    },
+    {
+      "modId": "virtual-desktop-taskbar-order",
+      "version": "1.1",
+      "name": "Virtual Desktop Preserve Taskbar Order",
+      "settings": {
+        "oldTaskbarOnWin11": 0
+      }
+    },
+    {
+      "modId": "windows-11-notification-center-styler",
+      "version": "1.8",
+      "name": "Windows 11 Notification Center Styler",
+      "settings": {
+        "theme": "Unified",
+        "styleConstants[0]": "",
+        "themeResourceVariables[0]": ""
+      }
+    },
+    {
+      "modId": "windows-11-taskbar-styler",
+      "version": "1.11.2",
+      "name": "Windows 11 Taskbar Styler",
+      "settings": {
+        "theme": "Luminosity_variant_Dock",
+        "styleConstants[0]": "",
+        "controlStyles[0].target": "",
+        "controlStyles[0].styles[0]": "",
+        "themeResourceVariables[0]": "",
+        "clickThroughTaskbar": 0,
+        "xamlDiagnosticsHandling": "alert"
+      }
+    }
+  ]
+}
