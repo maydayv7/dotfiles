@@ -75,14 +75,14 @@
               {{ <js.mobile /> }}
             {%- endblock script -%}
           </div>
-          <div>
-            {{ <social.socials_bar /> }}
+          {{ <social.socials_bar /> }}
+          <div class="footer__controls">
+            {%- block webring -%}
+              {{ <footer.webrings config /> }}
+            {%- endblock webring -%}
             {%- block theme -%}
               {{ <footer.theme config /> }}
             {%- endblock theme -%}
-            {%- block webring -%}
-              {{ <footer.webring config /> }}
-            {%- endblock webring -%}
           </div>
         </footer>
       {%- endblock footer -%}

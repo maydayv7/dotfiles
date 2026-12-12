@@ -101,7 +101,8 @@ reddit_profile = "https://reddit.com/u/maydayv7"
 github_profile = "https://github.com/maydayv7"
 discord_profile = "https://discord.com/users/519513852648357929"
 
-# Webring
-webring = true
-webring_name = "❄️"
-webring_url = "https://nixwebr.ing"
+# Webrings
+webrings = [
+  { url = "https://nixwebr.ing", icon = "webrings/nix.svg", alt = "Nix webring" },
+  { url = "https://codingclub.in/webring", icon = "webrings/cciitg.svg", alt = "Coding Club IITG webring" },
+]

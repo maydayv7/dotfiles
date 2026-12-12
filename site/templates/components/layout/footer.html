@@ -8,24 +8,31 @@
 {% endcomponent footer.copyright %}
 {% component footer.theme(config) %}
   <div class="theme-container js-only">
-    <div class="theme_before"></div>
-    <div class="theme-content">
-      <label for="theme-select">Theme:</label>
-      <select id="theme-select"
-              data-cookie-domain="{{ config.extra.theme_cookie_domain | default(value='') }}">
-        {% for theme in config.extra.color_schemes %}
-          <option value="{{ theme }}"
-                  {% if (config.extra.theme_color or "red") == theme %} selected{% endif %}>{{ theme }}</option>
-        {% endfor %}
-      </select>
-    </div>
-    <div class="theme_after"></div>
+    <label for="theme-select">Theme:</label>
+    <select id="theme-select"
+            data-cookie-domain="{{ config.extra.theme_cookie_domain | default(value='') }}">
+      {% for theme in config.extra.color_schemes %}
+        <option value="{{ theme }}"
+                {% if (config.extra.theme_color or "red") == theme %} selected{% endif %}>{{ theme }}</option>
+      {% endfor %}
+    </select>
   </div>
 {% endcomponent footer.theme %}
-{% component footer.webring(config) %}
-  {% if config.extra.webring %}
-    <div class="webring">
-      <a href="{{ config.extra.webring_url }}/prev/{{ config.extra.author }}">&lt;- prev</a>&nbsp;<a href="{{ config.extra.webring_url }}">{{ config.extra.webring_name }}</a>&nbsp;<a href="{{ config.extra.webring_url }}/next/{{ config.extra.author }}">next -&gt;</a>
-    </div>
+{% component footer.webrings(config) %}
+  {% if config.extra.webrings %}
+    <nav class="webrings" aria-label="Webrings">
+      {% for ring in config.extra.webrings %}
+        {% if not loop.first %}<span aria-hidden="true">::</span>{% endif %}
+        <div class="webring">
+          <a href="{{ ring.url }}/prev/{{ config.extra.author }}"
+             aria-label="Previous site in the {{ ring.alt }}">←</a>
+          <a href="{{ ring.url }}" title="{{ ring.alt }}">
+            <img src="{{ get_url(path=ring.icon) }}" alt="{{ ring.alt }}" />
+          </a>
+          <a href="{{ ring.url }}/next/{{ config.extra.author }}"
+             aria-label="Next site in the {{ ring.alt }}">→</a>
+        </div>
+      {% endfor %}
+    </nav>
   {% endif %}
-{% endcomponent footer.webring %}
+{% endcomponent footer.webrings %}

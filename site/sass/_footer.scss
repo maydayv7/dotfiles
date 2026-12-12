@@ -23,21 +23,17 @@
     text-align: center;
   }
 
-  .socials-bar {
+  .socials-bar,
+  .webrings {
     display: flex;
-    flex-direction: row;
     justify-content: center;
-    margin: 5px;
 
     a {
       background: unset;
     }
 
     img {
-      filter: var(--image-filter);
-      margin: 5px;
-      -webkit-filter: var(--image-filter);
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease;
 
       &:hover {
         transform: scale(1.1);
@@ -45,28 +41,38 @@
     }
   }
 
-  .theme {
-    &-container {
-      display: flex;
-      justify-content: center;
-    }
+  .socials-bar {
+    margin: 5px;
 
-    &_before {
-      transition: flex 0.5s;
-      flex-grow: 0;
-      @media (max-width: $tablet-max-width) {
-        flex-grow: 1;
+    img {
+      filter: var(--image-filter);
+      margin: 5px;
+    }
+  }
+
+  &__controls {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    row-gap: 0.5rem;
+
+    @media (min-width: ($tablet-max-width + 1px)) {
+      grid-template-columns: 1fr auto 1fr;
+
+      .webrings {
+        grid-area: 1 / 2;
+      }
+
+      .theme-container {
+        grid-area: 1 / 1;
+        justify-self: start;
       }
     }
+  }
 
-    &-content {
-      display: flex;
-      align-items: center;
-    }
-
-    &_after {
-      flex-grow: 1;
-    }
+  .theme-container {
+    display: flex;
+    align-items: center;
   }
 
   #theme-select {
@@ -88,13 +94,37 @@
     }
   }
 
+  .webrings {
+    align-items: center;
+    gap: 0.5rem;
+
+    span {
+      color: var(--accent);
+    }
+  }
+
   .webring {
-    font-size: 0.8rem;
-    text-align: center;
-    margin: 5px;
+    display: flex;
 
     a {
+      display: grid;
+      place-items: center;
+      width: clamp(2rem, 12vw, 2.5rem);
+      height: 2.75rem;
+      font-size: 1.25rem;
       text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--accent-secondary);
+      }
+    }
+
+    img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      filter: brightness(0) var(--image-filter);
     }
   }
 }

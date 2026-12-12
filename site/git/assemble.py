@@ -39,6 +39,7 @@ def export(source, output, base_url):
         "math",
         "js",
         "processed_images",
+        "webrings",
     ):
         src, dst = source / asset, output / asset
         if src.is_dir():
