@@ -74,6 +74,7 @@ in {
             dart-code.dart-code # Dart
             dart-code.flutter # Flutter
             jnoortheen.nix-ide # Nix
+            mkhl.shfmt # Shell
             ms-vscode.cpptools # C/C++
             redhat.java # Java
             rust-lang.rust-analyzer # Rust
@@ -106,6 +107,7 @@ in {
       packages = with pkgs; [
         nixd
         alejandra
+        shfmt
       ];
 
       persist.directories = [

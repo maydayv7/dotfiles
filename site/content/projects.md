@@ -44,6 +44,14 @@ XIIRegexBuilder is an FPGA-accelerated regular expression matching engine that c
 at line-rate.
 It features a custom 32-bit soft-processor core designed specifically for NFA traversal, enabling dynamic runtime regex updates without requiring FPGA re-synthesis."""
 tools = ["Verilog", "C++", "Python"]
+
+[[extra.projects]]
+name = "Dicons"
+repo = "maydayv7/dicons"
+description = """
+`dicons` is a desktop icon manager for Wayland compositors that support layer shell, including Hyprland and Sway.
+Features include drag-and-drop file management, image and document thumbnails, and desktop mirroring across multiple monitors."""
+tools = ["C++", "GTK4", "GTK4 Layer Shell"]
 +++
 
 {% for project in page.extra.projects %}

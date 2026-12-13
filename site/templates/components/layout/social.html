@@ -66,21 +66,21 @@
              alt="Twitter Badge" />
       </a>
     {%- endif -%}
-    {%- if config.extra.reddit_profile -%}
-      <a href="{{ config.extra.reddit_profile }}"
+    {%- if config.extra.linkedin_profile -%}
+      <a href="{{ config.extra.linkedin_profile }}"
          style="text-decoration: none">
-        {%- set reddit_image = resize_image(path="../static/social/reddit.png", width=33, height=33, op="scale", format="png") -%}
-        {%- set reddit_image_2x = resize_image(path="../static/social/reddit.png", width=66, height=66, op="scale", format="png") -%}
-        {%- set reddit_image_3x = resize_image(path="../static/social/reddit.png", width=99, height=99, op="scale", format="png") -%}
-        <img src="{{ reddit_image.url }}"
-             srcset="{{ reddit_image_2x.url }} 2x,
-                     {{ reddit_image_3x.url }} 3x"
+        {%- set linkedin_image = resize_image(path="../static/social/linkedin.png", width=33, height=33, op="scale", format="png") -%}
+        {%- set linkedin_image_2x = resize_image(path="../static/social/linkedin.png", width=66, height=66, op="scale", format="png") -%}
+        {%- set linkedin_image_3x = resize_image(path="../static/social/linkedin.png", width=99, height=99, op="scale", format="png") -%}
+        <img src="{{ linkedin_image.url }}"
+             srcset="{{ linkedin_image_2x.url }} 2x,
+                     {{ linkedin_image_3x.url }} 3x"
              width="33"
              height="33"
              loading="lazy"
              decoding="async"
              style="display: inline"
-             alt="Reddit Badge" />
+             alt="LinkedIn Profile Badge" />
       </a>
     {%- endif -%}
     {%- if config.extra.discord_profile -%}

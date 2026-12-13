@@ -109,9 +109,9 @@
     a {
       display: grid;
       place-items: center;
-      width: clamp(2rem, 12vw, 2.5rem);
-      height: 2.75rem;
-      font-size: 1.25rem;
+      width: clamp(2.25rem, 12vw, 3rem);
+      height: 3rem;
+      font-size: 1.75rem;
       text-decoration: none;
 
       &:hover,
@@ -121,8 +121,8 @@
     }
 
     img {
-      width: 24px;
-      height: 24px;
+      width: 2rem;
+      height: 2rem;
       object-fit: contain;
       filter: brightness(0) var(--image-filter);
     }

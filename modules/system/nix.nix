@@ -28,10 +28,6 @@
               "root"
               "@wheel"
             ];
-            trusted-users = [
-              "root"
-              "@wheel"
-            ];
 
             # Binary Cache
             inherit

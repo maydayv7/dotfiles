@@ -1,7 +1,9 @@
 ## LibreOffice Configuration ##
 {
   flake.modules.homeManager.libreoffice = {pkgs, ...}: {
-    home.packages = [pkgs.libreoffice];
-    home.persist.directories = [".config/libreoffice"];
+    home = {
+      packages = [pkgs.libreoffice];
+      persist.directories = [".config/libreoffice"];
+    };
   };
 }

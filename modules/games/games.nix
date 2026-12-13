@@ -10,7 +10,6 @@ in {
         protontricks.enable = true;
         localNetworkGameTransfers.openFirewall = true;
         remotePlay.openFirewall = true;
-        dedicatedServer.openFirewall = true;
       };
 
       # Game Mode

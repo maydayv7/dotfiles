@@ -14,7 +14,7 @@
   {
     name = "matiru";
     url = "https://github.com/maydayv7/matiru";
-    description = "Blockchain-Based Supply Chain Transparency for Agricultural Produce";
+    description = "Blockchain-based Supply Chain Transparency for Agricultural Produce";
     owner = "V7";
   }
   {
@@ -27,6 +27,12 @@
     name = "xiiregexbuilder";
     url = "https://github.com/maydayv7/xiiregexbuilder";
     description = "FPGA-Accelerated Regular Expression Matching Engine";
+    owner = "V7";
+  }
+  {
+    name = "dicons";
+    url = "https://github.com/maydayv7/dicons";
+    description = "Desktop icons for Wayland compositors with layer-shell support";
     owner = "V7";
   }
 ]

@@ -88,17 +88,17 @@ giscus = { enabled = true, repo = "maydayv7/dotfiles", repo_id = "R_kgDOHEEEUA",
 
 # Main Menu
 main_menu_items = [
+  { url = "/about/", name = "About" },
   { url = "/blog/", name = "Blog" },
   { url = "/projects/", name = "Projects" },
-  { url = "/about/", name = "About" },
   { url = "https://git.maydayv7.dev", name = "Git", external = true },
 ]
 
 # Socials Bar
 email = "mailto:mail@maydayv7.dev"
 feed_path = "/rss.xml"
-reddit_profile = "https://reddit.com/u/maydayv7"
 github_profile = "https://github.com/maydayv7"
+linkedin_profile = "https://www.linkedin.com/in/maydayv7/"
 discord_profile = "https://discord.com/users/519513852648357929"
 
 # Webrings

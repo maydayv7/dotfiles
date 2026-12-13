@@ -2,6 +2,8 @@
 
 ### December
 
+- Join Coding Club IITG Webring
+- Use Windhawk V2
 - Add `mpv`
 - Use `luciole` instead of `strata`
 - Add Cloudflare WARP module

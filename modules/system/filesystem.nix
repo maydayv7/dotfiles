@@ -75,16 +75,10 @@ in {
           system.fs.persist.enable = mkDefault false;
           environment.systemPackages = [pkgs.httm];
 
-          boot = {
-            supportedFilesystems = {
-              ntfs = true;
-              vfat = true;
-              zfs = true;
-            };
-            zfs = {
-              forceImportRoot = false;
-              unsafeAllowHibernation = mkDefault (cfg.scheme == "simple");
-            };
+          boot.supportedFilesystems = {
+            ntfs = true;
+            vfat = true;
+            zfs = true;
           };
 
           ## Disk Layout

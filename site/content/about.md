@@ -7,9 +7,10 @@ skip-meta = true
 
 # Who am I?
 
-I am **Vishrut Gurrala** (20M), studying Computer Science at IIT Guwahati
+I am **Vishrut Gurrala** (20M), studying Computer Science at IIT Guwahati.  
+Tech enthusiast (_read:_ fanatic) and avid reader.
 
-Tech enthusiast (_read:_ fanatic) and avid reader
+- Here’s my <a href="/resume.pdf" target="_blank" rel="noopener">résumé <span aria-hidden="true"></span></a>
 
 ## Digital Presence
 

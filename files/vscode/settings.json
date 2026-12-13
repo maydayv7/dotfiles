@@ -71,6 +71,9 @@
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff"
   },
+  "[shellscript]": {
+    "editor.defaultFormatter": "mkhl.shfmt"
+  },
   "[xml]": {
     "editor.defaultFormatter": "redhat.vscode-xml"
   },
