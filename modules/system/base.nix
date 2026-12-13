@@ -61,6 +61,9 @@ in {
       ...
     }: let
       cfg = config.system;
+      nyxKernels = lib.mapAttrs' (name: packages:
+        lib.nameValuePair "nyx_${lib.removePrefix "linuxPackages_" name}" packages)
+      (lib.filterAttrs (name: _: lib.hasPrefix "linuxPackages_" name) pkgs.nyxpkgs);
     in {
       imports = [modules.nixos.base-cli];
 
@@ -70,6 +73,7 @@ in {
           default = "lts";
           type = lib.types.enum (
             ["lts"]
+            ++ builtins.attrNames nyxKernels
             ++ (map (name: lib.removePrefix "linux_" name)
               (builtins.attrNames pkgs.linuxKernel.kernels))
           );
@@ -86,9 +90,11 @@ in {
         # Kernel Configuration
         boot = {
           kernelPackages =
-            if (cfg.kernel == "lts")
+            if cfg.kernel == "lts"
             then options.boot.kernelPackages.default
-            else pkgs.linuxKernel.packages."${"linux_" + cfg.kernel}";
+            else nyxKernels.${cfg.kernel} or pkgs.linuxKernel.packages."linux_${cfg.kernel}";
+
+          zfs.package = lib.mkIf (lib.hasPrefix "nyx_cachyos" cfg.kernel) pkgs.nyxpkgs.zfs_cachyos;
 
           initrd.availableKernelModules = lib.optionals (cfg.kernelModules != []) (
             cfg.kernelModules

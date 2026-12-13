@@ -118,7 +118,7 @@ in {
         scheme = "secure";
 
         # Kernel
-        kernel = "zen";
+        kernel = "nyx_cachyos-lto-znver4";
         kernelModules = [
           "nvme"
           "thunderbolt"

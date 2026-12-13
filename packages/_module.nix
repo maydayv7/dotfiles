@@ -34,6 +34,12 @@ in {
                   inherit system;
                   config = nixpkgsConfig;
                 };
+                nyxpkgs = nyx.utils.applyOverlay {
+                  pkgs = import nyx.inputs.nixpkgs {
+                    inherit system;
+                    config = nixpkgsConfig;
+                  };
+                };
 
                 disko = disko.packages."${system}";
                 llm = llm.packages."${system}";

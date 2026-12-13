@@ -263,7 +263,7 @@ in {
                 wantedBy = ["initrd.target"];
                 after = ["zfs-import-fspool.service"];
                 before = ["sysroot.mount"];
-                path = [pkgs.zfs];
+                path = [config.boot.zfs.package];
                 unitConfig.DefaultDependencies = "no";
                 serviceConfig.Type = "oneshot";
                 script = rollback;

@@ -2,6 +2,7 @@
 
 ### December
 
+- Use CachyOS kernel from [Chaotic Nyx](https://github.com/chaotic-cx/nyx)
 - Join Coding Club IITG Webring
 - Use Windhawk V2
 - Add `mpv`

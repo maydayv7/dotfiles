@@ -230,7 +230,7 @@ The following are the custom configuration options exposed by the modules above.
 
 - [`system`](./system) -
   - `homeModules`: Home Manager modules shared by all configured users
-  - `kernel`: Linux Kernel Variant to be used - `"lts"` or a suffix from `pkgs.linuxKernel.kernels`
+  - `kernel`: Linux Kernel Variant to be used - `"lts"`, a suffix from `pkgs.linuxKernel.kernels` or a kernel from [Chaotic Nyx](https://github.com/chaotic-cx/nyx) prefixed with `nyx_`
   - `kernelModules`: Linux Kernel Modules to load
   - `scheme`: Supported Boot Firmware Scheme - `null / "mbr" / "efi" / "secure"`
   - `fs` -
