@@ -97,20 +97,23 @@
     ## Window Rules
     extraConfig = ''
       window-rule {
-        match app-id="qalculate-gtk"
+        match app-id="^qalculate-gtk$"
         open-floating true
         default-column-width { proportion 0.5; }
         default-window-height { proportion 0.9; }
         default-floating-position relative-to="right" x=5 y=0
       }
       window-rule {
-        match app-id="com.saivert.pwvucontrol"
-        match app-id="io.github.kaii_lb.Overskride"
-        match app-id="nwg-displays"
-        match app-id="org.gnome.Settings"
-        match app-id="gnome-control-center"
+        match title="^Picture-in-[Pp]icture$"
+        match app-id="^dev[.]noctalia[.]luciole-chooser$"
+        match app-id="^xdg-desktop-portal-gtk$"
+        match app-id="^com[.]saivert[.]pwvucontrol$"
+        match app-id="^io[.]github[.]kaii_lb[.]Overskride$"
+        match app-id="^nwg-displays$"
+        match app-id="^org[.]gnome[.]Settings$"
+        match app-id="^gnome-control-center$"
         match app-id="^warp-taskbar$"
-        match app-id="zenity"
+        match app-id="^zenity$"
         open-floating true
       }
     '';

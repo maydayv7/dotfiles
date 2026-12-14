@@ -30,6 +30,7 @@ in {
 
     # Mods
     modData = import ./_mods.nix;
+    fabricVersion = inputs.minecraft.lib.escapeVersion modData.fabric.version;
     mkMods = srv: loader: let
       mods = filter (m: !(m ? require) || (m.require == "vc-port" && srv.vc-port != null)) loader.mods;
     in
@@ -147,7 +148,7 @@ in {
 
               ## Fabric Server
               (mkIf (srv.type == "fabric") {
-                package = pkgs.fabricServers.fabric-26_3.override {jre_headless = pkgs.jdk25;};
+                package = pkgs.fabricServers."fabric-${fabricVersion}".override {jre_headless = pkgs.jdk25;};
                 symlinks.mods = mkMods srv modData.fabric;
               })
 

@@ -26,8 +26,7 @@ in
     text = ''
       # Build Directory
       OUTPUT_DIR=$(realpath -m "''${1:-./public}")
-      if [ -e "$OUTPUT_DIR" ]
-      then
+      if [ -e "$OUTPUT_DIR" ]; then
         echo "Output already exists: $OUTPUT_DIR. Choose an empty destination." >&2
         exit 1
       fi
@@ -46,23 +45,22 @@ in
         # Repository
         git -c safe.directory="$url" -c safe.directory="$url/.git" \
           -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=60 clone --bare "$url" "$repository"
-        printf '%s\n' "$description" > "$repository/description"
-        printf '%s\n' "$owner" > "$repository/owner"
-        printf '%s\n' "$url" > "$repository/url"
+        printf '%s\n' "$description" >"$repository/description"
+        printf '%s\n' "$owner" >"$repository/owner"
+        printf '%s\n' "$url" >"$repository/url"
         mkdir -p "$STAGING_DIR/$name"
         (cd "$STAGING_DIR/$name" && stagit -l 50 -n ${lib.escapeShellArg sitename} \
           -u ${lib.escapeShellArg site}/"$name" "$repository")
       }
 
-      if [ "$#" -gt 1 ]
-      then
+      if [ "$#" -gt 1 ]; then
         LOCAL_REPO=$(realpath "$2")
         build_repo "$(basename "$LOCAL_REPO" .git)" "Local preview" ${lib.escapeShellArg sitename} "$LOCAL_REPO"
       else
         ${buildCommands}
       fi
 
-      stagit-index -n ${lib.escapeShellArg sitename} "$BUILD_ROOT/repos/"*.git > "$STAGING_DIR/index.html"
+      stagit-index -n ${lib.escapeShellArg sitename} "$BUILD_ROOT/repos/"*.git >"$STAGING_DIR/index.html"
       python3 ${./assemble.py} assemble "$STAGING_DIR" ${assets} --repositories "$BUILD_ROOT/repos"
       cp -r ${assets}/. "$STAGING_DIR/"
       chmod -R u+w "$STAGING_DIR"

@@ -362,8 +362,7 @@ in {
           RemainAfterExit = true;
           StandardOutput = "journal";
           ExecStart = run ''
-            if [ -d "$PERSIST" ]
-            then
+            if [ -d "$PERSIST" ]; then
               cp -a "$PERSIST"/. "$LOCAL"
               rm -rf "$PERSIST"
             fi

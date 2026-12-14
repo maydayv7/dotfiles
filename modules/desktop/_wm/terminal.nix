@@ -94,13 +94,13 @@
     programs.git.settings.alias.d = lib.mkForce (lib.removeSuffix "\n" ''
       !f() {
         cd -- "''${GIT_PREFIX:-.}" || return
-        if [ -n "''${KITTY_WINDOW_ID:-}" ] && [ -t 0 ] && [ -t 1 ] && command -v kitten >/dev/null 2>&1
-        then
+        if [ -n "''${KITTY_WINDOW_ID:-}" ] && [ -t 0 ] && [ -t 1 ] && command -v kitten >/dev/null 2>&1; then
           git -c 'difftool.kitty.cmd=kitten diff "$LOCAL" "$REMOTE"' difftool --tool=kitty --dir-diff --no-symlinks --no-prompt "$@"
         else
           git diff "$@"
         fi
-      }; f
+      }
+      f
     '');
   };
 }

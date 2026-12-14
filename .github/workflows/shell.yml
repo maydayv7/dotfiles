@@ -18,8 +18,7 @@ jobs:
         uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
-            experimental-features = nix-command flakes
-            accept-flake-config = true
+            include ${{ github.workspace }}/files/nix.conf
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
       - name: Setup Cachix
         uses: cachix/cachix-action@v17
@@ -32,8 +31,7 @@ jobs:
             --apply 's: builtins.concatStringsSep " " (builtins.attrNames s)')"
 
           status=0
-          for shell in ${shells}
-          do
+          for shell in ${shells}; do
             echo "::group::Checking '${shell}'"
             nix develop ".#${shell}" --command true || status=1
             echo "::endgroup::"

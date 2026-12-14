@@ -25,7 +25,7 @@ in {
         xmlstarlet ed \
           -u '/domain/os/loader' -x 'normalize-space(.)' \
           -u '/domain/os/nvram' -x 'normalize-space(.)' \
-          ${template} > "$out"
+          ${template} >"$out"
       '';
 
     conf-desktop =
@@ -41,7 +41,7 @@ in {
           -s "/domain/devices/graphics[@type='spice']" -t elem -n mouse -v "" \
           -i "/domain/devices/graphics[@type='spice']/mouse" -t attr -n mode -v server \
           -d '/domain/qemu:commandline' \
-          ${conf-vfio} > "$out"
+          ${conf-vfio} >"$out"
       '';
   in {
     imports = [inputs.nixvirt.nixosModules.default];

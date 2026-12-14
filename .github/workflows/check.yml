@@ -20,8 +20,7 @@ jobs:
         uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
-            experimental-features = nix-command flakes
-            accept-flake-config = true
+            include ${{ github.workspace }}/files/nix.conf
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
       - name: Check Syntax
         run: |
@@ -29,22 +28,20 @@ jobs:
           system="$(nix eval --raw --impure --expr builtins.currentSystem)"
 
           for host in $(nix eval --raw '.#nixosConfigurations' \
-            --apply 'c: builtins.concatStringsSep " " (builtins.attrNames c)')
-          do
+            --apply 'c: builtins.concatStringsSep " " (builtins.attrNames c)'); do
             echo "::group::Evaluating configuration '${host}'"
             nix eval --raw --show-trace \
-              ".#nixosConfigurations.${host}.config.system.build.toplevel.drvPath" > /dev/null
+              ".#nixosConfigurations.${host}.config.system.build.toplevel.drvPath" >/dev/null
             echo "::endgroup::"
           done
 
-          for output in packages devShells
-          do
+          for output in packages devShells; do
             echo "::group::Evaluating '${output}'"
             nix eval --show-trace ".#${output}.${system}" \
-              --apply 'builtins.mapAttrs (_: v: v.drvPath)' > /dev/null
+              --apply 'builtins.mapAttrs (_: v: v.drvPath)' >/dev/null
             echo "::endgroup::"
           done
 
           echo "::group::Evaluating 'formatter'"
-          nix eval --raw --show-trace ".#formatter.${system}.drvPath" > /dev/null
+          nix eval --raw --show-trace ".#formatter.${system}.drvPath" >/dev/null
           echo "::endgroup::"

@@ -11,7 +11,6 @@
     util.map.array [
       "secrets"
       "shell-utils"
-      "laptop"
       "security"
       "discord"
       "firefox"

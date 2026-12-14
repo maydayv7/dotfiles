@@ -1,96 +1,86 @@
 ## Nix Configuration ##
-{inputs, ...}: {
+{
+  config,
+  inputs,
+  ...
+}: let
+  inherit (config.flake) files;
+in {
   flake.modules = {
     nixos.nix = {
       config,
       lib,
       pkgs,
       ...
-    }: let
-      inherit (lib) mkEnableOption mkIf;
-    in {
+    }: {
       options.system.nix = {
-        tools = mkEnableOption "Enable Additional Nix Tools";
-        index = mkEnableOption "Enable Package Indexer";
+        tools = lib.mkEnableOption "Enable Additional Nix Tools";
+        index = lib.mkEnableOption "Enable Package Indexer";
       };
 
-      config = {
-        nix = {
-          # Version
-          package = pkgs.nixFlakes;
+      config = lib.mkMerge [
+        {
+          nix = {
+            package = pkgs.nixFlakes; # Version
 
-          settings = {
-            sandbox = true;
-            auto-optimise-store = true;
-
-            # User Permissions
-            allowed-users = [
-              "root"
-              "@wheel"
-            ];
-
-            # Binary Cache
-            inherit
-              ((import ../../flake.nix).nixConfig)
-              substituters
-              trusted-substituters
-              trusted-public-keys
-              ;
-          };
-
-          # Garbage Collection
-          gc = {
-            automatic = true;
-            dates = "weekly";
-            options = "--delete-older-than 7d";
-          };
-
-          extraOptions = ''
-            accept-flake-config = true
-            warn-dirty = false
-            experimental-features = nix-command flakes recursive-nix
-            min-free = ${toString (1024 * 1024 * 1024)}
-            max-free = ${toString (10 * 1024 * 1024 * 1024)}
-          '';
-
-          # Registry
-          nixPath = ["/etc/nix/inputs"];
-          registry = builtins.mapAttrs (_: value: {flake = value;}) (
-            lib.filterAttrs (_: value: value ? outputs) inputs
-          );
-        };
-
-        nixpkgs.flake = {
-          setNixPath = false;
-          setFlakeRegistry = false;
-        };
-
-        environment.etc =
-          lib.mapAttrs' (name: value: {
-            name = "nix/inputs/${name}";
-            value = {
-              source = value.outPath;
+            extraOptions = "include ${files.nix}";
+            settings = {
+              warn-dirty = false;
+              sandbox = true;
+              auto-optimise-store = true;
+              min-free = 1024 * 1024 * 1024;
+              max-free = 10 * 1024 * 1024 * 1024;
+              allowed-users = [
+                "root"
+                "@wheel"
+              ];
             };
-          })
-          inputs;
+
+            # Garbage Collection
+            gc = {
+              automatic = true;
+              dates = "weekly";
+              options = "--delete-older-than 7d";
+            };
+
+            # Registry
+            nixPath = ["/etc/nix/inputs"];
+            registry = builtins.mapAttrs (_: value: {flake = value;}) (
+              lib.filterAttrs (_: value: value ? outputs) inputs
+            );
+          };
+
+          nixpkgs.flake = {
+            setNixPath = false;
+            setFlakeRegistry = false;
+          };
+
+          environment.etc =
+            lib.mapAttrs' (name: value: {
+              name = "nix/inputs/${name}";
+              value = {
+                source = value.outPath;
+              };
+            })
+            inputs;
+        }
 
         ## Tools
-        nix.settings.system-features = mkIf config.system.nix.tools [
-          "kvm"
-          "big-parallel"
-          "recursive-nix"
-        ];
+        (lib.mkIf config.system.nix.tools {
+          nix.settings.system-features = [
+            "kvm"
+            "big-parallel"
+          ];
 
-        environment.systemPackages = mkIf config.system.nix.tools (
-          with pkgs; [
+          environment.systemPackages = with pkgs; [
             nix-output-monitor
             cachix
             manix
             deadnix
             statix
-          ]
-        );
-      };
+          ];
+        })
+      ];
     };
 
     ## Package Indexer

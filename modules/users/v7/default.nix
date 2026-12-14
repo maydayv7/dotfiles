@@ -85,8 +85,7 @@ in {
         }
         // lib.optionalAttrs github-mcp {
           "github-mcp.sh".content = ''
-            if [ -z "''${${env-var}+x}" ]
-            then
+            if [ -z "''${${env-var}+x}" ]; then
               export ${env-var}='${github-token}'
             fi
           '';

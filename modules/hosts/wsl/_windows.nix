@@ -53,10 +53,9 @@ _: {
     '';
 
     clipboard = pkgs.writeShellScriptBin "xclip" ''
-      for argument in "$@"
-      do
+      for argument in "$@"; do
         case "$argument" in
-          -o|-out) exec ${lib.getExe paste} ;;
+        -o | -out) exec ${lib.getExe paste} ;;
         esac
       done
       exec ${lib.getExe copy}
@@ -67,23 +66,21 @@ _: {
     '';
 
     editor = pkgs.writeShellScriptBin "np" ''
-      if [ "$#" -eq 0 ]
-      then
+      if [ "$#" -eq 0 ]; then
         exec "${system32}/notepad.exe"
       fi
       exec "${system32}/notepad.exe" "$(wslpath -aw "$1")"
     '';
 
     open = pkgs.writeShellScriptBin "xdg-open" ''
-      if [ "$#" -ne 1 ]
-      then
+      if [ "$#" -ne 1 ]; then
         echo 'Usage: xdg-open FILE_OR_URL' >&2
         exit 2
       fi
       target="$1"
       case "$target" in
-        *://*|mailto:*) ;;
-        *) target="$(wslpath -aw "$target")" ;;
+      *://* | mailto:*) ;;
+      *) target="$(wslpath -aw "$target")" ;;
       esac
       printf '%s' "$target" | "${powershell}" -NoLogo -NoProfile -NonInteractive -Command \
         '[Console]::InputEncoding = [Text.UTF8Encoding]::new(); Start-Process -FilePath ([Console]::In.ReadToEnd())'

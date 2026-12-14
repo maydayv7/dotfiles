@@ -1,4 +1,7 @@
 {
+  "accessibility.signals.terminalBell": {
+    "sound": "on"
+  },
   "chat.disableAIFeatures": true,
   "editor.cursorBlinking": "expand",
   "editor.cursorSmoothCaretAnimation": "on",

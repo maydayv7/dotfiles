@@ -209,6 +209,7 @@ render = function()
         key = "search-" .. inputRevision,
         value = query,
         focus = true,
+        selectAll = true,
         flexGrow = 1,
         placeholder = tr("search", { app = selectedName }),
         onChange = function(value)

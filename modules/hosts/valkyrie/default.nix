@@ -9,6 +9,7 @@
 
   nixosModules = [
     "v7"
+    "laptop"
     "doc"
     "kmscon"
     "prompt"
@@ -61,7 +62,6 @@
     "auth"
     "crypt"
     "security"
-    "laptop"
     "mouse"
     "shell-utils"
     "git"
@@ -164,7 +164,6 @@ in {
       games.mc-servers = [
         {
           type = "fabric";
-          memory = 16;
           port = 25565;
           vc-port = 24454;
           config = {

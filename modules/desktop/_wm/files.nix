@@ -48,6 +48,7 @@
           density = "comfortable";
           directories_first = true;
           restore_last_window = true;
+          show_search_field = false;
           single_click_location_edit = true;
           view_mode = "miller";
         };

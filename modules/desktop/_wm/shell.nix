@@ -286,6 +286,7 @@
         };
 
         # Lock Screen
+        hooks.session_locked = "noctalia msg media pause";
         lockscreen = {
           enabled = true;
           dnd = true;

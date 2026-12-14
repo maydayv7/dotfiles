@@ -83,6 +83,9 @@ in {
     # Nano Text Editor
     nano = builtins.readFile ./nanorc;
 
+    # Nix Configuration
+    nix = ./nix.conf;
+
     # Noctalia Shell
     noctalia = ./noctalia;
 

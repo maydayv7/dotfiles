@@ -11,7 +11,7 @@
   hyprcursor = "${cursor.name}-Hyprcursor";
 
   runOnce = app: "pgrep ${app} || uwsm app -u ${app}.scope -- ${app}";
-  exact = path: "^${lib.escapeRegex (toString path)}$";
+  exact = value: "^${lib.escapeRegex (toString value)}$";
 in {
   ## App Environment
   xdg = {
@@ -101,75 +101,105 @@ in {
     ];
 
     ## Window Rules
-    window_rule =
+    window_rule = let
+      browsers = "^(firefox|brave-browser)$";
+    in
       [
-        # Settings
+        # Dialogs
         {
-          match.class = "^(gnome-control-center)$";
-          stay_focused = true;
+          match.class = "^hyprland-(dialog|share-picker|run)$";
+          float = true;
+          center = true;
+          dim_around = true;
         }
 
         # Browser Windows
         {
-          match.title = "^(Picture-in-[P|p]icture)$";
+          match.title = "^Picture-in-[Pp]icture$";
           float = true;
-        }
-        {
-          match.title = "^(Sharing Indicator)$";
-          workspace = "special silent";
-        }
-        {
-          match.title = "^(.*is sharing (your screen|a window).)$";
-          workspace = "special silent";
-        }
-
-        # Media Consumption
-        {
-          match.class = "^(mpv|.*celluloid.*|.+exe)$";
-          idle_inhibit = "focus";
+          pin = true;
+          keep_aspect_ratio = true;
         }
         {
           match = {
-            class = "^(firefox|brave-browser)$";
-            title = "^(.*YouTube.*)$";
+            class = "firefox";
+            title = "^(Firefox — )?Sharing Indicator$";
           };
+          workspace = "special silent";
+        }
+        {
+          match = {
+            class = "firefox";
+            title = "Library";
+          };
+          float = true;
+        }
+        {
+          match = {
+            class = browsers;
+            title = "^.* is sharing (your screen|a window)[.]?$";
+          };
+          workspace = "special silent";
+        }
+
+        # Media
+        {
+          match.class = "^(mpv|[Cc]elluloid|io[.]github[.]celluloid_player[.]Celluloid)$";
           idle_inhibit = "focus";
         }
         {
-          match.class = "^(firefox|brave-browser)$";
+          match.class = browsers;
           idle_inhibit = "fullscreen";
         }
-
-        # Screen Tearing
         {
-          match.class = "^(.+exe)$";
+          match = {
+            class = browsers;
+            title = ".*YouTube.*";
+            fullscreen = false;
+          };
+          idle_inhibit = "focus";
+        }
+
+        # Wine
+        {
+          match.class = "(?i)^.+[.]exe$";
+          idle_inhibit = "focus";
           immediate = true;
         }
 
-        # Floating Windows
+        # Authentication
         {
-          match.class = "^(warp-taskbar)$";
+          match.class = "^(pinentry(-.+)?|gcr-prompter)$";
           float = true;
-        }
-        {
-          match.class = "^(xdg-desktop-portal-gtk)$";
-          float = true;
-          dim_around = true;
-        }
-      ]
-      ++ (map (class: {
-          # Authentication
-          match.class = "^(${class})$";
           pin = true;
           dim_around = true;
           stay_focused = true;
+        }
+
+        # Utilities
+        {
+          match.class = "^(gnome-control-center)$";
+          stay_focused = true;
+        }
+        {
+          match.class = "warp-taskbar";
+          float = true;
+        }
+        {
+          match.title = "^(Open File|Open Folder|Save As|Save File|Select a File|Extract|.*Properties)$";
+          float = true;
+        }
+      ]
+      ++ (map (class: {
+          match.class = exact class;
+          float = true;
+          dim_around = true;
         }) [
-          "pinentry-"
-          "gcr-prompter"
+          "dev.noctalia.luciole-chooser"
+          "xdg-desktop-portal-gtk"
         ])
       ++ (map (class: {
-          # Utilities
-          match.class = "^(${class})$";
+          match.class = exact class;
           float = true;
           pin = true;
           persistent_size = true;
@@ -180,20 +210,6 @@ in {
           "gnome-control-center"
           "org.gnome.Settings"
           "zenity"
-        ])
-      ++ (map (title: {
-          # Dialogs
-          match.title = "^(${title})(.*)$";
-          float = true;
-        }) [
-          "Library"
-          "Open File"
-          "Open Folder"
-          "Save As"
-          "Save File"
-          "Select a File"
-          "Extract"
-          ".*Properties"
         ]);
   };
 }

@@ -32,9 +32,8 @@ jobs:
         uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
+            include ${{ github.workspace }}/files/nix.conf
             build-dir = /nix/build
-            experimental-features = nix-command flakes
-            accept-flake-config = true
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
       - name: Setup Cachix
         uses: cachix/cachix-action@v17
@@ -50,8 +49,7 @@ jobs:
             --apply 'c: builtins.concatStringsSep " " (builtins.filter (h: h != "install") (builtins.attrNames c))')"
 
           status=0
-          for host in ${hosts}
-          do
+          for host in ${hosts}; do
             echo "::group::Building '${host}'"
             nix build ".#nixosConfigurations.${host}.config.system.build.toplevel" \
               -L --show-trace || status=1

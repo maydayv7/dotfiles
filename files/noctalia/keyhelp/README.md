@@ -10,7 +10,7 @@ The focused application selects the initial tab.
 - Up / Down: Press or hold to move through results one at a time
 - Page Up / Page Down: Press or hold to move through results eight at a time
 - Ctrl+Home / Ctrl+End: jump to the first/last result
-- Ctrl+F: focus search without losing its text
+- Ctrl+F: focus search
 - Clear: clear search and focus the input
 - Escape, outside click, or Super+/: close
 

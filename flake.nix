@@ -60,8 +60,8 @@
     llm.url = "github:numtide/llm-agents.nix";
 
     # Noctalia Shell
-    noctalia.url = "github:noctalia-dev/noctalia/v5.7.0";
-    luciole.url = "github:noctalia-dev/luciole/v1.1.0";
+    noctalia.url = "github:noctalia-dev/noctalia/v5.8.0";
+    luciole.url = "github:noctalia-dev/luciole/v1.2.0";
 
     # Desktop Icons
     dicons = {
@@ -223,36 +223,4 @@
         ./site/_module.nix
       ];
     };
-
-  ## Nix Configuration ##
-  nixConfig = rec {
-    commit-lockfile-summary = "chore(flake): Update `inputs`";
-
-    # Binary Caches
-    substituters = [
-      "https://maydayv7-dotfiles.cachix.org"
-      "https://cache.nixos.org"
-      "https://nixpkgs-unfree.cachix.org"
-      "https://nix-community.cachix.org"
-      "https://cache.numtide.com"
-      "https://nyx-cache.chaotic.cx/"
-      "https://cache.flox.dev"
-      "https://noctalia.cachix.org"
-      "https://catppuccin.cachix.org"
-    ];
-    trusted-substituters = substituters;
-
-    # Public Keys
-    trusted-public-keys = [
-      "maydayv7-dotfiles.cachix.org-1:dpECO0Z2ZMttY6JgWHuAR5M7cqeyfFjUsvHdnMz+j6U="
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-      "nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs="
-      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-      "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
-      "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-      "catppuccin.cachix.org-1:noG/4HkbhJb+lUAdKrph6LaozJvAeEEZj4N732IysmU="
-    ];
-  };
 }

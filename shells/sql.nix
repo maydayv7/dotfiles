@@ -10,8 +10,7 @@ in {
     export MYSQL_UNIX_PORT=$MYSQL_HOME/mysql.sock
     MYSQL_PID_FILE=$MYSQL_HOME/mysql.pid
 
-    if [ ! -d "$MYSQL_HOME" ]
-    then
+    if [ ! -d "$MYSQL_HOME" ]; then
       # Make sure to use normal authentication method
       # otherwise we can only connect with unix account
       # but users do not actually exist in NixOS
@@ -22,7 +21,7 @@ in {
 
     # Starts the daemon
     mysqld --datadir=$MYSQL_DATADIR --pid-file=$MYSQL_PID_FILE \
-      --socket=$MYSQL_UNIX_PORT 2> $MYSQL_HOME/mysql.log &
+      --socket=$MYSQL_UNIX_PORT 2>$MYSQL_HOME/mysql.log &
     MYSQL_PID=$!
 
     finish() {

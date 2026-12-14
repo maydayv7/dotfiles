@@ -32,7 +32,7 @@ in
     checkPhase = ''
       runHook preCheck
       python3 scripts/check_refs.py
-      python3 -m json.tool ../laptop/LoudnessEqualizer.json > /dev/null
+      python3 -m json.tool ../laptop/LoudnessEqualizer.json >/dev/null
       runHook postCheck
     '';
 

@@ -55,34 +55,30 @@ in
         }
 
         case "$1" in
-          "") error "Expected an Option" "${help}";;
-          "help") echo -e "## Hyprland Utility Script ##\n${help}";;
-          "gamemode")
-            if game_mode_active
-            then
-              if pypr gamemode
-              then
-                temp hyprutils-gamemode 2
-              fi
-            elif pypr gamemode
-            then
-              temp hyprutils-gamemode 1
-              hyprctl eval 'hl.config({ cursor = { zoom_factor = 1 }, plugin = { dynamic_cursors = { enabled = false } } })'
-              hyprshade off
+        "") error "Expected an Option" "${help}" ;;
+        "help") echo -e "## Hyprland Utility Script ##\n${help}" ;;
+        "gamemode")
+          if game_mode_active; then
+            if pypr gamemode; then
+              temp hyprutils-gamemode 2
             fi
+          elif pypr gamemode; then
+            temp hyprutils-gamemode 1
+            hyprctl eval 'hl.config({ cursor = { zoom_factor = 1 }, plugin = { dynamic_cursors = { enabled = false } } })'
+            hyprshade off
+          fi
           ;;
-          "shader")
-            if game_mode_active
-            then
-              hyprnotify 0 "Shaders disabled in Game Mode"
-            else
-              hyprshade off
-              mapfile SHADERS < <(hyprshade ls)
-              SHADER=$(zenity --list --title="Compositor Shader Toggle" --width=500 --height=400 --column="Shaders" "''${SHADERS[@]}" | sed "s/^[ \t]*//")
-              hyprshade on "$SHADER" && hyprctl seterror ""
-            fi
+        "shader")
+          if game_mode_active; then
+            hyprnotify 0 "Shaders disabled in Game Mode"
+          else
+            hyprshade off
+            mapfile SHADERS < <(hyprshade ls)
+            SHADER=$(zenity --list --title="Compositor Shader Toggle" --width=500 --height=400 --column="Shaders" "''${SHADERS[@]}" | sed "s/^[ \t]*//")
+            hyprshade on "$SHADER" && hyprctl seterror ""
+          fi
           ;;
-          *) fail "Unexpected Option '$1'" ;;
+        *) fail "Unexpected Option '$1'" ;;
         esac
       '';
     }

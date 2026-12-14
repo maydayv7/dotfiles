@@ -9,7 +9,6 @@
 
   sharedHmModules =
     util.map.array [
-      "laptop"
       "firefox"
       "office"
       "libreoffice"

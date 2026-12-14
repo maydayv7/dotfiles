@@ -110,7 +110,7 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 | -------------- | ----- | ------------------- |
 | `cpu` ★        | NixOS | CPU configuration   |
 | `gpu` ★        | NixOS | GPU configuration   |
-| `laptop`       | Both  | Laptop tweaks       |
+| `laptop`       | NixOS | Laptop tweaks       |
 | `mouse`        | Both  | Mouse configuration |
 | `mobile`       | NixOS | Mobile firmware     |
 | `printer`      | NixOS | Printer firmware    |

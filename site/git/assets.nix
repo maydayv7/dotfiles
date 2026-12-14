@@ -16,7 +16,7 @@ in
     ];
     buildPhase = ''
       runHook preBuild
-      cat > content/git-shell.md <<'EOF'
+      cat >content/git-shell.md <<'EOF'
       +++
       template = "git-shell.html"
       in_search_index = false

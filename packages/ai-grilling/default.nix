@@ -26,8 +26,7 @@ in
       runHook preInstall
       mkdir -p "$out"
       cp LICENSE "$out/"
-      for skill in ${lib.escapeShellArgs skills}
-      do
+      for skill in ${lib.escapeShellArgs skills}; do
         test -f "$skill/SKILL.md"
         test ! -e "$out/$(basename "$skill")"
         cp -r "$skill" "$out/"

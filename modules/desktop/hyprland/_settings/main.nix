@@ -18,6 +18,8 @@
   };
 in {
   stylix.targets.hyprland.enable = false;
+  catppuccin.hyprtoolkit.enable = true;
+
   wayland.windowManager.hyprland = {
     # ? # Use 'nwg-displays' to configure monitors
     extraConfig = ''

@@ -2037,6 +2037,177 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Files",
+      "aliases": ["dev.noctalia.luciole"],
+      "groups": [
+        {
+          "name": "Navigation",
+          "entries": [
+            {
+              "keys": [["ALT", "Left"], "/", ["ALT", "Right"]],
+              "description": "Go back or forward, including inside archives"
+            },
+            {
+              "keys": [["ALT", "Up"]],
+              "description": "Go up one folder"
+            },
+            {
+              "keys": [["ALT", "Home"]],
+              "description": "Go to the home folder"
+            },
+            {
+              "keys": [["CTRL", "L"]],
+              "description": "Edit the location"
+            },
+            {
+              "keys": [["CTRL", "F"], "/", ["CTRL", "K"]],
+              "description": "Show search and find files"
+            },
+            {
+              "keys": [["F5"]],
+              "description": "Refresh the folder"
+            },
+            {
+              "keys": [["F4"]],
+              "description": "Open a terminal here"
+            }
+          ]
+        },
+        {
+          "name": "Views and preview",
+          "entries": [
+            {
+              "keys": [["CTRL", "1"], "/", ["CTRL", "2"], "/", ["CTRL", "3"]],
+              "description": "Switch to grid, list or Miller columns"
+            },
+            {
+              "keys": [["CTRL", "H"]],
+              "description": "Show or hide hidden files"
+            },
+            {
+              "keys": [["F9"]],
+              "description": "Toggle the sidebar"
+            },
+            {
+              "keys": [["F8"]],
+              "description": "Toggle the preview pane"
+            },
+            {
+              "keys": [["Space"]],
+              "description": "Quick preview of the selection"
+            }
+          ]
+        },
+        {
+          "name": "Tabs and split panes",
+          "entries": [
+            {
+              "keys": [["F3"]],
+              "description": "Toggle split view"
+            },
+            {
+              "keys": [["F6"]],
+              "description": "Switch between panes"
+            },
+            {
+              "keys": [["CTRL", "ALT", "Enter"]],
+              "description": "Open the selection in the other pane"
+            },
+            {
+              "keys": [["CTRL", "ALT", "W"]],
+              "description": "Close the current pane"
+            },
+            {
+              "keys": [["CTRL", "Enter"]],
+              "description": "Open the selection in a new tab"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "Enter"]],
+              "description": "Open the selection in a background tab"
+            },
+            {
+              "keys": [["SHIFT", "Enter"]],
+              "description": "Open the selection in a new window"
+            },
+            {
+              "keys": [["CTRL", "T"]],
+              "description": "Open a new tab"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "D"]],
+              "description": "Duplicate the current tab"
+            },
+            {
+              "keys": [["CTRL", "Tab"], "/", ["CTRL", "SHIFT", "Tab"]],
+              "description": "Switch to the next or previous tab"
+            },
+            {
+              "keys": [["CTRL", "W"]],
+              "description": "Close the current tab"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "T"]],
+              "description": "Reopen the last closed tab"
+            }
+          ]
+        },
+        {
+          "name": "Files and folders",
+          "entries": [
+            {
+              "keys": [["CTRL", "SHIFT", "N"]],
+              "description": "Create a folder"
+            },
+            {
+              "keys": [["CTRL", "ALT", "N"]],
+              "description": "Create a file"
+            },
+            {
+              "keys": [["F2"]],
+              "description": "Rename the selection"
+            },
+            {
+              "keys": [["CTRL", "ALT", "C"]],
+              "description": "Copy the file path"
+            },
+            {
+              "keys": [["CTRL", "ALT", "U"]],
+              "description": "Copy the file URI"
+            },
+            {
+              "keys": [["ALT", "Enter"]],
+              "description": "Show properties"
+            },
+            {
+              "keys": [["CTRL", "S"]],
+              "description": "Select files by pattern"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "I"]],
+              "description": "Invert the selection"
+            },
+            {
+              "keys": [["CTRL", "Z"], "/", ["CTRL", "SHIFT", "Z"]],
+              "description": "Undo or redo the last file operation"
+            }
+          ]
+        },
+        {
+          "name": "Settings and help",
+          "entries": [
+            {
+              "keys": [["CTRL", ","]],
+              "description": "Open settings"
+            },
+            {
+              "keys": [["F1"]],
+              "description": "Show all keyboard shortcuts"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

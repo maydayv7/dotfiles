@@ -100,7 +100,7 @@ in {
               bindkey '^[[B'    down-line-or-search
               bindkey '^[[C'    forward-char
               bindkey '^[[D'    backward-char
-              bindkey '^[[F'    end-of-linegestures
+              bindkey '^[[F'    end-of-line
               bindkey '^[[H'    beginning-of-line
               bindkey '^H'      backward-kill-word
               bindkey '^J'      backward-kill-line

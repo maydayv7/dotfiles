@@ -25,9 +25,8 @@ jobs:
         uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
+            include ${{ github.workspace }}/files/nix.conf
             build-dir = /nix/build
-            experimental-features = nix-command flakes
-            accept-flake-config = true
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
       - name: Build Default Install Media
         run: nix build .#nixosConfigurations.install.config.system.build.images.iso -L --show-trace

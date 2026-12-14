@@ -34,11 +34,9 @@
       cp -r . "$out/lib/betterbird/"
       ln -s "$out/lib/betterbird/betterbird" "$out/bin/betterbird"
 
-      for size in 16 32 48 64 128 256
-      do
+      for size in 16 32 48 64 128 256; do
         icon="chrome/icons/default/default$size.png"
-        if [[ -f "$icon" ]]
-        then
+        if [[ -f "$icon" ]]; then
           install -Dm644 "$icon" "$out/share/icons/hicolor/''${size}x''${size}/apps/betterbird.png"
         fi
       done
