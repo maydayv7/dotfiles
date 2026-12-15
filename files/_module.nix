@@ -58,14 +58,6 @@ in {
       extension = ".json";
     };
 
-    # Hyprland WM
-    hyprland = {
-      scripts = ./hyprland/scripts;
-      shaders = ./hyprland/shaders;
-      pypr = builtins.readFile ./hyprland/pypr.toml;
-      xed = builtins.readFile ./hyprland/xed.xml;
-    };
-
     # Pictures
     images =
       {nixos = ./images/nixos.svg;}
@@ -86,8 +78,18 @@ in {
     # Nix Configuration
     nix = ./nix.conf;
 
-    # Noctalia Shell
-    noctalia = ./noctalia;
+    # Noctalia Desktop
+    noctalia = {
+      plugins = inputs.filters.lib.filter {
+        root = ./noctalia;
+        include = [./noctalia/keyhelp];
+      };
+      shaders = util.map.files {
+        directory = "${./noctalia/shaders}";
+        extension = ".glsl";
+      };
+      xed = builtins.readFile ./noctalia/xed.xml;
+    };
 
     # Custom Proprietary Files
     proprietary = inputs.proprietary.files;

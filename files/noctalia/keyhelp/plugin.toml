@@ -1,30 +1,27 @@
 id = "maydayv7/keyhelp"
 name = "Keyhelp"
-version = "1.5.0"
+version = "1.6.0"
 plugin_api = 61
 author = "maydayv7"
 license = "GPL-3.0-only"
 icon = "keyboard"
-tags = ["hyprland", "niri", "panel", "utility"]
+tags = ["umbriel", "bar", "panel", "utility"]
 description = "Searchable application and desktop shortcut reference."
 
 [[setting]]
-key = "hyprctl_path"
+key = "umbriel_path"
 type = "string"
-label_key = "settings.hyprctl"
-default = "hyprctl"
-advanced = true
-
-[[setting]]
-key = "niri_path"
-type = "string"
-label_key = "settings.niri"
-default = "niri"
+label_key = "settings.umbriel"
+default = "umbriel"
 advanced = true
 
 [[service]]
 id = "controller"
 entry = "controller.luau"
+
+[[widget]]
+id = "submap"
+entry = "submap.luau"
 
 [[panel]]
 id = "panel"

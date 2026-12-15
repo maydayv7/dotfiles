@@ -21,10 +21,6 @@ It also builds and deploys my website to [maydayv7.dev](https://maydayv7.dev).
 
 **_Note:_** These may be outdated
 
-| ![Hyprland](./files/images/desktop/hyprland.jpg) |
-| :----------------------------------------------: |
-|                    _Hyprland_                    |
-
 | ![GNOME Desktop](./files/images/desktop/gnome.jpg) |
 | :------------------------------------------------: |
 |                  _GNOME Desktop_                   |
@@ -55,13 +51,17 @@ It also builds and deploys my website to [maydayv7.dev](https://maydayv7.dev).
 <details>
 <summary><i>Older...</i></summary>
 
-| ![Pantheon Desktop](./files/images/desktop/pantheon.jpg) |
-| :------------------------------------------------------: |
-|                    _Pantheon Desktop_                    |
+| ![Hyprland](./files/images/desktop/old/hyprland.jpg) |
+| :--------------------------------------------------: |
+|                      _Hyprland_                      |
 
-| [![XFCE Desktop](./files/images/desktop/xfce.jpg)](https://www.reddit.com/r/unixporn/comments/19efxry/xfce_functional_and_beautiful/) |
-| :-----------------------------------------------------------------------------------------------------------------------------------: |
-|                                                            _XFCE Desktop_                                                             |
+| ![Pantheon Desktop](./files/images/desktop/old/pantheon.jpg) |
+| :----------------------------------------------------------: |
+|                      _Pantheon Desktop_                      |
+
+| [![XFCE Desktop](./files/images/desktop/old/xfce.jpg)](https://www.reddit.com/r/unixporn/comments/19efxry/xfce_functional_and_beautiful/) |
+| :---------------------------------------------------------------------------------------------------------------------------------------: |
+|                                                              _XFCE Desktop_                                                               |
 
 | ![GNOME 45](./files/images/desktop/old/gnome_45.jpg) |
 | :--------------------------------------------------: |
@@ -118,7 +118,7 @@ It also builds and deploys my website to [maydayv7.dev](https://maydayv7.dev).
 | Shells   |                          [`bash`](https://www.gnu.org/software/bash/), [`zsh`](https://www.zsh.org)                          |
 | Terminal |                          [Ghostty](https://ghostty.org/), [Kitty](https://sw.kovidgoyal.net/kitty/)                          |
 | Browser  |                                      [Firefox](https://www.mozilla.org/en-US/firefox/)                                       |
-| Desktops |            [GNOME](https://www.gnome.org), [Hyprland](https://hypr.land/), [Niri](https://github.com/YaLTeR/niri)            |
+| Desktops |                               [GNOME](https://www.gnome.org), [Noctalia](https://noctalia.dev)                               |
 
 ## Structure
 
@@ -132,7 +132,7 @@ $ nix flake show
 github:maydayv7/dotfiles
 ├───apps
 │   └───x86_64-linux
-│       ├───hyprutils: app
+│       ├───compositor: app
 │       ├───install: app
 │       └───os: app
 ├───checks

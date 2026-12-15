@@ -11,11 +11,11 @@
     targetPath = "${config.home.homeDirectory}/${target}";
 
     isGnome = config.gui.desktop == "gnome";
-    isWM = builtins.elem config.gui.desktop ["hyprland" "niri"];
+    isNoctalia = config.gui.desktop == "noctalia";
     theme =
       if isGnome
       then pkgs.custom.obsidian-adwaita
-      else if isWM
+      else if isNoctalia
       then pkgs.custom.obsidian-catppuccin
       else null;
   in {
@@ -82,7 +82,7 @@
             pkgs.custom.obsidian-outliner
             {
               pkg = pkgs.custom.obsidian-style-settings;
-              settings = lib.mkIf isWM {
+              settings = lib.mkIf isNoctalia {
                 "catppuccin-theme-settings@@catppuccin-theme-dark" = "ctp-macchiato";
                 "catppuccin-theme-settings@@catppuccin-theme-accents" = "ctp-accent-blue";
               };

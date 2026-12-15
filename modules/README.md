@@ -77,11 +77,10 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 
 ### [`desktop`](./desktop)
 
-| Module     | Type | Description               |
-| ---------- | ---- | ------------------------- |
-| `gnome`    | Both | GNOME desktop environment |
-| `hyprland` | Both | Hyprland window manager   |
-| `niri`     | Both | Niri window manager       |
+| Module     | Type | Description                |
+| ---------- | ---- | -------------------------- |
+| `gnome`    | Both | GNOME desktop environment  |
+| `noctalia` | Both | Noctalia Shell and Umbriel |
 
 ### [`games`](./games)
 
@@ -162,25 +161,24 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 
 Add needed groups to `users.users.<name>.extraGroups` in the host configuration.
 
-| Module / feature   | Group(s)          | Purpose                                              |
-| ------------------ | ----------------- | ---------------------------------------------------- |
-| `base`, `nix`      | `wheel`           | `run0` and trusted Nix access                        |
-| `filesystem`       | `keys`            | Edit the system configuration                        |
-| `base`             | `networkmanager`  | Manage network connections                           |
-| `printer`          | `scanner`, `lp`   | Scanners and multifunction printers                  |
-| `docker`           | `docker`          | Docker without superuser privileges                  |
-| `libvirt`          | `libvirtd`, `kvm` | VM management. `kvm` for direct QEMU/KVM access      |
-| `vfio`             | `kvm`             | Looking Glass device access                          |
-| `claude`           | `kvm`             | Cowork's local QEMU/KVM VM in Claude Desktop         |
-| `network`          | `wireshark`       | Capture network traffic without superuser privileges |
-| `mobile`           | `adbusers`        | Android USB access for ADB and `fastboot`            |
-| `android`          | `android`         | Aqccess to persisted Waydroid data                   |
-| `mc-server`        | `minecraft`       | Server files and command console access              |
-| `games`            | `gamemode`        | GameMode's privileged helpers without authentication |
-| `hyprland`, `niri` | `video`           | Backlight control through `brillo`                   |
-| `gnome`            | `i2c`             | DDC/CI monitor control                               |
-| Input tools        | `input`           | Raw input access                                     |
-| System logs        | `systemd-journal` | Read system logs without superuser privileges        |
+| Module / feature | Group(s)          | Purpose                                              |
+| ---------------- | ----------------- | ---------------------------------------------------- |
+| `base`, `nix`    | `wheel`           | `run0` and trusted Nix access                        |
+| `filesystem`     | `keys`            | Edit the system configuration                        |
+| `base`           | `networkmanager`  | Manage network connections                           |
+| `printer`        | `scanner`, `lp`   | Scanners and multifunction printers                  |
+| `docker`         | `docker`          | Docker without superuser privileges                  |
+| `libvirt`        | `libvirtd`, `kvm` | VM management. `kvm` for direct QEMU/KVM access      |
+| `vfio`           | `kvm`             | Looking Glass device access                          |
+| `claude`         | `kvm`             | Cowork's local QEMU/KVM VM in Claude Desktop         |
+| `network`        | `wireshark`       | Capture network traffic without superuser privileges |
+| `mobile`         | `adbusers`        | Android USB access for ADB and `fastboot`            |
+| `android`        | `android`         | Aqccess to persisted Waydroid data                   |
+| `mc-server`      | `minecraft`       | Server files and command console access              |
+| `games`          | `gamemode`        | GameMode's privileged helpers without authentication |
+| `gnome`          | `i2c`             | DDC/CI monitor control                               |
+| Input tools      | `input`           | Raw input access                                     |
+| System logs      | `systemd-journal` | Read system logs without superuser privileges        |
 
 ## Options
 
@@ -211,7 +209,7 @@ The following are the custom configuration options exposed by the modules above.
 
 - [`gui`](./gui) -
   - `enable`: Enable graphical desktop session - `true / false`
-  - `desktop`: Selected desktop profile - `"gnome"`, `"hyprland"`, `"niri"`, or `null`
+  - `desktop`: Selected desktop profile - `"gnome"`, `"noctalia"`, or `null`
   - `fancy`: Enable fancy GUI effects - `true / false`
   - `display`: Main GUI display - Ex. `"HDMI-A-1"`
   - `wallpaper`: Desktop Wallpaper choice (taken from `files.wallpapers`)

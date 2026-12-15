@@ -4,7 +4,7 @@
     {
       "name": "Desktop",
       "aliases": [],
-      "compositor": "hyprland",
+      "compositor": "umbriel",
       "groups": [
         {
           "name": "Compositor",
@@ -18,84 +18,114 @@
               "description": "Force Quit application"
             },
             {
-              "keys": [["ALT", "A"]],
-              "description": "Activate urgent/last window"
-            },
-            {
-              "keys": [["SUPER", "E"]],
-              "description": "Maximize window"
-            },
-            {
               "keys": [["SUPER", "SHIFT", "E"]],
               "description": "Fullscreen window"
             },
             {
-              "keys": [["ALT", "Q"]],
-              "description": "Minimize window"
-            },
-            {
-              "keys": [["ALT", "SHIFT", "Q"]],
-              "description": "Show all minimized windows"
-            },
-            {
               "keys": [["SUPER", "Arrow"]],
-              "description": "Switch focus to window in desired direction"
+              "description": "Switch focus to window in direction"
             },
             {
-              "keys": [["SUPER", "SHIFT", "←"], "or", ["SUPER", "SHIFT", "→"]],
-              "description": "Scrolling: move window across | Dwindle: swap windows"
-            },
-            {
-              "keys": [["SUPER", "SHIFT", "↑"], "or", ["SUPER", "SHIFT", "↓"]],
-              "description": "Scrolling: stack in/out of column | Dwindle: swap windows"
+              "keys": [["SUPER", "SHIFT", "Arrow"]],
+              "description": "Move window in selected direction"
             },
             {
               "keys": [["SUPER", "Space"]],
-              "description": "Scrolling: toggle window stacking | Dwindle: split direction"
+              "description": "Join the right column or split out of a column"
             },
             {
               "keys": [["SUPER", "Backspace"]],
-              "description": "Toggle tiling layout"
+              "description": "Cycle layouts on this workspace"
             },
             {
               "keys": [["SUPER", "["]],
-              "description": "Scrolling: shrink column width"
+              "description": "Previous size preset"
             },
             {
               "keys": [["SUPER", "]"]],
-              "description": "Scrolling: grow column width"
+              "description": "Next size preset"
             },
             {
               "keys": [["SUPER", "SHIFT", "["]],
-              "description": "Scrolling: center column"
-            },
-            {
-              "keys": [["SUPER", "SHIFT", "]"]],
-              "description": "Scrolling: fit all columns on screen"
-            },
-            {
-              "keys": [["SUPER", "SHIFT", "Space"]],
-              "description": "Toggle application grouping"
-            },
-            {
-              "keys": [["SUPER", "CTRL", "Arrow"]],
-              "description": "Move window into desired group"
+              "description": "Center the focused column"
             },
             {
               "keys": [["SUPER", ";"]],
               "description": "Toggle floating for one window"
             },
             {
-              "keys": [["SUPER", "'"]],
-              "description": "Toggle floating for all windows"
+              "keys": [["SUPER", "P"]],
+              "description": "Pin floating window on all workspaces"
+            },
+            {
+              "keys": [["SUPER", "E"]],
+              "description": "Maximize to panel edges"
+            },
+            {
+              "keys": [["ALT", "Q"]],
+              "description": "Minimize a floating window"
+            },
+            {
+              "keys": [["ALT", "SHIFT", "Q"]],
+              "description": "Restore the last minimized window"
             },
             {
               "keys": [["SUPER", "C"]],
-              "description": "Center floating window and/or move cursor to top right corner"
+              "description": "Center a floating window"
+            }
+          ]
+        },
+        {
+          "name": "Move submap",
+          "entries": [
+            {
+              "keys": [["SUPER", "M"]],
+              "description": "Enter/leave Move mode"
             },
             {
-              "keys": [["SUPER", "P"]],
-              "description": "Pin floating window on all workspaces"
+              "keys": [["Arrow"]],
+              "description": "Move the focused window"
+            },
+            {
+              "keys": [["SHIFT", "Arrow"]],
+              "description": "Nudge floating window in direction"
+            },
+            {
+              "keys": [["C"]],
+              "description": "Center a floating window"
+            },
+            {
+              "keys": [["P"]],
+              "description": "Toggle pinning on all workspaces"
+            },
+            {
+              "keys": [[","], "or", ["."]],
+              "description": "Send to previous/next workspace silently"
+            },
+            {
+              "keys": [["Esc"]],
+              "description": "Leave Move mode"
+            }
+          ]
+        },
+        {
+          "name": "Resize submap",
+          "entries": [
+            {
+              "keys": [["SUPER", "R"]],
+              "description": "Enter/leave Resize mode"
+            },
+            {
+              "keys": [["Left"], "or", ["Right"]],
+              "description": "Shrink/grow window width"
+            },
+            {
+              "keys": [["Up"], "or", ["Down"]],
+              "description": "Shrink/grow window height"
+            },
+            {
+              "keys": [["Esc"]],
+              "description": "Leave Resize mode"
             }
           ]
         },
@@ -103,24 +133,24 @@
           "name": "Switcher",
           "entries": [
             {
+              "keys": [["SUPER"]],
+              "description": "Workspace overview and type to launch"
+            },
+            {
               "keys": [["SUPER", "Tab"]],
-              "description": "Window Switcher"
+              "description": "Spread overview across all workspaces"
             },
             {
               "keys": [["ALT", "Tab"]],
-              "description": "Cycle forward through windows on the current workspace"
+              "description": "Switch recent windows on this workspace"
             },
             {
               "keys": [["ALT", "SHIFT", "Tab"]],
-              "description": "Cycle backward through windows on the current workspace"
+              "description": "Switch windows in reverse order"
             },
             {
-              "keys": [["ALT", "`"]],
-              "description": "Cycle forward through grouped windows"
-            },
-            {
-              "keys": [["ALT", "SHIFT", "`"]],
-              "description": "Cycle backward through grouped windows"
+              "keys": [["ALT", "A"]],
+              "description": "Focus the last window"
             }
           ]
         },
@@ -129,23 +159,19 @@
           "entries": [
             {
               "keys": [["SUPER", "1-9"]],
-              "description": "Focus workspace 1-9 on the current monitor"
+              "description": "Focus workspace on this monitor"
             },
             {
               "keys": [["SUPER", "SHIFT", "1-9"]],
-              "description": "Move window to workspace 1-9 without following"
+              "description": "Send to workspace silently"
             },
             {
               "keys": [["SUPER", ","], "or", ["SUPER", "."]],
-              "description": "Move across non-empty workspaces"
-            },
-            {
-              "keys": [["SUPER", "CTRL", ","], "or", ["SUPER", "CTRL", "."]],
-              "description": "Move across workspaces"
+              "description": "Cycle workspaces"
             },
             {
               "keys": [["SUPER", "0"]],
-              "description": "Toggle special workspace to stash windows"
+              "description": "Show/hide Stash"
             },
             {
               "keys": [["SUPER", "SHIFT", "0"]],
@@ -153,7 +179,7 @@
             },
             {
               "keys": [["SUPER", "SHIFT", ","], "or", ["SUPER", "SHIFT", "."]],
-              "description": "Move window to previous/next workspace"
+              "description": "Send to previous/next workspace silently"
             },
             {
               "keys": [["SUPER", "ALT", ","], "or", ["SUPER", "ALT", "."]],
@@ -165,7 +191,7 @@
                 "or",
                 ["SUPER", "SHIFT", "ALT", "."]
               ],
-              "description": "Move window to left/right monitor"
+              "description": "Move window to previous/next monitor"
             }
           ]
         },
@@ -185,6 +211,14 @@
               "description": "Take Screenshot of focused window"
             },
             {
+              "keys": [["SUPER", "L"]],
+              "description": "Lock screen"
+            },
+            {
+              "keys": [["SUPER", "Esc"]],
+              "description": "Open session menu"
+            },
+            {
               "keys": [["SUPER", "="]],
               "description": "Zoom in"
             },
@@ -197,28 +231,16 @@
               "description": "Zoom out fully"
             },
             {
-              "keys": [["SUPER", "L"]],
-              "description": "Lock screen"
-            },
-            {
               "keys": [["SUPER", "S"]],
-              "description": "Toggle Compositor Shader"
+              "description": "Choose a screen filter"
             },
             {
               "keys": [["SUPER", "G"]],
               "description": "Toggle Game Mode"
             },
             {
-              "keys": [["SUPER", "SHIFT", "S"]],
-              "description": "Toggle window swallowing"
-            },
-            {
-              "keys": [["SUPER", "SHIFT", "D"]],
-              "description": "Toggle main Display"
-            },
-            {
-              "keys": [["SUPER", "Esc"]],
-              "description": "Open session menu"
+              "keys": [["SUPER", "SHIFT", "Esc"]],
+              "description": "Toggle shortcut passthrough for this window"
             }
           ]
         },
@@ -240,10 +262,6 @@
             {
               "keys": [["SUPER", "SHIFT", "C"]],
               "description": "Color Picker"
-            },
-            {
-              "keys": [["SUPER", "D"]],
-              "description": "Monitor Configuration"
             },
             {
               "keys": [["SUPER", "F"]],
@@ -302,8 +320,8 @@
               "description": "Show notification panel"
             },
             {
-              "keys": [["SUPER", "SHIFT", "Esc"]],
-              "description": "Enter / exit the inhibit submap"
+              "keys": [["SUPER", "D"]],
+              "description": "Display Configuration"
             }
           ]
         },
@@ -324,7 +342,7 @@
             },
             {
               "keys": [["3F Swipe ↔"]],
-              "description": "Switch apps / columns",
+              "description": "Pan the scrolling strip",
               "gap_before": true
             },
             {
@@ -334,6 +352,10 @@
             {
               "keys": [["4F Swipe ↑"]],
               "description": "Toggle workspace overview"
+            },
+            {
+              "keys": [["4F Swipe ↓"]],
+              "description": "Open spread overview"
             },
             {
               "keys": [["Left Click"]],
@@ -347,118 +369,6 @@
           ]
         },
         {
-          "name": "Resize submap",
-          "entries": [
-            {
-              "keys": [["SUPER", "R"]],
-              "description": "Enter / exit resize submap"
-            },
-            {
-              "keys": [["Arrow keys"]],
-              "description": "Resize window by 10 pixels"
-            },
-            {
-              "keys": [["Left Click drag"]],
-              "description": "Resize window with the mouse"
-            },
-            {
-              "keys": [["Esc"]],
-              "description": "Exit resize submap"
-            }
-          ]
-        },
-        {
-          "name": "Move submap",
-          "entries": [
-            {
-              "keys": [["SUPER", "M"]],
-              "description": "Enter / exit move submap"
-            },
-            {
-              "keys": [["Arrow keys"]],
-              "description": "Move window in a direction, respecting groups"
-            },
-            {
-              "keys": [["SHIFT", "Arrow keys"]],
-              "description": "Move floating window by 30 pixels"
-            },
-            {
-              "keys": [["Left Click drag"]],
-              "description": "Move window with the mouse"
-            },
-            {
-              "keys": [[","], "/", ["."]],
-              "description": "Move window to previous / next workspace"
-            },
-            {
-              "keys": [["C"]],
-              "description": "Center floating window"
-            },
-            {
-              "keys": [["P"]],
-              "description": "Toggle pinned window"
-            },
-            {
-              "keys": [["Esc"]],
-              "description": "Exit move submap"
-            }
-          ]
-        },
-        {
-          "name": "Minimized submap",
-          "entries": [
-            {
-              "keys": [["ALT", "SHIFT", "Q"]],
-              "description": "Show minimized windows"
-            },
-            {
-              "keys": [["Arrow keys"]],
-              "description": "Focus window in a direction"
-            },
-            {
-              "keys": [["Return"], "/", ["Left Click"]],
-              "description": "Restore selected window and exit submap"
-            },
-            {
-              "keys": [["Q"]],
-              "description": "Close selected window"
-            },
-            {
-              "keys": [["Esc"]],
-              "description": "Hide minimized workspace and exit submap"
-            }
-          ]
-        },
-        {
-          "name": "Overview submap",
-          "entries": [
-            {
-              "keys": [["SUPER", "`"]],
-              "description": "Toggle overview"
-            },
-            {
-              "keys": [["Arrow keys"]],
-              "description": "Navigate workspaces / windows"
-            },
-            {
-              "keys": [["1-9"]],
-              "description": "Focus workspace and close overview"
-            },
-            {
-              "keys": [["Return"], "/", ["Left Click"]],
-              "description": "Select workspace / window and close overview"
-            },
-            {
-              "keys": [["Middle click"]],
-              "description": "Close window under cursor"
-            },
-            {
-              "keys": [["Esc"], "/", ["SUPER", "`"]],
-              "description": "Close overview and exit submap"
-            }
-          ]
-        },
-        {
           "name": "Media and hardware",
           "entries": [
             {
@@ -504,284 +414,412 @@
             {
               "keys": [["XF86KbdBrightnessDown"]],
               "description": "Decrease keyboard backlight"
+            },
+            {
+              "keys": [["Lid closed"]],
+              "description": "Lock screen"
             },
             {
               "keys": [["XF86TouchpadToggle"]],
               "description": "Toggle touchpad"
             },
             {
-              "keys": [["Lid closed"]],
-              "description": "Lock screen"
+              "keys": [["XF86AudioMicMute"]],
+              "description": "Toggle microphone mute"
             }
           ]
         }
       ]
     },
     {
-      "name": "Desktop",
-      "compositor": "niri",
-      "aliases": [],
+      "name": "Terminal",
+      "aliases": ["kitty", "net.kovidgoyal.kitty"],
       "groups": [
         {
-          "name": "Windows and columns",
+          "name": "Scrolling",
           "entries": [
             {
-              "keys": [["SUPER", "Q"], "/", ["ALT", "F4"]],
-              "description": "Close window"
+              "keys": [["CTRL", "SHIFT", "Up"]],
+              "description": "Scroll line up"
             },
             {
-              "keys": [["SUPER", "C"]],
-              "description": "Center window"
+              "keys": [["CTRL", "SHIFT", "Down"]],
+              "description": "Scroll line down"
             },
             {
-              "keys": [["SUPER", "E"]],
-              "description": "Maximize window to edges"
+              "keys": [["CTRL", "SHIFT", "PgUp"]],
+              "description": "Scroll page up"
             },
             {
-              "keys": [["SUPER", "SHIFT", "E"]],
-              "description": "Toggle fullscreen window"
+              "keys": [["CTRL", "SHIFT", "PgDown"]],
+              "description": "Scroll page down"
             },
             {
-              "keys": [["SUPER", "]"]],
-              "description": "Increase column width by 10%"
+              "keys": [["CTRL", "SHIFT", "Home"]],
+              "description": "Scroll to beginning"
             },
             {
-              "keys": [["SUPER", "["]],
-              "description": "Cycle preset column widths"
+              "keys": [["CTRL", "SHIFT", "End"]],
+              "description": "Scroll to end"
             },
             {
-              "keys": [["SUPER", "="]],
-              "description": "Maximize column"
+              "keys": [["CTRL", "SHIFT", "Z"]],
+              "description": "Scroll to prompt -1"
             },
             {
-              "keys": [["SUPER", "-"]],
-              "description": "Cycle preset window heights"
+              "keys": [["CTRL", "SHIFT", "X"]],
+              "description": "Scroll to prompt 1"
             },
             {
-              "keys": [["SUPER", ";"]],
-              "description": "Toggle floating window"
+              "keys": [["CTRL", "SHIFT", "H"]],
+              "description": "Show scrollback"
             },
             {
-              "keys": [["SUPER", "'"]],
-              "description": "Switch focus between floating and tiling"
-            },
-            {
-              "keys": [["SUPER", "SHIFT", "Tab"]],
-              "description": "Toggle tabbed column display"
-            },
-            {
-              "keys": [["SUPER", "Tab"]],
-              "description": "Toggle overview"
+              "keys": [["CTRL", "SHIFT", "G"]],
+              "description": "Show last command output"
             }
           ]
         },
         {
-          "name": "Focus and movement",
+          "name": "Tabs",
           "entries": [
             {
-              "keys": [["SUPER", "←"], "/", ["SUPER", "→"]],
-              "description": "Focus previous / next column or monitor"
+              "keys": [["CTRL", "SHIFT", "Right"]],
+              "description": "Next tab"
             },
             {
-              "keys": [["SUPER", "↑"], "/", ["SUPER", "↓"]],
-              "description": "Focus previous / next window or workspace"
+              "keys": [["CTRL", "TAB"]],
+              "description": "Next tab"
             },
             {
-              "keys": [["SUPER", "SHIFT", "←"], "/", ["SUPER", "SHIFT", "→"]],
-              "description": "Consume or expel window left / right"
+              "keys": [["CTRL", "SHIFT", "Left"]],
+              "description": "Previous tab"
             },
             {
-              "keys": [["SUPER", "SHIFT", "↑"], "/", ["SUPER", "SHIFT", "↓"]],
-              "description": "Move window up / down, crossing workspaces"
+              "keys": [["CTRL", "SHIFT", "TAB"]],
+              "description": "Previous tab"
             },
             {
-              "keys": [["SUPER", "SHIFT", "Return"]],
-              "description": "Move window to next monitor"
+              "keys": [["CTRL", "SHIFT", "T"]],
+              "description": "New tab"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "Q"]],
+              "description": "Close tab"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "."]],
+              "description": "Move tab forward"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", ","]],
+              "description": "Move tab backward"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "ALT", "T"]],
+              "description": "Set tab title"
             }
           ]
         },
         {
-          "name": "Workspaces",
+          "name": "Window",
           "entries": [
             {
-              "keys": [["SUPER", "1-9"]],
-              "description": "Focus workspace 1-9"
+              "keys": [["CTRL", "SHIFT", "Return"]],
+              "description": "New terminal split"
             },
             {
-              "keys": [["SUPER", "SHIFT", "1-9"]],
-              "description": "Move window to workspace 1-9"
+              "keys": [["CTRL", "SHIFT", "N"]],
+              "description": "New OS window"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "W"]],
+              "description": "Close active split"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "]"]],
+              "description": "Focus next split"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "["]],
+              "description": "Focus previous split"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "B"]],
+              "description": "Move split backward"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "`"]],
+              "description": "Move split to first position"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "R"]],
+              "description": "Resize active split"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "1-9"]],
+              "description": "Focus split 1-9"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "F7"]],
+              "description": "Choose a visible split to focus"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "F8"]],
+              "description": "Swap active split with another"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "L"]],
+              "description": "Cycle layouts"
             }
           ]
         },
         {
-          "name": "Applications and shell",
+          "name": "Actions",
           "entries": [
             {
-              "keys": [["SUPER", "/"]],
-              "description": "Toggle Keyhelp"
+              "keys": [["CTRL", "SHIFT", "F"]],
+              "description": "Find occurrences of entered text"
             },
             {
-              "keys": [["SUPER", "F"]],
-              "description": "Open file manager"
+              "keys": [["CTRL", "SHIFT", "C"]],
+              "description": "Copy to clipboard"
             },
             {
-              "keys": [["SUPER", "SHIFT", "F"]],
-              "description": "Open text editor"
+              "keys": [["CTRL", "SHIFT", "V"]],
+              "description": "Paste from clipboard"
             },
             {
-              "keys": [["SUPER", "T"]],
-              "description": "Open Kitty terminal"
+              "keys": [["CTRL", "SHIFT", "S"], "or", ["SHIFT", "Insert"]],
+              "description": "Paste from selection"
             },
             {
-              "keys": [["SUPER", "W"]],
-              "description": "Open Firefox"
+              "keys": [["CTRL", "C"]],
+              "description": "Copy or Interrupt"
             },
             {
-              "keys": [["SUPER", "Return"]],
-              "description": "Open task manager"
+              "keys": [["CTRL", "SHIFT", "O"]],
+              "description": "Pass selection to program"
             },
             {
-              "keys": [["XF86Calculator"]],
-              "description": "Open calculator"
+              "keys": [["CTRL", "SHIFT", "U"]],
+              "description": "Unicode input"
             },
             {
-              "keys": [["XF86WebCam"]],
-              "description": "Open camera"
+              "keys": [["CTRL", "SHIFT", "="], "or", ["CTRL", "SHIFT", "+"]],
+              "description": "Increase font size"
             },
             {
-              "keys": [["SUPER", "A"]],
-              "description": "Open launcher"
+              "keys": [["CTRL", "SHIFT", "-"]],
+              "description": "Decrease font size"
             },
             {
-              "keys": [["SUPER", "SHIFT", "A"]],
-              "description": "Open shell settings"
-            },
-            {
-              "keys": [["SUPER", "N"]],
-              "description": "Open notifications"
-            },
-            {
-              "keys": [["SUPER", "V"]],
-              "description": "Open clipboard"
-            },
-            {
-              "keys": [["SUPER", "Esc"]],
-              "description": "Open session menu"
+              "keys": [["CTRL", "SHIFT", "E"]],
+              "description": "Open URL with hints"
             }
           ]
         },
         {
-          "name": "Utilities",
+          "name": "Debug",
           "entries": [
             {
-              "keys": [["Print"]],
-              "description": "Capture a screen region"
+              "keys": [["CTRL", "SHIFT", "/"]],
+              "description": "Command palette"
             },
             {
-              "keys": [["SHIFT", "Print"]],
-              "description": "Pick a screen to capture"
+              "keys": [["CTRL", "SHIFT", "F1"]],
+              "description": "Show help"
             },
             {
-              "keys": [["CTRL", "Print"]],
-              "description": "Capture focused window"
+              "keys": [["CTRL", "SHIFT", "F2"]],
+              "description": "Edit config file"
             },
             {
-              "keys": [["SUPER", "L"]],
-              "description": "Lock screen"
+              "keys": [["CTRL", "SHIFT", "Esc"]],
+              "description": "Shell window"
             },
             {
-              "keys": [["SUPER", "SHIFT", "C"]],
-              "description": "Pick a color"
+              "keys": [["CTRL", "SHIFT", "Del"]],
+              "description": "Clear terminal reset active"
             },
             {
-              "keys": [["SUPER", "SHIFT", "B"]],
-              "description": "Open Bluetooth settings"
+              "keys": [["CTRL", "SHIFT", "F5"]],
+              "description": "Load config file"
             },
             {
-              "keys": [["SUPER", "SHIFT", "N"]],
-              "description": "Open network settings"
+              "keys": [["CTRL", "SHIFT", "F6"]],
+              "description": "Debug config"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Files",
+      "aliases": ["dev.noctalia.luciole"],
+      "groups": [
+        {
+          "name": "Navigation",
+          "entries": [
+            {
+              "keys": [["ALT", "Left"], "/", ["ALT", "Right"]],
+              "description": "Go back or forward, including inside archives"
             },
             {
-              "keys": [["SUPER", "SHIFT", "P"]],
-              "description": "Open audio settings"
+              "keys": [["ALT", "Up"]],
+              "description": "Go up one folder"
             },
             {
-              "keys": [["SUPER", "D"]],
-              "description": "Open display settings"
+              "keys": [["ALT", "Home"]],
+              "description": "Go to the home folder"
+            },
+            {
+              "keys": [["CTRL", "L"]],
+              "description": "Edit the location"
+            },
+            {
+              "keys": [["CTRL", "F"], "/", ["CTRL", "K"]],
+              "description": "Show search and find files"
+            },
+            {
+              "keys": [["F5"]],
+              "description": "Refresh the folder"
+            },
+            {
+              "keys": [["F4"]],
+              "description": "Open a terminal here"
             }
           ]
         },
         {
-          "name": "Mouse",
+          "name": "Views and preview",
           "entries": [
             {
-              "keys": [["SUPER", "SHIFT", "Right click"]],
-              "description": "Cycle preset window widths"
+              "keys": [["CTRL", "1"], "/", ["CTRL", "2"], "/", ["CTRL", "3"]],
+              "description": "Switch to grid, list or Miller columns"
             },
             {
-              "keys": [["SUPER", "Scroll up"]],
-              "description": "Focus previous column"
+              "keys": [["CTRL", "H"]],
+              "description": "Show or hide hidden files"
             },
             {
-              "keys": [["SUPER", "Scroll down"]],
-              "description": "Focus next column"
+              "keys": [["F9"]],
+              "description": "Toggle the sidebar"
             },
             {
-              "keys": [["SUPER", "SHIFT", "Scroll up"]],
-              "description": "Focus previous workspace"
+              "keys": [["F8"]],
+              "description": "Toggle the preview pane"
             },
             {
-              "keys": [["SUPER", "SHIFT", "Scroll down"]],
-              "description": "Focus next workspace"
+              "keys": [["Space"]],
+              "description": "Quick preview of the selection"
             }
           ]
         },
         {
-          "name": "Media and hardware",
+          "name": "Tabs and split panes",
           "entries": [
             {
-              "keys": [["XF86AudioPlay"]],
-              "description": "Play / pause media"
+              "keys": [["F3"]],
+              "description": "Toggle split view"
             },
             {
-              "keys": [["XF86AudioPrev"]],
-              "description": "Previous track"
+              "keys": [["F6"]],
+              "description": "Switch between panes"
             },
             {
-              "keys": [["XF86AudioNext"]],
-              "description": "Next track"
+              "keys": [["CTRL", "ALT", "Enter"]],
+              "description": "Open the selection in the other pane"
             },
             {
-              "keys": [["XF86AudioMute"]],
-              "description": "Toggle mute"
+              "keys": [["CTRL", "ALT", "W"]],
+              "description": "Close the current pane"
             },
             {
-              "keys": [["XF86AudioMicMute"]],
-              "description": "Toggle microphone mute"
+              "keys": [["CTRL", "Enter"]],
+              "description": "Open the selection in a new tab"
             },
             {
-              "keys": [["XF86AudioRaiseVolume"]],
-              "description": "Increase volume"
+              "keys": [["CTRL", "SHIFT", "Enter"]],
+              "description": "Open the selection in a background tab"
             },
             {
-              "keys": [["XF86AudioLowerVolume"]],
-              "description": "Decrease volume"
+              "keys": [["SHIFT", "Enter"]],
+              "description": "Open the selection in a new window"
             },
             {
-              "keys": [["XF86MonBrightnessUp"]],
-              "description": "Increase display brightness"
+              "keys": [["CTRL", "T"]],
+              "description": "Open a new tab"
             },
             {
-              "keys": [["XF86MonBrightnessDown"]],
-              "description": "Decrease display brightness"
+              "keys": [["CTRL", "SHIFT", "D"]],
+              "description": "Duplicate the current tab"
             },
             {
-              "keys": [["XF86KbdBrightnessUp"]],
-              "description": "Increase keyboard backlight"
+              "keys": [["CTRL", "Tab"], "/", ["CTRL", "SHIFT", "Tab"]],
+              "description": "Switch to the next or previous tab"
             },
             {
-              "keys": [["XF86KbdBrightnessDown"]],
-              "description": "Decrease keyboard backlight"
+              "keys": [["CTRL", "W"]],
+              "description": "Close the current tab"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "T"]],
+              "description": "Reopen the last closed tab"
+            }
+          ]
+        },
+        {
+          "name": "Files and folders",
+          "entries": [
+            {
+              "keys": [["CTRL", "SHIFT", "N"]],
+              "description": "Create a folder"
+            },
+            {
+              "keys": [["CTRL", "ALT", "N"]],
+              "description": "Create a file"
+            },
+            {
+              "keys": [["F2"]],
+              "description": "Rename the selection"
+            },
+            {
+              "keys": [["CTRL", "ALT", "C"]],
+              "description": "Copy the file path"
+            },
+            {
+              "keys": [["CTRL", "ALT", "U"]],
+              "description": "Copy the file URI"
+            },
+            {
+              "keys": [["ALT", "Enter"]],
+              "description": "Show properties"
+            },
+            {
+              "keys": [["CTRL", "S"]],
+              "description": "Select files by pattern"
+            },
+            {
+              "keys": [["CTRL", "SHIFT", "I"]],
+              "description": "Invert the selection"
+            },
+            {
+              "keys": [["CTRL", "Z"], "/", ["CTRL", "SHIFT", "Z"]],
+              "description": "Undo or redo the last file operation"
+            }
+          ]
+        },
+        {
+          "name": "Settings and help",
+          "entries": [
+            {
+              "keys": [["CTRL", ","]],
+              "description": "Open settings"
+            },
+            {
+              "keys": [["F1"]],
+              "description": "Show all keyboard shortcuts"
             }
           ]
         }
@@ -1300,229 +1338,6 @@
       ]
     },
     {
-      "name": "Terminal",
-      "aliases": ["kitty", "net.kovidgoyal.kitty"],
-      "groups": [
-        {
-          "name": "Scrolling",
-          "entries": [
-            {
-              "keys": [["CTRL", "SHIFT", "Up"]],
-              "description": "Scroll line up"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "Down"]],
-              "description": "Scroll line down"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "PgUp"]],
-              "description": "Scroll page up"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "PgDown"]],
-              "description": "Scroll page down"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "Home"]],
-              "description": "Scroll to beginning"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "End"]],
-              "description": "Scroll to end"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "Z"]],
-              "description": "Scroll to prompt -1"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "X"]],
-              "description": "Scroll to prompt 1"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "H"]],
-              "description": "Show scrollback"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "G"]],
-              "description": "Show last command output"
-            }
-          ]
-        },
-        {
-          "name": "Tabs",
-          "entries": [
-            {
-              "keys": [["CTRL", "SHIFT", "Right"]],
-              "description": "Next tab"
-            },
-            {
-              "keys": [["CTRL", "TAB"]],
-              "description": "Next tab"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "Left"]],
-              "description": "Previous tab"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "TAB"]],
-              "description": "Previous tab"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "T"]],
-              "description": "New tab"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "Q"]],
-              "description": "Close tab"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "."]],
-              "description": "Move tab forward"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", ","]],
-              "description": "Move tab backward"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "ALT", "T"]],
-              "description": "Set tab title"
-            }
-          ]
-        },
-        {
-          "name": "Window",
-          "entries": [
-            {
-              "keys": [["CTRL", "SHIFT", "Return"]],
-              "description": "New terminal split"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "N"]],
-              "description": "New OS window"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "W"]],
-              "description": "Close active split"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "]"]],
-              "description": "Focus next split"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "["]],
-              "description": "Focus previous split"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "B"]],
-              "description": "Move split backward"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "`"]],
-              "description": "Move split to first position"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "R"]],
-              "description": "Resize active split"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "1-9"]],
-              "description": "Focus split 1-9"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "F7"]],
-              "description": "Choose a visible split to focus"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "F8"]],
-              "description": "Swap active split with another"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "L"]],
-              "description": "Cycle layouts"
-            }
-          ]
-        },
-        {
-          "name": "Actions",
-          "entries": [
-            {
-              "keys": [["CTRL", "SHIFT", "F"]],
-              "description": "Find occurrences of entered text"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "C"]],
-              "description": "Copy to clipboard"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "V"]],
-              "description": "Paste from clipboard"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "S"], "or", ["SHIFT", "Insert"]],
-              "description": "Paste from selection"
-            },
-            {
-              "keys": [["CTRL", "C"]],
-              "description": "Copy or Interrupt"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "O"]],
-              "description": "Pass selection to program"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "U"]],
-              "description": "Unicode input"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "="], "or", ["CTRL", "SHIFT", "+"]],
-              "description": "Increase font size"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "-"]],
-              "description": "Decrease font size"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "E"]],
-              "description": "Open URL with hints"
-            }
-          ]
-        },
-        {
-          "name": "Debug",
-          "entries": [
-            {
-              "keys": [["CTRL", "SHIFT", "/"]],
-              "description": "Command palette"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "F1"]],
-              "description": "Show help"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "F2"]],
-              "description": "Edit config file"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "Esc"]],
-              "description": "Shell window"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "Del"]],
-              "description": "Clear terminal reset active"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "F5"]],
-              "description": "Load config file"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "F6"]],
-              "description": "Debug config"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Firefox",
       "aliases": ["firefox", "org.mozilla.firefox"],
       "groups": [
@@ -2033,177 +1848,6 @@
             {
               "keys": [["End"]],
               "description": "Seek to the end"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Files",
-      "aliases": ["dev.noctalia.luciole"],
-      "groups": [
-        {
-          "name": "Navigation",
-          "entries": [
-            {
-              "keys": [["ALT", "Left"], "/", ["ALT", "Right"]],
-              "description": "Go back or forward, including inside archives"
-            },
-            {
-              "keys": [["ALT", "Up"]],
-              "description": "Go up one folder"
-            },
-            {
-              "keys": [["ALT", "Home"]],
-              "description": "Go to the home folder"
-            },
-            {
-              "keys": [["CTRL", "L"]],
-              "description": "Edit the location"
-            },
-            {
-              "keys": [["CTRL", "F"], "/", ["CTRL", "K"]],
-              "description": "Show search and find files"
-            },
-            {
-              "keys": [["F5"]],
-              "description": "Refresh the folder"
-            },
-            {
-              "keys": [["F4"]],
-              "description": "Open a terminal here"
-            }
-          ]
-        },
-        {
-          "name": "Views and preview",
-          "entries": [
-            {
-              "keys": [["CTRL", "1"], "/", ["CTRL", "2"], "/", ["CTRL", "3"]],
-              "description": "Switch to grid, list or Miller columns"
-            },
-            {
-              "keys": [["CTRL", "H"]],
-              "description": "Show or hide hidden files"
-            },
-            {
-              "keys": [["F9"]],
-              "description": "Toggle the sidebar"
-            },
-            {
-              "keys": [["F8"]],
-              "description": "Toggle the preview pane"
-            },
-            {
-              "keys": [["Space"]],
-              "description": "Quick preview of the selection"
-            }
-          ]
-        },
-        {
-          "name": "Tabs and split panes",
-          "entries": [
-            {
-              "keys": [["F3"]],
-              "description": "Toggle split view"
-            },
-            {
-              "keys": [["F6"]],
-              "description": "Switch between panes"
-            },
-            {
-              "keys": [["CTRL", "ALT", "Enter"]],
-              "description": "Open the selection in the other pane"
-            },
-            {
-              "keys": [["CTRL", "ALT", "W"]],
-              "description": "Close the current pane"
-            },
-            {
-              "keys": [["CTRL", "Enter"]],
-              "description": "Open the selection in a new tab"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "Enter"]],
-              "description": "Open the selection in a background tab"
-            },
-            {
-              "keys": [["SHIFT", "Enter"]],
-              "description": "Open the selection in a new window"
-            },
-            {
-              "keys": [["CTRL", "T"]],
-              "description": "Open a new tab"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "D"]],
-              "description": "Duplicate the current tab"
-            },
-            {
-              "keys": [["CTRL", "Tab"], "/", ["CTRL", "SHIFT", "Tab"]],
-              "description": "Switch to the next or previous tab"
-            },
-            {
-              "keys": [["CTRL", "W"]],
-              "description": "Close the current tab"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "T"]],
-              "description": "Reopen the last closed tab"
-            }
-          ]
-        },
-        {
-          "name": "Files and folders",
-          "entries": [
-            {
-              "keys": [["CTRL", "SHIFT", "N"]],
-              "description": "Create a folder"
-            },
-            {
-              "keys": [["CTRL", "ALT", "N"]],
-              "description": "Create a file"
-            },
-            {
-              "keys": [["F2"]],
-              "description": "Rename the selection"
-            },
-            {
-              "keys": [["CTRL", "ALT", "C"]],
-              "description": "Copy the file path"
-            },
-            {
-              "keys": [["CTRL", "ALT", "U"]],
-              "description": "Copy the file URI"
-            },
-            {
-              "keys": [["ALT", "Enter"]],
-              "description": "Show properties"
-            },
-            {
-              "keys": [["CTRL", "S"]],
-              "description": "Select files by pattern"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "I"]],
-              "description": "Invert the selection"
-            },
-            {
-              "keys": [["CTRL", "Z"], "/", ["CTRL", "SHIFT", "Z"]],
-              "description": "Undo or redo the last file operation"
-            }
-          ]
-        },
-        {
-          "name": "Settings and help",
-          "entries": [
-            {
-              "keys": [["CTRL", ","]],
-              "description": "Open settings"
-            },
-            {
-              "keys": [["F1"]],
-              "description": "Show all keyboard shortcuts"
             }
           ]
         }

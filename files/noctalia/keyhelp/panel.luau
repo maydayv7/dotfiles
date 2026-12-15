@@ -297,8 +297,8 @@ end
 function onOpen()
   opened = true
   context = noctalia.state.get("context") or {}
-  if context.compositor ~= "hyprland" and context.compositor ~= "niri" then
-    context = { compositor = noctalia.getenv("NIRI_SOCKET") and "niri" or "hyprland", appIds = {} }
+  if context.compositor ~= "umbriel" then
+    context = { compositor = "umbriel", appIds = {} }
   end
   noctalia.state.set("panel_open", true)
   query, pages, selected = "", {}, ""

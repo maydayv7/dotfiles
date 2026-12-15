@@ -2,6 +2,8 @@
 
 ### December
 
+- Use Umbriel (Noctalia Desktop)
+- Drop Hyprland and Niri
 - Centralize Nix binary caches
 - Enable VS Code terminal bell
 - Use CachyOS kernel from [Chaotic Nyx](https://github.com/chaotic-cx/nyx)

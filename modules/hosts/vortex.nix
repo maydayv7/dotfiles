@@ -28,7 +28,7 @@
       "handbrake"
       "inkscape"
       "wine"
-      "niri"
+      "gnome"
     ]
     homeManager;
 in {
@@ -48,7 +48,7 @@ in {
           "prompt"
           "office"
           "wine"
-          "niri"
+          "gnome"
         ]
         nixos
         ++ util.map.array ["dell-inspiron-5509"] inputs.hardware.nixosModules;

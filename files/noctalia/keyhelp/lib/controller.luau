@@ -16,7 +16,7 @@ function M.new(host, alreadyOpen)
   end
 
   function self.toggle(backend)
-    if backend ~= "hyprland" and backend ~= "niri" then
+    if backend ~= "umbriel" then
       return false
     end
     self.backend = backend

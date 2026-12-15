@@ -139,7 +139,7 @@ function M.prepare(data)
     end
     page.id = tostring(pageIndex)
     if page.compositor ~= nil then
-      if (page.compositor ~= "hyprland" and page.compositor ~= "niri") or desktops[page.compositor] then
+      if page.compositor ~= "umbriel" or desktops[page.compositor] then
         return nil, "Invalid or duplicate Desktop compositor"
       end
       desktops[page.compositor] = true
@@ -170,8 +170,8 @@ function M.prepare(data)
       end
     end
   end
-  if not desktops.hyprland or not desktops.niri then
-    return nil, "Both Desktop pages are required"
+  if not desktops.umbriel then
+    return nil, "The Umbriel Desktop page is required"
   end
   return data
 end
@@ -204,18 +204,11 @@ function M.selectPage(pages, appIds)
   return pages[1].id
 end
 
-function M.appIds(compositor, window)
-  if type(window) ~= "table" then
-    return {}
+function M.appIds(window)
+  if type(window) == "table" and text(window.app_id) then
+    return { window.app_id }
   end
-  local ids = {}
-  local fields = compositor == "hyprland" and { "class", "initialClass" } or { "app_id" }
-  for _, field in ipairs(fields) do
-    if text(window[field]) then
-      table.insert(ids, window[field])
-    end
-  end
-  return ids
+  return {}
 end
 
 function M.search(pages, selected, query)

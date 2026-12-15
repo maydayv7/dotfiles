@@ -19,10 +19,6 @@ _: {
         ++ lib.optional perf "usbcore.autosuspend=-1";
     };
 
-    environment.etc."xdg/uwsm/env-hyprland" = lib.mkIf (config.hardware.gpu.enable && perf) {
-      text = "export AQ_DRM_DEVICES=/dev/dri/nvidia-dgpu:/dev/dri/integrated-gpu";
-    };
-
     services = {
       fwupd.enable = true;
       kmscon.config.font-size = lib.mkForce 24;
@@ -44,16 +40,17 @@ _: {
     };
   };
 
-  home = {lib, ...}: {
+  home = _: {
     home.persist.directories = [".config/rog"];
-
-    # Keybinds
-    wayland.windowManager.hyprland.settings.bind = let
-      inline = lib.generators.mkLuaInline;
-      locked = {locked = true;};
-    in [
-      {_args = ["XF86Launch3" (inline ''hl.dsp.exec_cmd("asusctl aura -n")'') locked];}
-      {_args = ["XF86Launch4" (inline ''hl.dsp.exec_cmd("asusctl profile -n")'') locked];}
-    ];
+    programs.umbriel.settings.keybinds = let
+      run = command: {
+        action = "spawn asusctl ${command} -n";
+        allow_when_locked = true;
+        repeat = false;
+      };
+    in {
+      XF86Launch3 = run "aura";
+      XF86Launch4 = run "profile";
+    };
   };
 }

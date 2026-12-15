@@ -76,7 +76,7 @@
     #"flatpak"
     #"wine"
     #"libvirt"
-    "hyprland"
+    "noctalia"
   ];
 
   hmImports =

@@ -8,9 +8,9 @@ in {
     pkgs,
     ...
   }: let
-    isWM = builtins.elem config.gui.desktop ["hyprland" "niri"];
+    isNoctalia = config.gui.desktop == "noctalia";
     style =
-      if isWM
+      if isNoctalia
       then "@import url('https://youtubemusic.catppuccin.com/src/${config.catppuccin.flavor}.css');"
       else "";
   in {

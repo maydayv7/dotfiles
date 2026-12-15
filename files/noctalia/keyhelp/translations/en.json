@@ -13,6 +13,5 @@
   "count": "{count} shortcuts",
   "scroll_hint": "Scroll or use ↑ / ↓ · Page Up / Down",
   "hints": "Ctrl+Tab: apps · Ctrl+Home/End: first/last · Ctrl+F: search · Esc: close",
-  "settings.hyprctl": "Hyprctl executable",
-  "settings.niri": "Niri executable"
+  "settings.umbriel": "Umbriel executable"
 }

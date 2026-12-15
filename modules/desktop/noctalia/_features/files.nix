@@ -1,0 +1,66 @@
+## File Manager
+{
+  util ? null,
+  inputs ? null,
+  ...
+}: {
+  nixos = {
+    config,
+    lib,
+    ...
+  }: let
+    inherit (config.programs.luciole) package;
+  in {
+    imports = [inputs.luciole.nixosModules.default];
+
+    programs.luciole.enable = true;
+    services.udisks2.enable = true;
+    services.dbus.packages = [package];
+    xdg.portal = {
+      extraPortals = [package];
+      config = lib.genAttrs ["common" "umbriel"] (_: {
+        default = ["umbriel" "gtk"];
+        "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
+      });
+    };
+  };
+
+  home = _: {
+    imports = [
+      inputs.dicons.homeManagerModules.default
+      inputs.luciole.homeModules.default
+    ];
+
+    services.dicons = {
+      enable = true;
+      settings.show-trash = true;
+    };
+
+    dconf.settings."org/gtk/gtk4/settings/file-chooser".sort-directories-first = true;
+
+    programs.luciole = {
+      enable = true;
+      settings.browser = {
+        browse_archives = true;
+        chooser_directories_first = true;
+        chooser_view_mode = "miller";
+        density = "comfortable";
+        directories_first = true;
+        restore_last_window = true;
+        show_search_field = false;
+        single_click_location_edit = true;
+        view_mode = "miller";
+      };
+    };
+
+    xdg.mimeApps.defaultApplications = util.build.mime {
+      archive = ["dev.noctalia.luciole.desktop"];
+      directory = ["dev.noctalia.luciole.desktop"];
+    };
+
+    home.persist.directories = [
+      ".config/luciole"
+      ".local/state/luciole"
+    ];
+  };
+}

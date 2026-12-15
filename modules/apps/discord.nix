@@ -2,7 +2,7 @@
 {inputs, ...}: {
   flake.modules.homeManager.discord = {config, ...}: let
     isGnome = config.gui.desktop == "gnome";
-    isWM = builtins.elem config.gui.desktop ["hyprland" "niri"];
+    isNoctalia = config.gui.desktop == "noctalia";
   in {
     imports = [inputs.nixcord.homeModules.nixcord];
     home.persist.directories = [".config/discord"];
@@ -18,7 +18,7 @@
       quickCss =
         if isGnome
         then ''@import url("https://raw.githubusercontent.com/ricewind012/discord-gnome-theme/master/gnome.theme.css");''
-        else if isWM
+        else if isNoctalia
         then ''@import url("https://catppuccin.github.io/discord/dist/catppuccin-${config.catppuccin.flavor}-${config.catppuccin.accent}.theme.css");''
         else "";
 

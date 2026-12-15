@@ -6,7 +6,7 @@
     pkgs,
     ...
   }: let
-    isWM = builtins.elem config.gui.desktop ["hyprland" "niri"];
+    isNoctalia = config.gui.desktop == "noctalia";
   in {
     imports = [inputs.spicetify.homeManagerModules.default];
     home.persist.directories = [
@@ -37,7 +37,7 @@
           volumePercentage
         ];
       }
-      // lib.optionalAttrs isWM {
+      // lib.optionalAttrs isNoctalia {
         theme = pkgs.spicetify.themes.catppuccin;
         colorScheme = "macchiato";
       };
