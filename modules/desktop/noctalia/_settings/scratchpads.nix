@@ -1,12 +1,27 @@
 ## Stash and dropdowns
-{lib, ...}: let
+{
+  config,
+  lib,
+  ...
+}: let
+  inherit (config.programs.umbriel.settings) appearance layout;
+  topInset = appearance.border_width + layout.gap;
+
   pad = name: {
     inherit name;
     capture_launches = false;
     hide_when_empty = true;
   };
 
-  dropdown = app_id: anchor: y: {
+  dropdown = name: command:
+    (pad name)
+    // {
+      spawn_when_empty = command;
+      sticky = true;
+      proportional_size = true;
+    };
+
+  dropdownRule = app_id: anchor: y: {
     match = {inherit app_id;};
     default_floating_size = {
       width = 0.75;
@@ -22,12 +37,12 @@ in {
     scratchpad = [
       (pad "Stash")
       (pad "sharing")
-      ((pad "term") // {spawn_when_empty = "kitty --class dropterm";})
-      ((pad "calc") // {spawn_when_empty = "qalculate-gtk --new-instance --class=dropcalc --name=dropcalc";})
+      (dropdown "term" "kitty --class dropterm")
+      ((dropdown "calc" "qalculate-gtk --new-instance --class=dropcalc --name=dropcalc") // {modal = false;})
     ];
     window_rule = lib.mkAfter [
-      (dropdown "^dropterm$" "top" 0)
-      (dropdown "^dropcalc$" "bottom" 30)
+      (dropdownRule "^dropterm$" "top" topInset)
+      (dropdownRule "^dropcalc$" "bottom" 20)
     ];
     animation.scratchpad.dim = 0.3;
 

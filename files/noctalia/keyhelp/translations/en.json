@@ -10,6 +10,7 @@
   "read_busy": "The file reader is busy. Try again.",
   "retry": "Retry",
   "no_results": "No matching shortcuts in this app. Try another search or select another app.",
+  "one_shortcut": "1 shortcut",
   "count": "{count} shortcuts",
   "scroll_hint": "Scroll or use ↑ / ↓ · Page Up / Down",
   "hints": "Ctrl+Tab: apps · Ctrl+Home/End: first/last · Ctrl+F: search · Esc: close",

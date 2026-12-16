@@ -31,7 +31,7 @@
           # Compositor
           umbriel_overview_type_to_launch_enabled = true;
           umbriel_overview_close_on_launch_enabled = true;
-          umbriel_audio_provider_enabled = true;
+          umbriel_audio_provider_enabled = false;
 
           # General
           avatar_path = "~/.face";

@@ -22,6 +22,10 @@
               "description": "Fullscreen window"
             },
             {
+              "keys": [["SUPER", "ALT", "E"]],
+              "description": "Toggle fullscreen within current tile"
+            },
+            {
               "keys": [["SUPER", "Arrow"]],
               "description": "Switch focus to window in direction"
             },
@@ -31,7 +35,19 @@
             },
             {
               "keys": [["SUPER", "Space"]],
-              "description": "Join the right column or split out of a column"
+              "description": "Flip split direction (dwindle)"
+            },
+            {
+              "keys": [["SUPER", "`"]],
+              "description": "Toggle window tabs (scrolling/master)"
+            },
+            {
+              "keys": [["ALT", "`"]],
+              "description": "Next window tab"
+            },
+            {
+              "keys": [["ALT", "SHIFT", "`"]],
+              "description": "Previous window tab"
             },
             {
               "keys": [["SUPER", "Backspace"]],
@@ -46,7 +62,7 @@
               "description": "Next size preset"
             },
             {
-              "keys": [["SUPER", "SHIFT", "["]],
+              "keys": [["SUPER", "SHIFT", "]"]],
               "description": "Center the focused column"
             },
             {
@@ -422,10 +438,6 @@
             {
               "keys": [["XF86TouchpadToggle"]],
               "description": "Toggle touchpad"
-            },
-            {
-              "keys": [["XF86AudioMicMute"]],
-              "description": "Toggle microphone mute"
             }
           ]
         }
@@ -558,7 +570,7 @@
             },
             {
               "keys": [["CTRL", "SHIFT", "1-9"]],
-              "description": "Focus split 1-9"
+              "description": "Focus numbered split"
             },
             {
               "keys": [["CTRL", "SHIFT", "F7"]],
@@ -971,10 +983,6 @@
               "description": "Go to Line..."
             },
             {
-              "keys": [["CTRL", "P"]],
-              "description": "Go to File..."
-            },
-            {
               "keys": [["CTRL", "SHIFT", "O"]],
               "description": "Go to Symbol..."
             },
@@ -989,10 +997,6 @@
             {
               "keys": [["SHIFT", "F8"]],
               "description": "Go to previous error or warning"
-            },
-            {
-              "keys": [["CTRL", "SHIFT", "TAB"]],
-              "description": "Navigate editor group history"
             },
             {
               "keys": [["ALT", "Left"], "/", ["ALT", "Right"]],
@@ -1167,10 +1171,6 @@
               "description": "Save All"
             },
             {
-              "keys": [["CTRL", "F4"]],
-              "description": "Close"
-            },
-            {
               "keys": [["CTRL", "K"], "then", ["CTRL", "W"]],
               "description": "Close All"
             },
@@ -1188,7 +1188,7 @@
             },
             {
               "keys": [["CTRL", "SHIFT", "TAB"]],
-              "description": "Open previous"
+              "description": "Open previous editor in group history"
             },
             {
               "keys": [["CTRL", "K"], "then", ["P"]],
@@ -1601,7 +1601,7 @@
             },
             {
               "keys": [["CTRL", "1-8"]],
-              "description": "Select Tab 1-8"
+              "description": "Select numbered tab"
             },
             {
               "keys": [["CTRL", "9"]],

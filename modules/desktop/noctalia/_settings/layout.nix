@@ -6,7 +6,10 @@
       gap = 3;
       extent_presets = [0.333 0.5 0.667 1.0];
 
-      scrolling.default_extent_fraction = 0.5;
+      scrolling = {
+        default_extent_fraction = 0.5;
+        center_on_overview_select = true;
+      };
 
       dwindle = {
         preserve_split = true;
@@ -60,7 +63,10 @@
         "Super+Shift+Right" = "window-move-right";
         "Super+Shift+Up" = "window-move-up";
         "Super+Shift+Down" = "window-move-down";
-        "Super+Space" = "window-consume-or-expel-right";
+        "Super+Space" = "layout-toggle-split";
+        "Super+grave" = "column-toggle-tabbed";
+        "Alt+grave" = "column-focus-tab-next";
+        "Alt+Shift+grave" = "column-focus-tab-previous";
         "Super+bracketleft" = "window-cycle-primary-extent-back";
         "Super+bracketright" = "window-cycle-primary-extent";
         "Super+Shift+bracketright" = "column-center";

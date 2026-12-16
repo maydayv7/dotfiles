@@ -1,5 +1,6 @@
 local model = require("./lib/model.luau")
 local pages, selected, query = {}, "", ""
+local sourceInfo, rowViews = nil, {}
 local results, selectedRow = {}, 0
 local inputRevision, resultsRevision = 0, 0
 local generation, opened, loading, errorMessage = 0, false, false, nil
@@ -7,9 +8,17 @@ local context = {}
 local render, load
 local tr = noctalia.tr
 
-local function resetResults()
+local function resetScroll()
   selectedRow = 0
   resultsRevision = resultsRevision + 1
+end
+
+local function updateResults()
+  results, errorMessage = model.search(pages, selected, query)
+  if errorMessage then
+    noctalia.log("Keyhelp: " .. errorMessage)
+  end
+  resetScroll()
 end
 
 local function focusSearch()
@@ -19,14 +28,14 @@ end
 
 local function clearSearch()
   query = ""
-  resetResults()
+  updateResults()
   focusSearch()
 end
 
 local function choose(id)
   selected, query = id, ""
   inputRevision = inputRevision + 1
-  resetResults()
+  updateResults()
   render()
 end
 
@@ -34,11 +43,15 @@ local function revealResult(index)
   if #results == 0 then
     return
   end
-  selectedRow = math.clamp(index, 1, #results)
+  index = math.clamp(index, 1, #results)
+  if index == selectedRow then
+    return
+  end
+  selectedRow = index
   render()
 end
 
-local function renderKeys(keys)
+local function renderKeys(keys, digit)
   local width, gap = 360, 6
   local lines = {}
   local children, used = {}, 0
@@ -48,7 +61,7 @@ local function renderKeys(keys)
       children, used = {}, 0
     end
   end
-  for _, token in ipairs(model.keyTokens(keys)) do
+  for _, token in ipairs(model.keyTokens(keys, digit)) do
     local label = model.keyLabel(token.key)
     local connector = token.connector
     local connectorWidth = connector and (utf8.len(connector) * 8 + 4) or 0
@@ -103,6 +116,32 @@ local function renderKeys(keys)
   return ui.column({ width = width, gap = 6 }, lines)
 end
 
+local function renderRow(row, active)
+  -- Highlighted rows and digit matches for ranges like 1-9 are temporary
+  local cacheable = not active and not row.digit
+  if cacheable and rowViews[row] then
+    return rowViews[row]
+  end
+  local view = ui.row({
+    key = row.key,
+    gap = 16,
+    paddingH = 12,
+    paddingV = 8,
+    fill = active and "primary/0.10" or "surface_container",
+    border = active and "primary" or "outline_variant/0.35",
+    borderWidth = 1,
+    radius = 8,
+    align = "center",
+  }, {
+    ui.label({ text = row.entry.description, flexGrow = 1, maxWidth = 400, maxLines = 5, fontSize = 14 }),
+    renderKeys(row.entry.keys, row.digit),
+  })
+  if cacheable then
+    rowViews[row] = view
+  end
+  return view
+end
+
 local function renderResults(rows)
   local content, previousGroup = {}, nil
   for index, row in ipairs(rows) do
@@ -122,23 +161,7 @@ local function renderResults(rows)
     elseif row.entry.gap_before then
       table.insert(content, ui.separator({ key = "gap-" .. row.key, color = "outline_variant", spacing = 4 }))
     end
-    table.insert(
-      content,
-      ui.row({
-        key = row.key,
-        gap = 16,
-        paddingH = 12,
-        paddingV = 8,
-        fill = index == selectedRow and "primary/0.10" or "surface_container",
-        border = index == selectedRow and "primary" or "outline_variant/0.35",
-        borderWidth = 1,
-        radius = 8,
-        align = "center",
-      }, {
-        ui.label({ text = row.entry.description, flexGrow = 1, maxWidth = 400, maxLines = 5, fontSize = 14 }),
-        renderKeys(row.entry.keys),
-      })
-    )
+    table.insert(content, renderRow(row, index == selectedRow))
   end
   if #rows == 0 then
     table.insert(content, ui.label({ text = tr("no_results"), color = "on_surface_variant" }))
@@ -214,7 +237,7 @@ render = function()
         placeholder = tr("search", { app = selectedName }),
         onChange = function(value)
           query = value
-          resetResults()
+          updateResults()
           render()
         end,
       }),
@@ -248,12 +271,16 @@ render = function()
   end
   table.insert(children, ui.row({ gap = 8 }, tabs))
 
-  results = model.search(pages, selected, query)
   table.insert(children, renderResults(results))
   table.insert(
     children,
     ui.row({ gap = 8, align = "center" }, {
-      ui.label({ text = tr("count", { count = #results }), flexGrow = 1, color = "on_surface_variant", fontSize = 12 }),
+      ui.label({
+        text = #results == 1 and tr("one_shortcut") or tr("count", { count = #results }),
+        flexGrow = 1,
+        color = "on_surface_variant",
+        fontSize = 12,
+      }),
       ui.label({ text = tr("scroll_hint"), fontSize = 12, color = "on_surface_variant" }),
     })
   )
@@ -262,8 +289,19 @@ render = function()
 end
 
 load = function()
+  local info = noctalia.fileInfo("shortcuts.json")
+  -- Ignore sub-microsecond drift
+  if
+    not errorMessage and info and sourceInfo
+    and info.size == sourceInfo.size
+    and math.abs(info.mtime - sourceInfo.mtime) < 0.000001
+  then
+    choose(model.selectPage(pages, context.appIds))
+    return
+  end
   generation = generation + 1
   local request = generation
+  sourceInfo, pages, results, rowViews = nil, {}, {}, {}
   loading, errorMessage = true, nil
   render()
   local accepted = noctalia.readFileAsync("shortcuts.json", function(raw, err)
@@ -281,12 +319,12 @@ load = function()
     if not data then
       errorMessage = err or tr("invalid_data")
       noctalia.log("Keyhelp: " .. errorMessage)
-    else
-      pages = model.pages(data, context.compositor)
-      selected = model.selectPage(pages, context.appIds)
-      resetResults()
+      render()
+      return
     end
-    render()
+    sourceInfo = info
+    pages = model.pages(data, context.compositor)
+    choose(model.selectPage(pages, context.appIds))
   end)
   if not accepted then
     loading, errorMessage = false, tr("read_busy")
@@ -301,8 +339,6 @@ function onOpen()
     context = { compositor = "umbriel", appIds = {} }
   end
   noctalia.state.set("panel_open", true)
-  query, pages, selected = "", {}, ""
-  inputRevision = inputRevision + 1
   load()
 end
 
@@ -330,12 +366,9 @@ function onKey(chord, pressed, repeated)
     revealResult(selectedRow - 8)
   elseif repeated then
     return
-  elseif chord == "ctrl+Home" then
-    resetResults()
-    revealResult(1)
-  elseif chord == "ctrl+End" then
-    resetResults()
-    revealResult(#results)
+  elseif chord == "ctrl+Home" or chord == "ctrl+End" then
+    resetScroll()
+    revealResult(chord == "ctrl+Home" and 1 or #results)
   elseif chord == "ctrl+f" then
     focusSearch()
   elseif chord == "ctrl+Tab" or chord == "ctrl+shift+Tab" then

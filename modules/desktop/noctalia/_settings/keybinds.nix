@@ -38,6 +38,7 @@ in {
       "Super+Q" = "window-close";
       "Super+Shift+Q" = "window-kill";
       "Super+Shift+E" = "window-toggle-fullscreen";
+      "Super+Alt+E" = "window-toggle-windowed-fullscreen";
       "Super+P" = "window-toggle-pinned";
       "Super+semicolon" = "window-toggle-floating";
       "Super+G" = "spawn compositor gamemode";
