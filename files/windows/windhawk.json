@@ -76,6 +76,15 @@
       }
     },
     {
+      "modId": "dark-menus",
+      "version": "1.4.2",
+      "name": "Dark mode context menus",
+      "settings": {
+        "AppMode": "ForceDark",
+        "TranslucentFlyoutsFix": 0
+      }
+    },
+    {
       "modId": "disable-windows-shortcuts",
       "version": "1.3.1",
       "name": "Disable Windows Shortcuts",
@@ -173,11 +182,6 @@
       }
     },
     {
-      "modId": "keep-rainmeter-always-bottom",
-      "version": "1.1.2",
-      "name": "Keep Rainmeter Always on Desktop"
-    },
-    {
       "modId": "keyboard-shortcut-actions",
       "version": "1.0.1",
       "name": "Keyboard Shortcut Actions",
@@ -203,7 +207,7 @@
     },
     {
       "modId": "notifications-placement",
-      "version": "1.2.4",
+      "version": "1.3",
       "name": "Customize Windows notifications placement",
       "settings": {
         "monitor": 1,
@@ -211,7 +215,7 @@
         "horizontalPlacement": "center",
         "horizontalDistanceFromScreenEdge": 0,
         "verticalPlacement": "top",
-        "verticalDistanceFromScreenEdge": -20,
+        "verticalDistanceFromScreenEdge": 0,
         "animationDirection": "fromRight"
       }
     },
@@ -228,7 +232,7 @@
     },
     {
       "modId": "shell-flyout-positions",
-      "version": "1.3.1",
+      "version": "1.4",
       "name": "Shell Flyout Positions",
       "settings": {
         "notificationCenter.horizontalAlignment": "right",
@@ -238,7 +242,15 @@
         "startMenu.horizontalAlignment": "windowsDefault",
         "startMenu.horizontalShift": 0,
         "startMenu.verticalAlignment": "bottom",
-        "startMenu.verticalShift": 0
+        "startMenu.verticalShift": 0,
+        "searchMenu.horizontalAlignment": "same",
+        "searchMenu.horizontalShift": 0,
+        "searchMenu.verticalAlignment": "center",
+        "searchMenu.verticalShift": 0,
+        "newSearchExperience.horizontalAlignment": "windowsDefault",
+        "newSearchExperience.horizontalShift": 0,
+        "newSearchExperience.verticalAlignment": "windowsDefault",
+        "newSearchExperience.verticalShift": 0
       }
     },
     {
@@ -283,16 +295,17 @@
       }
     },
     {
-      "modId": "taskbar-dock-animation-plus",
-      "version": "2.0.1",
-      "name": "Taskbar Dock Animation Plus",
+      "modId": "taskbar-dock-animation",
+      "version": "1.9.3",
+      "name": "Taskbar Dock Animation",
       "settings": {
         "AnimationType": 0,
         "MaxScale": 130,
-        "EffectRadius": 50,
+        "EffectRadius": 100,
         "SpacingFactor": 50,
         "BounceDelay": 500,
         "FocusDuration": 150,
+        "MirrorForTopTaskbar": 0,
         "DisableVerticalBounce": 1,
         "TaskbarLabelsMode": 0,
         "ExcludeSystemButtonsMode": 1,
@@ -322,7 +335,7 @@
     },
     {
       "modId": "taskbar-start-button-position",
-      "version": "1.3.4",
+      "version": "1.3.5",
       "name": "Start button always on the left",
       "settings": {
         "otherSystemButtonsOnTheLeft": 0,
@@ -368,24 +381,24 @@
     },
     {
       "modId": "virtual-desktop-helper",
-      "version": "2.6.0",
+      "version": "2.7.2",
       "name": "Virtual Desktop Helper",
       "settings": {
-        "WindowsVersion": "win11_26100",
+        "WindowsVersion": "auto",
         "EnableSwitchDesktop": 1,
         "SwitchDesktopModifier": "alt",
         "EnableMoveWindow": 1,
         "MoveWindowModifier": "alt+shift",
-        "MovePrevDesktopKey": "",
-        "MoveNextDesktopKey": "",
-        "FollowMovedWindow": 0,
         "MaxDesktops": 9,
-        "AnimateDesktopSwitch": 1,
+        "FollowMovedWindow": 0,
+        "AnimateDesktopSwitch": 0,
         "EnablePrevNextDesktop": 1,
         "UtilityModifier": "alt",
         "PrevDesktopKey": "Q",
         "NextDesktopKey": "X",
         "LastDesktopKey": "Q",
+        "CreateDesktopKey": "C",
+        "RemoveDesktopKey": "Delete",
         "EnablePinWindow": 0,
         "PinKey": "P",
         "UnpinKey": ""
