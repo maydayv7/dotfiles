@@ -70,34 +70,42 @@ in {
             johnpapa.vscode-peacock # Workspace Color
 
             mkhl.direnv # Direnv Integration
+            jnoortheen.nix-ide # Nix
             github.vscode-pull-request-github # GitHub
+            mkhl.shfmt # Shell
+            ecmel.vscode-html-css # CSS
+            redhat.vscode-xml # XML
+            ms-vscode.cpptools # C/C++
+            dbaeumer.vscode-eslint # JS
             dart-code.dart-code # Dart
             dart-code.flutter # Flutter
-            jnoortheen.nix-ide # Nix
-            mkhl.shfmt # Shell
-            ms-vscode.cpptools # C/C++
             redhat.java # Java
             rust-lang.rust-analyzer # Rust
             tombi-toml.tombi # TOML
-            yzhang.markdown-all-in-one # Markdown
 
             # Python
             ms-python.python
             charliermarsh.ruff
             detachhead.basedpyright
-
-            # HTML/CSS/XML
-            ecmel.vscode-html-css
-            redhat.vscode-xml
-
-            # JS
-            dbaeumer.vscode-eslint
-            ms-vscode.live-server # Live Preview
           ]
           ++ (with pkgs.vscode-marketplace; [
             cweijan.vscode-office # Document Viewer
             bruno-api-client.bruno # API Client
             langningchen.cph-ng # CP
+
+            # Live Server
+            (yandeu.five-server.overrideAttrs (old: {
+              postInstall =
+                (old.postInstall or "")
+                + ''
+                  substituteInPlace "$out/share/vscode/extensions/yandeu.five-server/node_modules/@yandeu/open-cjs/bundle.cjs" \
+                    --replace-fail 'var index_default = open;' 'var index_default = async (url, options) => {
+                      if (options?.app?.name !== "workbench.integratedBrowser") return open(url, options);
+                      await require("vscode").commands.executeCommand("workbench.action.browser.open", url);
+                      return { command: "${pkgs.coreutils}/bin/true", cliArguments: [] };
+                    };'
+                '';
+            }))
           ])
           ++ lib.optionals isGnome [pkgs.vscode-extensions.piousdeer.adwaita-theme];
       };

@@ -62,7 +62,7 @@
     # Noctalia Desktop
     noctalia.url = "github:noctalia-dev/noctalia/v5.8.0";
     umbriel.url = "github:noctalia-dev/umbriel/v1.1.0";
-    luciole.url = "github:noctalia-dev/luciole/v1.2.0";
+    luciole.url = "github:noctalia-dev/luciole/v1.3.0";
 
     # Desktop Icons
     dicons = {

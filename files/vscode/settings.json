@@ -45,6 +45,7 @@
 
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "better-comments.highlightPlainText": true,
+  "fiveServer.browser": ["workbench.integratedBrowser"],
   "scm.repositories.visible": 7,
   "python.languageServer": "None",
   "nix.enableLanguageServer": true,
