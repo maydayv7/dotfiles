@@ -92,11 +92,6 @@ _: {
       shellAliases.whome = "cd ${mountRoot}/c/Users";
     };
 
-    programs = {
-      git.settings.credential.helper = [];
-      zsh.initContent = ''
-        export GPG_TTY="$(tty)"
-      '';
-    };
+    programs.git.settings.credential.helper = [];
   };
 }

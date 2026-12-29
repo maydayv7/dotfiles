@@ -115,9 +115,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Authentication Credentials Manager
-    sops = {
-      url = "github:Mic92/sops-nix";
+    # Secrets Manager
+    secrets = {
+      url = "github:unnamed-systems/nix-secrets/v0.13.1";
       inputs.nixpkgs.follows = "unstable";
     };
 

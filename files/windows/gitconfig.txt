@@ -1,7 +1,7 @@
 [user]
 	name = 
 	email = 
-	signingkey = 
+	signingkey = ~/.ssh/id_mldsa44_ed25519.pub
 
 [github]
 	user = 
@@ -36,7 +36,9 @@
 [tag]
 	gpgsign = true
 [gpg]
-	format = openpgp
+	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
 
 [filter "lfs"]
 	clean = git-lfs clean -- %f

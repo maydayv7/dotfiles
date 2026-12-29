@@ -21,7 +21,6 @@ The following is a summary of all the present functions:
     - `list`: Maps all configuration files stored in a directory into a list for easy import
     - `name`: Same as `list`, but maps file names instead of paths
   - `patches`: Maps all file patches stored in a directory, if available
-  - `secrets`: Maps binary `sops` encrypted secrets stored in a directory
 
 - [`types`](./_types.nix): Custom module option types -
   - `configuration`: A `submodule` describing a buildable configuration, used to declare `configurations.nixos` and `configurations.homeManager`

@@ -91,8 +91,6 @@ in {
         stl.icons.package
         stl.cursor.package
       ];
-
-      programs.gnupg.agent.pinentryPackage = pkgs.pinentry-egui;
     };
 
     homeManager.theme = {

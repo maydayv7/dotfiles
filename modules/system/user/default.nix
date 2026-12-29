@@ -5,7 +5,6 @@
   ...
 }: let
   inherit (config.flake) files modules;
-  inherit (config) util;
 in {
   flake.modules = {
     # Base User Configuration
@@ -18,9 +17,7 @@ in {
       config,
       lib,
       ...
-    }: let
-      inherit (lib) mkIf;
-    in {
+    }: {
       imports = [inputs.home-manager.nixosModules.home-manager];
 
       options.system.homeModules = lib.mkOption {
@@ -34,17 +31,7 @@ in {
         users.extraUsers.root = {
           isNormalUser = false;
           extraGroups = ["wheel"];
-          hashedPasswordFile = mkIf (config.sops.secrets ? "root.secret") config.sops.secrets."root.secret".path;
         };
-
-        # User Passwords
-        sops.secrets =
-          lib.filterAttrs (
-            name: _: builtins.hasAttr (lib.removeSuffix ".secret" name) config.users.users
-          ) (util.map.secrets {
-            directory = ../../../secrets/passwords;
-            neededForUsers = true;
-          });
 
         # Home Manager settings
         home-manager = {
@@ -106,43 +93,23 @@ in {
       };
     };
 
-    homeManager.user-cli = {
-      config,
-      lib,
-      ...
-    }: let
-      inherit (lib) mkIf mkOption types;
-      cfg = config.credentials;
-    in {
+    homeManager.user-cli = {lib, ...}: {
       # Mutable file support
       imports = [(import ./_mutable.nix)];
 
       # User Identity
-      options.credentials = {
-        name = mkOption {
-          description = "Work User Name";
-          type = types.str;
-          default = config.home.username;
-        };
-
-        fullname = mkOption {
-          description = "Full User Name";
-          type = types.str;
+      options.id = {
+        name = lib.mkOption {
+          description = "User Full Name";
+          type = lib.types.str;
           default = "Default User";
         };
 
-        mail = mkOption {
+        mail = lib.mkOption {
           description = "User Mail ID";
-          type = types.str;
+          type = lib.types.str;
           default = "";
           example = "user@email.com";
-        };
-
-        key = mkOption {
-          description = "User GPG Key";
-          type = types.str;
-          default = "";
-          example = "Use 'gpg --list-signatures --keyid-format short'";
         };
       };
 
@@ -155,34 +122,6 @@ in {
         systemd.user = {
           enable = true;
           startServices = true;
-        };
-
-        # GPG Keys
-        programs.gpg = {
-          settings = mkIf (cfg.key != "") {
-            default-key = cfg.key;
-            default-recipient-self = true;
-            auto-key-locate = "local,wkd,keyserver";
-            keyserver = "hkps://keys.openpgp.org";
-            auto-key-retrieve = true;
-            auto-key-import = true;
-            keyserver-options = "honor-keyserver-url";
-          };
-
-          publicKeys =
-            map
-            (source: {
-              inherit source;
-              trust = "ultimate";
-            })
-            (
-              builtins.attrValues (
-                util.map.files {
-                  directory = ../../../secrets/keys;
-                  extension = ".gpg";
-                }
-              )
-            );
         };
       };
     };

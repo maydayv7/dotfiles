@@ -9,7 +9,7 @@
     }: {
       imports = [../desktop/_install.nix];
 
-      sops.secrets = lib.mkForce {};
+      security.nix-secrets.enable = lib.mkForce false;
       home-manager.sharedModules = lib.mkForce [];
 
       # Environment
@@ -38,7 +38,7 @@
         isNormalUser = true;
         description = "Default User";
         extraGroups = ["wheel"];
-        initialHashedPassword = lib.fileContents ../../secrets/passwords/default;
+        initialHashedPassword = lib.fileContents ../../secrets/default;
       };
 
       # Automatic Login

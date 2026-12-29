@@ -33,12 +33,9 @@ in {
       };
     };
 
-    programs = {
-      gnupg.agent.pinentryPackage = pkgs.lib.mkForce pkgs.pinentry-gnome3;
-      kdeconnect = {
-        enable = true;
-        package = pkgs.gnomeExtensions.gsconnect;
-      };
+    programs.kdeconnect = {
+      enable = true;
+      package = pkgs.gnomeExtensions.gsconnect;
     };
 
     # Screen Brightness

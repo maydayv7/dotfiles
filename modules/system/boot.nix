@@ -48,14 +48,6 @@
             systemd-boot.enable = lib.mkDefault false;
           };
         };
-
-        specialisation.recovery.configuration = {
-          system.nixos.label = "special.recovery";
-          boot = {
-            kernelParams = lib.mkAfter ["rd.systemd.show_status=true"];
-            plymouth.enable = lib.mkForce false;
-          };
-        };
       })
 
       ## GRUB MBR Boot Loader ##

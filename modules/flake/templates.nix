@@ -7,8 +7,8 @@
       exclude = [
         ../../site
         (matchExt "md")
-        (matchExt "gpg")
-        (matchExt "secret")
+        (matchExt "pub")
+        (matchExt "enc")
       ];
     };
   };

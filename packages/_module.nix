@@ -41,6 +41,7 @@ in {
                   };
                 };
 
+                secrets = secrets.packages."${system}".default;
                 disko = disko.packages."${system}";
                 llm = llm.packages."${system}";
                 spicetify = spicetify.legacyPackages."${system}";

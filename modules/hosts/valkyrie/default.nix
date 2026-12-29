@@ -9,6 +9,7 @@
 
   nixosModules = [
     "v7"
+    "sshd"
     "laptop"
     "doc"
     "kmscon"
@@ -26,6 +27,7 @@
   hmModules = [
     "v7-notes"
     "secrets"
+    "ssh"
     "firefox"
     "brave"
     "thunderbird"
@@ -60,7 +62,6 @@
 
   mixedModules = [
     "auth"
-    "crypt"
     "security"
     "mouse"
     "shell-utils"
@@ -72,7 +73,7 @@
     "obs-studio"
     "games"
     "latex"
-    "claude"
+    #"claude"
     #"flatpak"
     #"wine"
     #"libvirt"

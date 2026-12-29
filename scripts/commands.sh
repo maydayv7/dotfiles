@@ -1,5 +1,5 @@
 #! /usr/bin/env nix
-#! nix shell nixpkgs#bash nixpkgs#bzip2 nixpkgs#coreutils nixpkgs#git nixpkgs#gnupg nixpkgs#gnutar nixpkgs#gzip nixpkgs#p7zip nixpkgs#unzip -c bash
+#! nix shell nixpkgs#bash nixpkgs#bzip2 nixpkgs#coreutils nixpkgs#git nixpkgs#gnutar nixpkgs#gzip nixpkgs#p7zip nixpkgs#unzip -c bash
 
 # Useful Commands #
 
@@ -53,12 +53,15 @@ internet() {
   fi
 }
 
+confirm() {
+  local choice
+  read -rp "$1 (Y/*): " choice && [[ "$choice" == [Yy]* ]]
+}
+
 restart() {
-  read -rp "Do you want to Reboot the System? (Y/*): " choice
-  case $choice in
-  [Yy]*) reboot ;;
-  *) exit ;;
-  esac
+  if confirm "Do you want to Reboot the System?"; then
+    reboot
+  fi
 }
 
 # Print

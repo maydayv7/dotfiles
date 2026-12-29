@@ -25,7 +25,6 @@ lib: let
     mapAttrsToList
     mkIf
     nameValuePair
-    optionalAttrs
     removeSuffix
     replaceStrings
     ;
@@ -130,21 +129,4 @@ in rec {
         ) (readDir patch)
       )
     else patch;
-
-  # 'sops' Encrypted Secrets
-  secrets = {
-    directory,
-    neededForUsers ? false,
-  }:
-    filter checkName (
-      name: type:
-        if type == "regular" && hasSuffix ".secret" name
-        then
-          nameValuePair name ({
-              sopsFile = directory + "/${name}";
-              format = "binary";
-            }
-            // optionalAttrs neededForUsers {inherit neededForUsers;})
-        else nameValuePair "" null
-    ) (readDir directory);
 }

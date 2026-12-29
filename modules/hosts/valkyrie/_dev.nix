@@ -5,7 +5,6 @@ _: {
     services.tailscale = {
       enable = true;
       openFirewall = true;
-      #authKeyFile = config.sops.secrets."tailscale.secret".path;
     };
 
     environment = {

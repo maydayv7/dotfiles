@@ -95,7 +95,7 @@ It also builds and deploys my website to [maydayv7.dev](https://maydayv7.dev).
 - Configuration for multiple DEs and Compositors
 - Incorporates PipeWire, Wayland, `run0`, ...!
 - Automatically builds and deploys my [Website](./site)
-- Credentials management using the [`sops-nix`](https://github.com/Mic92/sops-nix) module and [`gnupg`](https://gnupg.org/) keys
+- Secrets management using the [`nix-secrets`](https://github.com/unnamed-systems/nix-secrets) module and hybrid age identities
 - Comprehensive User Configuration using the [`home-manager`](https://github.com/nix-community/home-manager) module
 - Support for [NixOS on WSL](./modules/hosts/wsl) with shared CLI configuration
 - Ephemeral, opt-in filesystem state using the [`impermanence`](https://github.com/nix-community/impermanence) module and [ZFS](https://zfsonlinux.org/)
@@ -220,7 +220,7 @@ github:maydayv7/dotfiles
 
 - [`files`](./files/README.md): `dotfiles` and program configuration
 - [`site`](./site/README.md): personal website generated using [`zola`](https://www.getzola.org/)
-- [`secrets`](./secrets/README.md): authentication credentials and user passwords managed using [`sops-nix`](https://github.com/Mic92/sops-nix)
+- [`secrets`](./secrets/README.md): authentication credentials and user passwords managed using [`nix-secrets`](https://github.com/unnamed-systems/nix-secrets)
 - [`shells`](./shells): sand-boxed shells for development purposes
 - [`scripts`](./scripts/README.md): useful system management scripts
 - [`packages`](./packages/README.md): locally built custom packages
@@ -247,17 +247,13 @@ To use my configuration as-is for a fresh NixOS installation, you can try the fo
    git init
    </code></pre>
 
-3. Install `gnupg` and generate a GPG Key for yourself (if you don't already have one, ultimate trust and w/o passphrase is preferred), and include it in the [`secrets.yaml`](./secrets/secrets.yaml) file (using `gpg --list-keys`).
+3. Read [this](./secrets/README.md) to prepare the host and user recipients and encrypted files.
 
-4. Import all required GPG Keys into a convenient location (like `/etc/gpg`) using <code>gpg --homedir <i>DIR</i> --import <i>KEY_FILE</i></code> and specify it at `config.sops.gnupg.home` (required for decryption of `secrets` on boot, can also be on an external drive)
+4. Install the host age identity and, if the SSH server is to be enabled, the SSH host key.
 
-5. Make new `secrets` and `passwords` in the desired directories by appending the paths to `secrets.yaml` and then using the following command (the [`os`](./scripts/README.md) script can be used to simplify the process):  
-   _Replace_ **_PATH_** _with the path to the `secret`_
-   <pre><code>sops --config <i>/path/to/<b>secrets.yaml</b></i> -i <b><i>PATH</i></b></code></pre>
+5. Add device-specific configuration by creating a new file in [`modules/hosts`](./modules/hosts), setting its `system.fs` options. The disk layout is then handled by [`disko`](./modules/system/filesystem.nix), which expects the partitions to carry the `ESP`, `System` and `swap` labels.
 
-6. Add device-specific configuration by creating a new file in [`modules/hosts`](./modules/hosts), setting its `system.fs` options. The disk layout is then handled by [`disko`](./modules/system/filesystem.nix), which expects the partitions to carry the `ESP`, `System` and `swap` labels.
-
-7. Finally, run `nixos-rebuild switch --flake /etc/nixos#HOSTNAME` (as `root`) to switch to the configuration!
+6. Finally, run `nixos-rebuild switch --flake /etc/nixos#HOSTNAME` (as `root`) to switch to the configuration!
 
 </details>
 
@@ -312,8 +308,9 @@ _Replace_ **_DEVICE_** _with the name of Device to build_
 #### Procedure
 
 To install the OS, just boot the Live USB and run `run0 os-install`.
-_If the image doesn't boot, try disabling the `secure boot` and `RAID` options from `BIOS`_  
-After the reboot, select the `recovery` boot entry, log in as `recovery`, and run `os setup` to finish the install.
+_If the image doesn't boot, try disabling the `secure boot` and `RAID` options from `BIOS`_
+
+After the reboot, run `os setup` to finish install.
 _In case you are using the `advanced` filesystem scheme, you may need to set the boot flag `zfs_force=1` on first boot_
 
 </details>
@@ -359,6 +356,6 @@ A `git` [hook](./files/git/hooks) is used to check the commit message to adhere 
 
 ##### Variables
 
-- [`GITHUB_TOKEN`](./secrets/github-token.secret): Personal Access Token
+- `GITHUB_TOKEN`: Personal Access Token
   (To create one, see [this](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token))
-- [`CACHIX_TOKEN`](./secrets/cachix-token.secret): Cachix Authentication Token
+- `CACHIX_TOKEN`: Cachix Authentication Token

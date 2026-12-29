@@ -25,7 +25,7 @@ _: {
         example = "maydayv7.net";
       };
       secret = mkOption {
-        description = "Path to Cloudfare Authentication Credentials";
+        description = "Path to Cloudflare auth credentials";
         type = types.str;
         default = "";
       };

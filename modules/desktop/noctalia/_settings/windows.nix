@@ -35,9 +35,10 @@ in {
       ((pinned {app_id = "^(pinentry(-.+)?|gcr-prompter)$";}) // {dim_behind = 0.4;})
       ((floating {
           app_id = [
-            "^dev[.]noctalia[.]luciole-chooser$"
             "^xdg-desktop-portal-gtk$"
+            "^dev[.]noctalia[.]luciole-chooser$"
             "^dev[.]noctalia[.]UmbrielSharePicker$"
+            "^dev[.]noctalia[.]UmbrielShortcuts$"
           ];
         })
         // {dim_behind = 0.4;})

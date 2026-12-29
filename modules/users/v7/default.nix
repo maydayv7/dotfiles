@@ -1,19 +1,13 @@
 {config, ...}: let
   inherit (config.flake) files modules;
-  name = "maydayv7";
 in {
-  flake.modules.nixos.v7 = {
-    config,
-    pkgs,
-    ...
-  }: {
+  flake.modules.nixos.v7 = {pkgs, ...}: {
     users.users.v7 = {
       isNormalUser = true;
       description = "V 7";
       uid = 1000;
       group = "users";
       shell = pkgs.zsh;
-      hashedPasswordFile = config.sops.secrets."v7.secret".path;
     };
   };
 
@@ -46,14 +40,16 @@ in {
       lib,
       ...
     }: let
-      homeDir = config.home.homeDirectory;
-      github-mcp = config.programs.mcp.servers ? github;
+      cfg = config.security.nix-secrets;
+      key = files.path.keys + "/v7.ssh.pub";
+      github = {
+        user = "maydayv7";
+        mcp = config.programs.mcp.servers ? github;
+      };
     in {
-      credentials = {
-        inherit name;
-        fullname = "V7";
-        mail = "maydayv7@gmail.com";
-        key = "8C240C0C11293EE56260601CCF616EB19C2765E4";
+      id = {
+        name = "V7";
+        mail = "mail@maydayv7.dev";
       };
 
       home = {
@@ -61,42 +57,64 @@ in {
         file."Projects/dotfiles".source = config.lib.file.mkOutOfStoreSymlink files.path.system;
       };
 
-      nix.extraOptions = "!include ${config.sops.templates."nix-access-tokens.conf".path}";
-      sops.templates = let
-        github-token = config.sops.placeholder."github-token.secret";
-        env-var = config.programs.mcp.servers.github.bearer_token_env_var;
-      in
-        {
-          "nix-access-tokens.conf".content = ''
-            extra-access-tokens = github.com=${github-token}
-          '';
-          "gh-hosts.yml" = {
-            path = "${homeDir}/.config/gh/hosts.yml";
-            content = ''
-              github.com:
-                  git_protocol: https
-                  user: ${name}
-                  oauth_token: ${github-token}
-                  users:
-                      ${name}:
-                          oauth_token: ${github-token}
-            '';
-          };
-        }
-        // lib.optionalAttrs github-mcp {
-          "github-mcp.sh".content = ''
-            if [ -z "''${${env-var}+x}" ]; then
-              export ${env-var}='${github-token}'
-            fi
-          '';
+      security.nix-secrets = {
+        secrets = {
+          "users/v7/ssh-config" = {};
+          "users/v7/cachix-token" = {};
+          "users/v7/github-token" = {};
         };
 
-      programs = {
-        zsh.initContent = lib.mkIf github-mcp (lib.mkAfter ''
-          source ${config.sops.templates."github-mcp.sh".path}
-        '');
+        templates = let
+          github-token = cfg.secrets."users/v7/github-token";
+          env-var = config.programs.mcp.servers.github.bearer_token_env_var;
+        in
+          {
+            "nix-access-tokens.conf".content = ''
+              extra-access-tokens = github.com=${github-token}
+            '';
 
-        ssh.includes = [config.sops.secrets."ssh-config.secret".path];
+            "gh-hosts.yml" = {
+              path = "${config.home.homeDirectory}/.config/gh/hosts.yml";
+              content = ''
+                github.com:
+                    git_protocol: https
+                    user: ${github.user}
+                    oauth_token: ${github-token}
+                    users:
+                        ${github.user}:
+                            oauth_token: ${github-token}
+              '';
+            };
+          }
+          // lib.optionalAttrs github.mcp {
+            "github-mcp.sh".content = ''
+              if [ -z "''${${env-var}+x}" ]; then
+                export ${env-var}='${github-token}'
+              fi
+            '';
+          };
+      };
+
+      nix.extraOptions = "!include ${cfg.templates."nix-access-tokens.conf".path}";
+      programs = {
+        git = {
+          settings.github = {inherit (github) user;};
+          signing = {
+            format = "ssh";
+            signByDefault = true;
+            key = "key::${lib.fileContents key}";
+            allowedSigners = ''
+              ${config.id.mail} namespaces="git" ${lib.fileContents key}
+            '';
+          };
+        };
+
+        ssh.includes = [cfg.secrets."users/v7/ssh-config".path];
+        zsh.initContent = lib.mkIf github.mcp (lib.mkAfter ''
+          if [[ -r ${cfg.templates."github-mcp.sh".path} ]]; then
+            source ${cfg.templates."github-mcp.sh".path}
+          fi
+        '');
       };
     };
   };

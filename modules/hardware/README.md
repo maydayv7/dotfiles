@@ -2,8 +2,6 @@
 
 To boot into a different build generation, hold down the Spacebar (for `efi`) or the `Shift`/`Esc` key (for `mbr`) upon startup to access the boot menu
 
-To access recovery settings, open the boot menu and select the `recovery` Specialisation
-
 #### Secure Boot
 
 Set `system.scheme` to `secure` to enable [Secure Boot](https://en.wikipedia.org/wiki/UEFI#Secure_Boot)

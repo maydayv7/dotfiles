@@ -15,7 +15,7 @@
     util.map.array [
       "v7-cli"
       "secrets"
-      "crypt"
+      "ssh"
       "shell-utils"
       "git"
       "codex-cli"
@@ -24,9 +24,6 @@
     ++ [
       windows.home
       vscode.home
-      ({lib, ...}: {
-        systemd.user.services.sops-nix.Install.WantedBy = lib.mkForce ["default.target"];
-      })
     ];
 in {
   configurations.nixos.wsl = {
@@ -42,7 +39,6 @@ in {
           "base-cli"
           "doc"
           "ld"
-          "crypt"
           "nix"
           "user-cli"
           "v7"
@@ -60,7 +56,6 @@ in {
 
       system.nix.index = true;
       apps.git.package = pkgs.git;
-      programs.gnupg.agent.pinentryPackage = pkgs.pinentry-curses;
 
       wsl.defaultUser = "v7";
       security.run0.wheelNeedsPassword = false;

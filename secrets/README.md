@@ -1,20 +1,38 @@
 ### Credentials
 
-The authentication credentials are managed using [`sops-nix`](https://github.com/Mic92/sops-nix) at `secrets`.
-The [`sops`](https://github.com/mozilla/sops) encrypted secrets (using GPG) are stored at multiple places, like in this directory, as well as [`passwords`](./passwords).
-User passwords are generated using `mkpasswd -m sha-512` and specified using the `hashedPasswordFile` option.
-The `sops` encrypted secrets are of `binary` format (and have the extension `.secret`) and can be conveniently managed using the [`os`](../scripts/README.md) `secret` command.
-The `keys` directory contains the _public_ User GPG Keys which are automatically imported
+The [secrets module](./_module.nix) uses [nix-secrets](https://github.com/unnamed-systems/nix-secrets/) for host and user secrets.
 
-To create a secret, use the `os secret create` command, and append the directory along with requisite access permissions to the `secrets.yaml` file.
-Device-specific secrets are automatically imported, if a directory (with the same name as the device `HOSTNAME`) containing them is present in this directory
+| Scope             | Public file in `secrets/keys/`     | Private file on device                        |
+| ----------------- | ---------------------------------- | --------------------------------------------- |
+| Host secrets      | `HOST.age.pub`                     | `/var/lib/nix-secrets/identities.txt`         |
+| SSH server        | Verify host fingerprint separately | `/etc/ssh/ssh_key`                            |
+| Personal secrets  | `USER.age.pub`                     | `$XDG_CONFIG_HOME/nix-secrets/identities.txt` |
+| Personal SSH keys | `USER.ssh.pub`                     | `~/.ssh/id_mldsa44_ed25519`                   |
 
-> [!NOTE]
-> Any update to a `creation_rule` in [`secrets.yaml`](./secrets.yaml) must be accompanied by an `os secret update` to re-encrypt for the new key set
+Create each age identity with `nix-secrets keygen -o identities.txt`.
+Export its public recipient with `age-keygen -y identities.txt`.  
+Use OpenSSH `mldsa44-ed25519` keys, with a passphrase for personal keys and a separate unattended key for each SSH server.
 
-#### Per-User Secrets
+#### Host setup
 
-Secrets scoped to a single user (decrypted at login using their _personal_ GPG Key) are stored under [`user`](./user) in a directory named after their `username`.
+Give each host its own age identity.  
+Create `hosts/HOST/passwords/root` and one `hosts/HOST/passwords/USER` for each user account.
+Each secret must hold a freshly salted password **hash** generated with `mkpasswd -m yescrypt`.
 
-> [!IMPORTANT]
-> Do not forget to import the `homeManager.secrets` module in the user configuration
+#### User setup
+
+Import `homeManager.secrets` for accounts that use personal secrets.
+Declare their files under `users/USER/`.
+
+#### Commands
+
+Use `os secret` for secrets management.
+Use the full declared secret name without `.enc`.
+
+```sh
+os secret list
+os secret create "hosts/$(uname -n)/passwords/$USER"
+os secret update "hosts/$(uname -n)/passwords/root" /path/to/identities.txt
+```
+
+Before using `os secret create`, declare the secret under `security.nix-secrets.secrets` in the configuration.

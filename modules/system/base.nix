@@ -176,30 +176,6 @@ in {
           "/var/lib/alsa"
           "/var/lib/bluetooth"
         ];
-
-        # Recovery Account
-        specialisation.recovery.configuration = {
-          home-manager.verbose = true;
-
-          users.extraUsers.recovery = {
-            name = "recovery";
-            description = "Recovery Account";
-            isNormalUser = true;
-            uid = 1100;
-            group = "users";
-            extraGroups = ["wheel"];
-            useDefaultShell = true;
-            initialHashedPassword = lib.mkDefault (lib.fileContents ../../secrets/passwords/default);
-          };
-
-          security.polkit.extraConfig = ''
-            polkit.addRule(function(action, subject) {
-              if (action.id == "org.freedesktop.systemd1.manage-units" && subject.user == "recovery") {
-                return polkit.Result.YES;
-              }
-            });
-          '';
-        };
       };
     };
 

@@ -2,18 +2,18 @@
 with pkgs;
   mkShell {
     name = "devShell";
-    packages =
-      [
-        git
-        gnupg
-        jq
-        nixFlakes
-        sops
-      ]
-      ++ [
-        figlet
-        fastfetch
-      ];
+    packages = [
+      nixFlakes
+      git
+      openssh
+
+      age
+      secrets
+
+      jq
+      figlet
+      fastfetch
+    ];
 
     shellHook = ''
       echo -e "\e[36m## Default Developer Shell ##"

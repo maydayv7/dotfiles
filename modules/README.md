@@ -134,7 +134,8 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 | `appimage`        | NixOS | AppImage execution support           |
 | `ld` ◇            | NixOS | Dynamic binary compatibility         |
 | `kmscon`          | NixOS | KMSCON virtual console               |
-| `crypt` ◇         | Both  | GPG agent & SSH client/server        |
+| `ssh` ◇           | Home  | OpenSSH client and agent             |
+| `sshd`            | NixOS | OpenSSH server                       |
 | `boot` ★          | NixOS | Boot loader configuration            |
 | `filesystem` ★ ◇' | Both  | File system layout                   |
 | `nix` ★ ◇         | Both  | Nix daemon & settings                |
@@ -192,7 +193,7 @@ The following are the custom configuration options exposed by the modules above.
     - `hosting` -
       - `enable`: Enable Gitea Code Hosting - `true / false`
       - `domain`: Website Domain Name - Ex. `maydayv7.dev`
-      - `secret`: Path to Cloudflare Authentication Credentials
+      - `secret`: Path to Cloudflare auth credentials
     - `runner` -
       - `support`: Enable Support for `git` Runners - `null / "github" / "gitlab"`
       - `secret`: Path to Secret for `git` Runner
@@ -254,11 +255,10 @@ The following are the custom configuration options exposed by the modules above.
 - [`apps`](./apps) -
   - `obsidian.vault`: Path to notes vault (linked at `~/Documents/Notes`) - Ex. `/data/files/Sync/Notes`
 
-- [`credentials`](./system/user) -
+- [`id`](./system/user) -
   - `name`: Work User Name
   - `fullname`: Full User Name
   - `mail`: User Mail ID - Ex. `"user@email.com"`
-  - `key`: User GPG Key - Ex. `"CF616EB19C2765E4"`
 
 - [`home.persist`](./system/filesystem.nix): User files to preserve (across reboots with `advanced` FS scheme)
 

@@ -2,6 +2,7 @@
 
 ### December
 
+- Use [`nix-secrets`](https://github.com/unnamed-systems/nix-secrets) instead of `sops-nix`
 - Use Umbriel (Noctalia Desktop)
 - Drop Hyprland and Niri
 - Centralize Nix binary caches

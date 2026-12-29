@@ -9,12 +9,10 @@ in {
     # File Paths
     path = rec {
       toplevel = ./.;
+      keys = ../secrets/keys;
 
       system = "/etc/nixos";
       persist = "/nix/state";
-
-      gpg = "/etc/gpg";
-      sops = "${system}/secrets/secrets.yaml";
 
       data = "/data";
       files = "${data}/files";

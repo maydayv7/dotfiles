@@ -15,10 +15,6 @@ in {
     }: let
       inherit
         (lib)
-        catAttrs
-        filter
-        genAttrs
-        hasPrefix
         mkAliasOptionModule
         mkDefault
         mkIf
@@ -218,95 +214,80 @@ in {
           };
 
           system.activationScripts.dotfiles = with files.path; let
-            path =
-              if cfg.scheme == "advanced"
-              then "${persist}/"
-              else "";
-            dir = "${path}${system}";
-          in ''
-            chown root:keys ${dir}
-            chmod -R u=rwX,g=rwX,o= ${dir}
-            chmod g+s ${dir}
-          '';
+            dir = "${lib.optionalString (cfg.scheme == "advanced") persist}${system}";
+          in {
+            deps = ["users"];
+            text = ''
+              install -d -o root -g keys -m 2770 ${dir}
+              chmod -R u=rwX,g=rwX,o= ${dir}
+            '';
+          };
         })
 
         ## Advanced File System Configuration using ZFS ##
-        (mkIf (cfg.scheme == "advanced") (
-          let
-            needed = filter (hasPrefix "/etc") (catAttrs "directory" config.environment.persist.directories);
-            rollback = ''
-              zfs rollback -r fspool/system/root@blank && echo "Rollback Complete!"
-            '';
-          in {
-            # ! # https://github.com/nix-community/impermanence/issues/294
-            fileSystems =
-              {
-                "${files.path.data}".neededForBoot = true;
-                "${files.path.persist}".neededForBoot = true;
-              }
-              // genAttrs needed (directory: {
-                device = "${files.path.persist}${directory}";
-                fsType = "none";
-                options = ["bind"];
-                neededForBoot = true;
-              });
+        (mkIf (cfg.scheme == "advanced") {
+          fileSystems = {
+            "${files.path.data}".neededForBoot = true;
+            "${files.path.persist}".neededForBoot = true;
+          };
 
-            # Early Boot Requirements
-            boot = {
-              zfs = {
-                forceImportAll = false;
-                devNodes = "/dev/disk/by-partlabel/System";
-              };
-
-              initrd.systemd.services.rollback = {
-                description = "Wipe ZFS partition for Opt-In State Configuration";
-                wantedBy = ["initrd.target"];
-                after = ["zfs-import-fspool.service"];
-                before = ["sysroot.mount"];
-                path = [config.boot.zfs.package];
-                unitConfig.DefaultDependencies = "no";
-                serviceConfig.Type = "oneshot";
-                script = rollback;
-              };
+          # Early Boot Requirements
+          boot = {
+            zfs = {
+              forceImportAll = false;
+              devNodes = "/dev/disk/by-partlabel/System";
             };
 
-            # Maintainence
-            services.zfs = {
-              trim = {
-                enable = true;
-                interval = "weekly";
-              };
-
-              autoScrub = {
-                enable = true;
-                interval = "monthly";
-              };
-
-              autoSnapshot = {
-                enable = true;
-                frequent = 4;
-                hourly = 12;
-                daily = 7;
-                weekly = 3;
-                monthly = 1;
-              };
+            initrd.systemd.services.rollback = {
+              description = "Wipe ZFS partition for Opt-In State Configuration";
+              wantedBy = ["initrd.target"];
+              after = ["zfs-import-fspool.service"];
+              before = ["sysroot.mount"];
+              path = [config.boot.zfs.package];
+              unitConfig.DefaultDependencies = "no";
+              serviceConfig.Type = "oneshot";
+              script = ''
+                zfs rollback -r fspool/system/root@blank && echo "Rollback Complete!"
+              '';
             };
+          };
 
-            # Persisted Files
-            system.fs.persist.enable = true;
-            environment.persistence."${files.path.persist}" = {
+          # Maintainence
+          services.zfs = {
+            trim = {
               enable = true;
-              files = ["/etc/machine-id"];
-              directories = [
-                files.path.system
-                "/var/log"
-                "/var/lib/AccountsService"
-                "/var/lib/nixos"
-                "/var/lib/systemd"
-              ];
+              interval = "weekly";
             };
-          }
-        ))
+
+            autoScrub = {
+              enable = true;
+              interval = "monthly";
+            };
+
+            autoSnapshot = {
+              enable = true;
+              frequent = 4;
+              hourly = 12;
+              daily = 7;
+              weekly = 3;
+              monthly = 1;
+            };
+          };
+
+          # Persisted Files
+          system.fs.persist.enable = true;
+          environment.persistence."${files.path.persist}" = {
+            enable = true;
+            files = ["/etc/machine-id"];
+            directories = [
+              files.path.system
+              "/var/log"
+              "/var/lib/AccountsService"
+              "/var/lib/nixos"
+              "/var/lib/systemd"
+            ];
+          };
+        })
       ];
     };
 

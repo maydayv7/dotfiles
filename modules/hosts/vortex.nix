@@ -10,6 +10,7 @@
   hmModules =
     util.map.array [
       "secrets"
+      "ssh"
       "shell-utils"
       "security"
       "discord"

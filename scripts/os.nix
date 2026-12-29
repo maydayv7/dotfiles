@@ -7,7 +7,6 @@
 }:
 with files; let
   inherit (inputs) self;
-  inherit (lib) getExe licenses recursiveUpdate;
 
   list = attrs: builtins.foldl' (x: y: x + y + " ") "" (builtins.attrNames attrs);
   devShells = list self.devShells."${pkgs.stdenv.system}";
@@ -32,8 +31,8 @@ with files; let
         locate 'package'                - Locates installed package
         run [ 'path' ] 'command'        - Runs specified command [ from 'path' ] (Wraps 'nix run')
         search 'term' [ 'source' ]      - Searches for packages [ providing 'term' ] or config options
-        secret 'choice' [ 'path' ]      - Manages 'sops' encrypted secrets
-        setup                           - Sets up system (on first boot)
+        secret 'choice' [ 'name' ]      - Manages configuration secrets
+        setup                           - Sets up system after install
         shell [ 'name' ]                - Opens desired Nix Developer Shell
         update [ 'repo' / --'option' ]  - Manages system package updates
     '';
@@ -56,11 +55,12 @@ with files; let
 
     secret = ''
       # Usage #
-        create 'path'  - Creates desired secret
-        edit 'name'    - Edits desired secret
-        list           - Lists all 'sops' encrypted secrets
-        show 'name'    - Shows desired secret
-        update         - Updates secrets to defined keys
+        create 'name'  - Creates a declared secret
+        edit 'name'    - Edits an existing secret
+        list           - Lists encrypted files
+        show 'name'    - Prints the selected secret
+        update 'name'  - Re-encrypts a secret
+        All commands may be followed with [ 'identity file' ]
     '';
 
     update = ''
@@ -71,13 +71,13 @@ with files; let
     '';
   };
 in
-  recursiveUpdate
+  lib.recursiveUpdate
   {
     meta = {
       mainProgram = "os";
       description = "System Management Script";
       homepage = path.repo;
-      license = licenses.gpl3Only;
+      license = lib.licenses.gpl3Only;
       maintainers = ["maydayv7"];
     };
   }
@@ -89,10 +89,12 @@ in
         gnugrep
         gnused
         git
-        jq
-        tree
-        gnupg
-        sops
+        age
+        diffutils
+        findutils
+        secrets
+        openssh
+        systemd
 
         nixFlakes
         cachix
@@ -115,8 +117,6 @@ in
             error "$2"
           fi
         }
-
-        secret_exists() { find ${path.system} -name "$1".secret | grep "secret" &>/dev/null; }
 
         if [[ -n $IN_NIX_SHELL ]]; then
           warn "You are in a Nix Developer Shell" "This script may not work here properly\n"
@@ -195,15 +195,16 @@ in
             error "Expected a build command"
           else
             echo "Executing command '" "''${@:2}" "'..."
-            cachix authtoken "$(find ${path.system} -name cachix-token.secret -exec sops --config ${path.sops} -d {} \+)"
+            token="''${XDG_DATA_HOME:-$HOME/.local/share}/nix-secrets/secrets/users/$(id -un)/cachix-token"
+            [[ -s "$token" ]] || error "Missing Cachix token"
+            export CACHIX_AUTH_TOKEN
+            CACHIX_AUTH_TOKEN=$(<"$token") || exit 1
             cachix watch-exec ${path.cache} "''${@:2}"
           fi
           ;;
         "check")
           echo "Formatting Code..."
-          pushd ${path.system} &>/dev/null
-          nix fmt
-          popd &>/dev/null
+          (cd ${path.system} && nix fmt) || exit $?
           case $2 in
           "") nix flake check ${path.system} --keep-going ;;
           "--trace") nix flake check ${path.system} --keep-going --show-trace ;;
@@ -291,8 +292,11 @@ in
           ;;
         "run")
           export NIXPKGS_ALLOW_UNFREE=1
-          if [[ "$2" == *[:/]* ]] || grep -wq "$2" <<<"${list inputs}"; then
-            nix run "$2" #"$3" --impure -- "''${@:4}"
+          [[ -n "$2" ]] || error "Expected a command"
+          if [[ "$2" == *#* ]]; then
+            nix run "$2" --impure -- "''${@:3}"
+          elif [[ "$2" == *[:/]* || " ${list inputs}" == *" $2 "* ]]; then
+            nix run "$2''${3:+#$3}" --impure -- "''${@:4}"
           else
             nix run ${path.system}#"$2" --impure -- "''${@:3}"
           fi
@@ -317,7 +321,7 @@ in
             if [ -z "$3" ]; then
               nix search nixpkgs#"$package"
             else
-              nix search "$3" #"$package"
+              nix search "$3#$package"
             fi
             ;;
           *)
@@ -327,77 +331,101 @@ in
           esac
           ;;
         "secret")
+          set -e
           case $2 in
-          "") error "Expected an option" "${usage.secret}" ;;
-          help | --help | -h) echo "${usage.secret}" ;;
-          "create")
-            case $3 in
-            "") error "Expected 'name' of secret" ;;
-            *)
-              echo "Creating secret '$3'..."
-              sops --config ${path.sops} -i ${path.system}/"$3".secret
-              ;;
-            esac
-            ;;
-          "edit")
-            case $3 in
-            "") error "Expected 'name' of secret" ;;
-            *)
-              if secret_exists "$3"; then
-                echo "Editing secret '$3'..."
-                find ${path.system} -name "$3".secret -exec sops --config ${path.sops} -i {} \+
-              else
-                error "Unknown secret '$3'"
-              fi
-              ;;
-            esac
-            ;;
-          "list")
-            echo "## Secrets in ${path.system} ##"
-            tree -C --noreport --prune -P '*.secret' -I '_*' ${path.system} | sed 's/\.secret//'
-            ;;
-          "show")
-            if secret_exists "$3"; then
-              echo "Showing secret '$3'..."
-              find ${path.system} -name "$3".secret -exec sops --config ${path.sops} -d {} \+
-            else
-              error "Unknown secret '$3'"
-            fi
-            ;;
-          "update")
-            echo "Updating secrets..."
-            find ${path.system} -type f -name '*.secret' ! -name '_*' -exec sops --config ${path.sops} updatekeys {} +
-            ;;
-          *) error "Unknown option '$2'" "${usage.secret}" ;;
+          help | --help | -h) echo "${usage.secret}"; exit 0 ;;
+          list) find ${path.system}/secrets -type f -name '*.enc' -printf '%P\n' | sed 's/\.enc$//' | sort; exit 0 ;;
+          create|edit|show|update) ;;
+          *) error "Expected a secret command" "${usage.secret}" ;;
           esac
+
+          name=$3
+          [[ "$name" =~ ^(hosts|users)/[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)+$ && "$name" != *.enc ]] ||
+            error "Expected a scoped secret name" "${usage.secret}"
+          scope=''${name#*/}
+          scope=''${scope%%/*}
+          if [[ "$name" == users/* ]]; then
+            args=(--flake "${path.system}#$(uname -n)" --home-manager "$scope")
+          else
+            args=(--flake "${path.system}#$scope")
+          fi
+          if [[ -n "$4" ]]; then
+            args+=(--identity "$4")
+          fi
+
+          file="${path.system}/secrets/$name.enc"
+          if [[ "$2" == create ]]; then
+            [[ ! -e "$file" ]] || error "Secret already exists"
+          else
+            [[ -f "$file" ]] || error "Unknown secret '$name'"
+          fi
+          case $2 in
+          create|edit) action=edit ;;
+          show) action=decrypt ;;
+          update) action=rekey ;;
+          esac
+          nix-secrets "''${args[@]}" --storage "${path.system}/secrets" "$action" "$name"
           ;;
         "setup")
-          if [ -d ${path.persist} ]; then
-            DIR=${path.persist}${path.system}
-          else
-            DIR=${path.system}
+          set -e
+          [[ "$EUID" != 0 ]] || error "Run 'os setup' as your login user"
+          user=$(id -un)
+
+          repo=${path.system}
+          if [[ ! -f "$repo/flake.nix" ]]; then
+            run0 ${pkgs.bash}/bin/bash -ec '
+              [[ -f "$1/flake.nix" ]] && exit 0
+              umask 007
+              ${pkgs.coreutils}/bin/install -d -o root -g keys -m 2770 "$1"
+              ${lib.getExe pkgs.git} clone --recurse-submodules --config core.sharedRepository=group ${path.repo} "$1"
+              ${lib.getExe pkgs.git} -C "$1" config --local core.fileMode false
+            ' setup "$repo"
           fi
 
-          echo "Cloning Repository..."
-          run0 ${getExe pkgs.git} clone --recurse-submodules ${path.repo} "$DIR" || exit $?
-          run0 ${getExe pkgs.git} -C "$DIR" config --local core.fileMode false || exit $?
-          run0 chgrp -R keys "$DIR"
-          run0 chmod -R u=rwX,g=rwX,o= "$DIR"
-          run0 find -P "$DIR" -type d -exec chmod g+s {} +
-          newline
+          age_pub=
+          ssh_pub=
+          confirm "Do you want to import your age identity?" && age_pub="$repo/secrets/keys/$user.age.pub"
+          confirm "Do you want to import your SSH key?" && ssh_pub="$repo/secrets/keys/$user.ssh.pub"
+          [[ -n "$age_pub" || -n "$ssh_pub" ]] || exit 0
+          for file in "$age_pub" "$ssh_pub"; do
+            [[ -z "$file" || -r "$file" ]] || error "Cannot read public key '$file'"
+          done
 
-          read -rp "Enter path to GPG Keys: " KEY
-          if [ -z "$KEY" ]; then
-            error "Path cannot be empty"
-          elif [ ! -d "$KEY" ]; then
-            error "Invalid directory path"
-          else
-            echo "Importing Keys..."
-            find "$KEY" -type f -name '*.gpg' -exec run0 ${getExe pkgs.gnupg} --homedir ${path.gpg} --import {} \+
+          read -rp "Path to personal keys for $user: " keys
+          [[ -d "$keys" ]] || error "Expected a key directory"
+          key=id_mldsa44_ed25519
+          if [[ -n "$age_pub" ]]; then
+            recipient=$(age-keygen -y "$keys/identities.txt")
+            [[ "$recipient" == age1pq* && "$recipient" == "$(<"$age_pub")" ]] || error "Wrong age identity"
           fi
-          newline
+          if [[ -n "$ssh_pub" ]]; then
+            sshPublic=$(ssh-keygen -y -f "$keys/$key" | cut -d ' ' -f 1,2)
+            [[ "$sshPublic" == ssh-mldsa44-ed25519\ * && "$sshPublic" == "$(cut -d ' ' -f 1,2 "$ssh_pub")" ]] ||
+              error "SSH public key does not match"
+          fi
 
-          os apply --activate
+          umask 077
+          copy_key() {
+            if [[ -e "$2" || -L "$2" ]]; then
+              if [[ -L "$2" ]] || ! cmp -s "$1" "$2"; then
+                error "Refusing to replace $2"
+              fi
+              chmod "$3" "$2"
+            else
+              install -m "$3" "$1" "$2"
+            fi
+          }
+          if [[ -n "$ssh_pub" ]]; then
+            install -dm0700 "$HOME/.ssh"
+            copy_key "$keys/$key" "$HOME/.ssh/$key" 0600
+            copy_key "$ssh_pub" "$HOME/.ssh/$key.pub" 0644
+          fi
+          if [[ -n "$age_pub" ]]; then
+            identity="''${XDG_CONFIG_HOME:-$HOME/.config}/nix-secrets"
+            install -dm0700 "$identity"
+            copy_key "$keys/identities.txt" "$identity/identities.txt" 0600
+            systemctl --user restart nix-secrets-activate.service
+          fi
           ;;
         "shell")
           case $2 in
@@ -416,9 +444,7 @@ in
           help | --help | -h) echo "${usage.update}" ;;
           "--pkgs")
             echo "Updating Packages..."
-            pushd ${path.system}/packages &>/dev/null
-            bash ${./packages.sh}
-            popd &>/dev/null
+            (cd ${path.system}/packages && bash ${./packages.sh})
             ;;
           "--commit")
             echo "Updating Flake inputs..."
@@ -433,7 +459,6 @@ in
             if [ -z "$3" ]; then
               nix flake update --flake ${path.system} "$2"
             else
-
               nix flake update --flake ${path.system} "$2" --override-input "$2" "$3"
             fi
             ;;

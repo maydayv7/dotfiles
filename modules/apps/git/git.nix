@@ -32,12 +32,10 @@ in {
       config,
       lib,
       ...
-    }: let
-      cfg = config.credentials;
-    in {
+    }: {
       assertions = [
         {
-          assertion = cfg.mail != "";
+          assertion = config.id.mail != "";
           message = "User Mail ID must be set";
         }
       ];
@@ -72,11 +70,11 @@ in {
               cfg = "config";
               ci = "run";
               co = "${p} checkout";
-              g = "gpg-key";
               i = "issue";
               ic = "${i} close";
               is = "${i} status";
               iv = "${i} view";
+              k = "ssh-key";
               p = "pr";
               pm = "${p} merge";
               pv = "${p} view";
@@ -107,12 +105,6 @@ in {
           enable = true;
           lfs.enable = true;
 
-          signing = {
-            format = "openpgp";
-            signByDefault = lib.mkIf (cfg.key != "") true;
-            key = lib.mkIf (cfg.key != "") (builtins.substring 24 30 cfg.key);
-          };
-
           # Globally Ignored Files
           ignores = [
             "*~*"
@@ -123,6 +115,9 @@ in {
           ];
 
           settings = {
+            user.name = config.home.username;
+            user.email = config.id.mail;
+
             color.ui = "auto";
             core.hooksPath = "~/.git-hooks";
             credential.helper = lib.mkDefault ["libsecret"];
@@ -130,11 +125,6 @@ in {
             init.defaultBranch = "main";
             pull.rebase = "true";
             safe.directory = files.path.system;
-
-            # User Identity
-            user.name = cfg.name;
-            user.email = cfg.mail;
-            github.user = cfg.name;
 
             # Command Aliases
             alias = rec {

@@ -1,4 +1,4 @@
 * text=auto eol=lf
-*.secret binary
+*.enc binary
 site/static/js/katex.js linguist-vendored
 *.zip filter=lfs diff=lfs merge=lfs -text
