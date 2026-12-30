@@ -24,7 +24,7 @@ with files; let
         apply [ --'option' ]            - Applies device and user config
         cache 'command'                 - Pushes binary output to Cachix
         check [ --trace ]               - Checks system configuration [ Displays error trace ]
-        clean [ --all ]                 - Cleans and optimises Nix Store
+        clean [ --all ]                 - Cleans and optimises Nix Store [ including 'nix-direnv' ]
         explore                         - Opens interactive shell to explore syntax and config
         iso 'variant' [ --burn 'path' ] - Builds image for specified device [ Burns '.iso' to USB ]
         list [ 'pattern' ]              - Lists all installed packages [ Returns matches ]
@@ -214,11 +214,14 @@ in
         "clean")
           if [ "$EUID" -ne 0 ] && [ "$2" != "--all" ]; then
             echo "Running Garbage Collection..."
-            nh clean user --optimise || exit $?
-            warn "Run as 'root' or use '--all' to clean system generations"
-          else
+            nh clean user --no-direnv --optimise || exit $?
+            warn "Run as 'root' to clean system generations"
+          elif [ "$2" == "--all" ]; then
             echo "Running Garbage Collection..."
             nh clean all --optimise
+          else
+            echo "Running Garbage Collection..."
+            nh clean all --no-direnv --optimise
           fi
           ;;
         "explore")

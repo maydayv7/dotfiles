@@ -600,11 +600,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797255471,
-        "narHash": "sha256-+OXmBRjCo5Bmq+RCk/OrN/fQM4EVo+bMg29X3Nk8lJ0=",
+        "lastModified": 1798526987,
+        "narHash": "sha256-f2pm9ZPRhLACP121PNC2YF4cwmlk/v0snZMuHQ2Yccc=",
         "owner": "Infinidoge",
         "repo": "nix-minecraft",
-        "rev": "ae592bd5774d36cfa7133a88498915a5a597f129",
+        "rev": "34fdd8abca01d01df3d2049a95fce56f5e8821ef",
         "type": "github"
       },
       "original": {

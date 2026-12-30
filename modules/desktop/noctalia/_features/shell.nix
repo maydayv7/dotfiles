@@ -42,6 +42,7 @@
           greeter_sync.auto_sync = true;
 
           launcher = {
+            default_view = "all";
             search_position = "top";
             providers = {
               calculator.prefix = "=";
@@ -234,6 +235,7 @@
           enabled = true;
           fill_mode = "crop";
           transition_on_startup = true;
+          transition = ["crt"];
         };
 
         # Desktop Widgets
@@ -300,7 +302,7 @@
           blurred_desktop = false;
           blur_intensity = 0.0;
           tint_intensity = 0.25;
-          transition = ["honeycomb"];
+          transition = ["crt"];
         };
 
         # Lockscreen Widgets

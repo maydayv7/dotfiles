@@ -38,7 +38,7 @@
         isNormalUser = true;
         description = "Default User";
         extraGroups = ["wheel"];
-        initialHashedPassword = lib.fileContents ../../secrets/default;
+        password = "nixos";
       };
 
       # Automatic Login

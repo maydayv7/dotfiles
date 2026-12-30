@@ -3,14 +3,14 @@
 # require - Included only when the server option is set [Optional]
 {
   fabric = {
-    version = "26.4";
+    version = "26.4.1";
     mods = [
       # Dependencies
       {
         name = "FabricAPI";
         id = "P7dR8mSH";
-        url = "https://cdn.modrinth.com/data/P7dR8mSH/versions/KQPTsS3l/fabric-api-0.169.4%2B26.4.1.jar";
-        hash = "sha512-U0lyxIJZREFY2giKb6b+pubclMZQY0ZflXNfksQgqSvV+Ki/CJ3tHL3bbxcHWxxBJ9F6RytRBPQVkSO/R/ovqw==";
+        url = "https://cdn.modrinth.com/data/P7dR8mSH/versions/PBs6hru1/fabric-api-0.170.1%2B26.4.1.jar";
+        hash = "sha512-N2tW5nzR+6bQdYC1/pBeeorptiSqGepQFM7gXgd8chU/UKA7bCPcjz8oBpyGQYJgFJIBp4frIaeu1MB4UtD19A==";
       }
       {
         name = "FabricKotlin";
@@ -21,22 +21,16 @@
       {
         name = "MezzConfig";
         id = "7tEfOcA7";
-        url = "https://cdn.modrinth.com/data/7tEfOcA7/versions/rwxkWbVa/mezz_config-26.4-fabric-0.7.4.jar";
-        hash = "sha512-YxvhnPA+s8DmAqn/iJytvzMnKFELbB9GyJVQVGAktgbefPXCRNukecIQthk5SAd7PPM9Ek9Pj8+1asSXVb9M3g==";
+        url = "https://cdn.modrinth.com/data/7tEfOcA7/versions/KqcEYBc0/mezz_config-26.4.1-fabric-0.7.6.jar";
+        hash = "sha512-nWy1CXvdvBw+Qv/SUv3/snoOfsv6xdyoTIvpzGBu7ZN+1s6v74ryfbcCr8iwOEwLqRois0o9tZr4lYnz4odPoQ==";
       }
 
       # Performance
       {
         name = "Lithium";
         id = "gvQqBUqZ";
-        url = "https://cdn.modrinth.com/data/gvQqBUqZ/versions/TeGISspc/lithium-fabric-0.27.0%2Bmc26.4.jar";
-        hash = "sha512-HQkTq9gdcYQQECCPgT6cZBowcu6Foo8v7cEBOKyD1KOVJwtiT3FXQx0x9zv+IgfDZ6yCqkNpY6YsDmntQO3g1g==";
-      }
-      {
-        name = "Krypton";
-        id = "fQEb0iXm";
-        url = "https://cdn.modrinth.com/data/fQEb0iXm/versions/2nI9XGAq/krypton-0.3.3.jar";
-        hash = "sha512-vHFsk0QZx671XV1CEzLPp3FPNx1WzL+Zkk90SOLClI1DyVni60+3bU8a3qPmg45GCQ8u8NXjKvf93OFrg1nEXw==";
+        url = "https://cdn.modrinth.com/data/gvQqBUqZ/versions/8yeb3Imo/lithium-fabric-0.27.1%2Bmc26.4.jar";
+        hash = "sha512-+kj4smJvcYbrh2TdKelG9IngsVhpbmnhYmogSwA20dlZZPUPd0qxgJftS3H/6v1rnRsfuMoQ6qHuwQ0corJZmg==";
       }
       {
         name = "FerriteCore";
@@ -47,14 +41,14 @@
       {
         name = "ScalableLux";
         id = "Ps1zyz6x";
-        url = "https://cdn.modrinth.com/data/Ps1zyz6x/versions/819FoL1q/ScalableLux-fabric-mc26.4-0.3.0-alpha.0.10-all.jar";
-        hash = "sha512-f6uQu7mg6bemjs8jnnJ7NrnyBSh76F94hGLr0XPR58dsxMCaCYlgmwOkD+Qt2tO3ZrUq8vSsCPRWXvB14ebMAg==";
+        url = "https://cdn.modrinth.com/data/Ps1zyz6x/versions/L9ECf5wf/ScalableLux-fabric-mc26.4.1-0.3.0-alpha.0.11-all.jar";
+        hash = "sha512-cfFf4voSJymKU8DIRPzgNLNVzRAcje4O3BEbWJ4e2HajtxASdnsUrO22KUK0VFjRJLf6KuRTPEGYUADv/6Lq8w==";
       }
       {
         name = "C2ME";
         id = "VSNURh3q";
-        url = "https://cdn.modrinth.com/data/VSNURh3q/versions/2OBXCS1e/c2me-fabric-mc26.4-0.4.2-alpha.0.159.jar";
-        hash = "sha512-zRXEOWsblHzil53y8Xr+5vp+QBNc64JoRRsgv9RkMqRzaGCGXaFmp6zKQfI0sf53AWov+dF3Ek5UWGeRSH3Erg==";
+        url = "https://cdn.modrinth.com/data/VSNURh3q/versions/vzQuYLE3/c2me-fabric-mc26.4.1-0.4.2-alpha.0.175.jar";
+        hash = "sha512-0isn7/A9M1ACjeS4WqjffhbpNlMzOvgjC5oeZaAcz+IrpSnG7pbc13EYc/QA15+d4q8Jgfj2kC5xl7XZ48Aq8A==";
       }
 
       # Server-side
@@ -87,26 +81,26 @@
       {
         name = "DistantHorizons";
         id = "uCdwusMi";
-        url = "https://cdn.modrinth.com/data/uCdwusMi/versions/6z84fgxm/DistantHorizons-3.4.1-26.4-fabric-neoforge.jar";
-        hash = "sha512-ggIQX2jp+JIy29jCXgkXmZdLkCB/MvEiREgA9CZ0cwYGMMVlyIFw/F6vxqIyw6cOmX11NWFRiEzlxBfwKi0FeA==";
+        url = "https://cdn.modrinth.com/data/uCdwusMi/versions/uKIztHql/DistantHorizons-3.5.0-26.4.1-fabric-neoforge.jar";
+        hash = "sha512-/hURQ9VfVHdKkTpsvXZ94MFc9SCk8iBAQcaPhWzSoUf+ZaTpFV8bVoZYEeuh7wcHtog66JqFUAdud+843oZVhg==";
       }
       {
         name = "JEI";
         id = "u6dRKJwZ";
-        url = "https://cdn.modrinth.com/data/u6dRKJwZ/versions/ayS2rz2M/jei-26.4-fabric-32.4.0.8.jar";
-        hash = "sha512-RrlHZCBgxMwut5p+ZrCWjiCHJpIFVeJi4iCPm092MQDsfgv39pBqzQ3xVfQauw58+5vAZhJH+0j1WVCBMVm7aQ==";
+        url = "https://cdn.modrinth.com/data/u6dRKJwZ/versions/91ezNmj9/jei-26.4.1-fabric-32.5.0.18.jar";
+        hash = "sha512-GAmkObiVjBosDUekgEwuNuiUK8Wb84eAue13Cbkq6nLjVC1tKegk3V+eYvO5J/XXeNMG7nHK13zYzvwxYEzm/A==";
       }
       {
         name = "Jade";
         id = "nvQzSEkH";
-        url = "https://cdn.modrinth.com/data/nvQzSEkH/versions/b5M4b86v/Jade-mc26.4-Fabric-26.4.1.jar";
-        hash = "sha512-44I1TXZ3STeBJn97/MeTNxZsXfTZCtN1oQwn+EqrevnOIDoSoBLH8Yhn8bW1I5vffhanLz9cqwQLZZ0fQxkEww==";
+        url = "https://cdn.modrinth.com/data/nvQzSEkH/versions/cyoM09gp/Jade-mc26.4-Fabric-26.4.3.jar";
+        hash = "sha512-GdkmOZsDLq9IEo8KsWNhRl1Me4N02r0aO+6u0RXGhLm1WA8PMcx3d6lgOeuv3I0cGDyVYCIzF7YKP8Q5tLRNXg==";
       }
       {
         name = "SimpleVC";
         id = "9eGKb6K1";
-        url = "https://cdn.modrinth.com/data/9eGKb6K1/versions/jIagR3Ed/voicechat-fabric-2.6.28%2B26.4.jar";
-        hash = "sha512-rYRFtLEhWwye1yOH1iXaXzQVVaztfE9YhjqGjG3SgX6PSSiPD5kuaTSY/5aE6sG/qPzdbCa0HLH2QcGbRkkEaQ==";
+        url = "https://cdn.modrinth.com/data/9eGKb6K1/versions/yAnufIxa/voicechat-fabric-2.6.28%2B26.4.1.jar";
+        hash = "sha512-mr7Zx4dbY2stWHay3YWANzZM9VyF8e+TfiNZb1gsCqGfj4y+dpI7WU1SzkR1R9eYhoRkUaxPw+IaxFA4nTyhrA==";
         require = "vc-port";
       }
     ];
