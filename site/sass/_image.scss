@@ -1,82 +1,46 @@
-@import "variables";
-
 img {
   display: block;
   max-width: 100%;
   height: auto;
-
-  &.center {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  &.left {
-    margin-right: auto;
-  }
-
-  &.right {
-    margin-left: auto;
-  }
 }
 
 figure {
-  display: block;
   width: fit-content;
   max-width: 100%;
-  min-width: min(300px, 100%);
-  text-align: center;
 
-  figcaption {
-    background: var(--background);
-    caption-side: bottom;
-    color: var(--accent);
-    display: block;
-    font-size: 14px;
-    margin-top: 5px;
-    padding: 5px 10px;
+  img {
+    border-radius: $corner-radius;
   }
+}
 
-  &.size-small img,
-  &.size-small svg {
-    max-width: 42.5%;
-  }
-
-  &.size-medium img,
-  &.size-medium svg {
-    max-width: 57.5%;
-  }
-
-  &.size-large img,
-  &.size-large svg {
-    max-width: 72.5%;
-  }
-
+img,
+figure {
   &.center {
-    margin: 25px auto;
-    figcaption {
-      text-align: center;
-    }
-  }
-
-  &.left {
-    img,
-    svg {
-      float: left;
-    }
-
-    figcaption {
-      text-align: left;
-    }
+    margin-inline: auto;
   }
 
   &.right {
-    img,
-    svg {
-      float: right;
-    }
-
-    figcaption {
-      text-align: right;
-    }
+    margin-inline-start: auto;
   }
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: $text-compact;
+  color: var(--muted);
+
+  &.center {
+    text-align: center;
+  }
+
+  &.right {
+    text-align: right;
+  }
+}
+
+.youtube iframe {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border-color);
+  border-radius: $corner-radius;
 }

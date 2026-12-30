@@ -1,45 +1,37 @@
-document.querySelectorAll("pre > code").forEach(function (codeBlock) {
-  var button = document.createElement("button");
+document.querySelectorAll("pre > code").forEach((code) => {
+  const pre = code.parentElement;
+  pre.tabIndex = 0;
+  const wrapper = document.createElement("div");
+  wrapper.className = "code-wrapper";
+  const toolbar = document.createElement("div");
+  toolbar.className = "code-toolbar";
+  const label = document.createElement("span");
+  const { name, lang } = code.dataset;
+  const labels = { shellsession: "Terminal", plain: "Text" };
+  label.textContent = name || labels[lang] || lang || "Code";
+
+  const button = document.createElement("button");
   button.className = "copy";
   button.type = "button";
-  button.innerText = " Copy";
-  button.addEventListener("click", function () {
-    if (!navigator.clipboard) {
-      button.innerText = "Select code to copy";
-      return;
+  button.textContent = "Copy";
+  button.setAttribute("aria-live", "polite");
+  let reset;
+  button.addEventListener("click", async () => {
+    clearTimeout(reset);
+    try {
+      const source = code.cloneNode(true);
+      source
+        .querySelectorAll(".giallo-ln")
+        .forEach((number) => number.remove());
+      await navigator.clipboard.writeText(source.textContent);
+      button.textContent = "Copied!";
+    } catch {
+      button.textContent = "Select text";
     }
-    navigator.clipboard.writeText(codeBlock.innerText).then(
-      function () {
-        button.blur();
-        button.innerText = "Copied!";
-        setTimeout(function () {
-          button.innerText = " Copy";
-        }, 2000);
-      },
-      function (error) {
-        button.innerText = "Error";
-      },
-    );
+    reset = setTimeout(() => (button.textContent = "Copy"), 2000);
   });
 
-  var pre = codeBlock.parentNode;
-  pre.tabIndex = 0;
-  var block = pre.parentNode.classList.contains("highlight")
-    ? pre.parentNode
-    : pre;
-
-  var wrapper = document.createElement("div");
-  wrapper.className = "code-wrapper";
-  block.parentNode.insertBefore(wrapper, block);
-  if (codeBlock.dataset.name) {
-    var toolbar = document.createElement("div");
-    toolbar.className = "code-toolbar";
-    var filename = document.createElement("span");
-    filename.textContent = codeBlock.dataset.name;
-    toolbar.append(filename, button);
-    wrapper.appendChild(toolbar);
-  } else {
-    wrapper.appendChild(button);
-  }
-  wrapper.appendChild(block);
+  pre.before(wrapper);
+  toolbar.append(label, button);
+  wrapper.append(toolbar, pre);
 });

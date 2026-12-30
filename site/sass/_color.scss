@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+  --background: #1d1924;
+  --surface: #2b202e;
+  --code-bg: #140f1b;
+  --accent: #ff6266;
+  --accent-secondary: #23b0ff;
+  --image-filter: invert(60%) sepia(75%) saturate(3103%) hue-rotate(176deg)
+    brightness(102%) contrast(101%);
+
+  --color: #f5f5f5;
+  --muted: #c4bfd0;
+  --border-color: color-mix(in srgb, var(--accent) 32%, var(--background));
+  --inline-bg: color-mix(in srgb, var(--accent) 15%, var(--background));
+  --hover: color-mix(in srgb, var(--accent-secondary) 14%, var(--background));
+
+  --note: #3bbaff;
+  --tip: #36df95;
+  --important: #bd8bff;
+  --warning: #ffb532;
+  --caution: #ff696f;
+}
+
+:root[data-theme="blue"] {
+  --background: #171a27;
+  --surface: #1f283c;
+  --code-bg: #0e1220;
+  --accent: #23b0ff;
+  --accent-secondary: #ef6df6;
+  --image-filter: invert(58%) sepia(93%) saturate(582%) hue-rotate(262deg)
+    brightness(98%) contrast(93%);
+}
+
+:root[data-theme="black"] {
+  --background: #141414;
+  --surface: #242424;
+  --code-bg: #0a0a0a;
+  --accent: #a3a3a3;
+  --accent-secondary: #ffa914;
+  --muted: #bcbcbc;
+  --image-filter: invert(59%) sepia(78%) saturate(507%) hue-rotate(359deg)
+    brightness(96%) contrast(87%);
+}

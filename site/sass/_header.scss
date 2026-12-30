@@ -1,189 +1,152 @@
-@import "variables";
-
-@mixin menu {
-  background: var(--background);
-  border: 2px solid;
-  border-radius: $corner-radius;
-  list-style: none;
-  margin: 0;
-  padding: 10px;
-  z-index: 99;
-}
-
 .header {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.75rem;
   position: relative;
+  font-weight: bold;
 
   &-inner {
-    align-items: center;
     display: flex;
-    justify-content: space-between;
+    gap: 0.75rem;
+    grid-column: 1 / -1;
   }
 
   &-logo {
     display: flex;
     flex: 1;
+    gap: 0.75rem;
 
-    &:after {
-      background: linear-gradient(
-        90deg,
-        var(--accent) 0% 12%,
-        transparent 12% 50%,
-        var(--accent-secondary) 50% 62%,
-        transparent 62%
-      );
-
-      background-position: left center;
-      background-repeat: repeat-x;
-      background-size: 40px 100%;
+    &::after {
       content: "";
-      display: block;
-      margin: 0px 0px 0px 10px;
-      width: 100%;
-
-      @media (max-width: $phone-max-width) {
-        margin: 0px 15px 0px 10px;
-      }
+      flex: 1;
     }
 
     a {
-      flex: 0 0 auto;
-      max-width: 100%;
+      background: none;
       text-decoration: none;
+    }
+  }
+}
 
-      &:focus {
-        outline: dotted 2px var(--color);
+.header-logo::after,
+.page-loading {
+  background-image: linear-gradient(
+    90deg,
+    var(--accent) 0 12%,
+    transparent 12% 50%,
+    var(--accent-secondary) 50% 62%,
+    transparent 62%
+  );
+  background-size: 2.5rem 100%;
+}
+
+.page-loading {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  height: 3px;
+  pointer-events: none;
+  background-color: var(--background);
+  animation: loading-stripes 1s linear infinite;
+}
+
+@keyframes loading-stripes {
+  to {
+    background-position-x: 2.5rem;
+  }
+}
+
+:is(.menu-inner, .repo-menu) a {
+  display: flex;
+  align-items: center;
+  min-height: $control-size;
+  font-weight: bold;
+  background: none;
+  transition:
+    color 150ms ease,
+    text-decoration-color 150ms ease,
+    text-underline-offset 150ms ease;
+
+  &:hover,
+  &:focus-visible {
+    text-underline-offset: 0.32em;
+  }
+}
+
+.menu {
+  &-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    padding: 0;
+    list-style: none;
+
+    .active {
+      color: var(--accent);
+    }
+
+    &-list {
+      position: relative;
+
+      &-more-trigger {
+        padding: 0;
+        border: 0;
+        color: var(--accent-secondary);
       }
     }
   }
 
-  a {
-    font-weight: bold;
+  &-mobile,
+  &-inner-list-more {
+    position: absolute;
+    z-index: 3;
+    background: var(--background);
+    border: 1px solid var(--accent-secondary);
+    border-radius: $corner-radius;
+    padding: 0.25rem;
+    list-style: none;
+    white-space: nowrap;
+    transform-origin: top right;
+    animation: pop-in 200ms var(--spring);
+
+    a {
+      padding-inline: 0.75rem;
+    }
   }
 
-  .menu {
-    &-desktop {
-      margin-top: 10px;
+  &-inner-list-more {
+    top: calc(100% + 0.5rem);
+    left: 0;
+    transform-origin: top left;
+  }
 
-      @media (max-width: $phone-max-width) {
-        display: none;
-      }
+  &-trigger {
+    color: var(--accent-secondary);
+    font-weight: normal;
+  }
+
+  @media (min-width: ($phone-max-width + 1px)) {
+    &-trigger,
+    &-mobile {
+      display: none;
+    }
+  }
+
+  @media (max-width: $phone-max-width) {
+    &-desktop {
+      display: none;
+      grid-column: 1 / -1;
     }
 
     &-mobile {
-      @media (min-width: ($phone-max-width + 1px)) {
-        display: none;
-      }
+      right: 0;
+      top: 3rem;
 
-      @media (max-width: $phone-max-width) {
-        @include menu;
-        position: absolute;
-        padding-top: 15px;
-        right: 0;
-        top: 50px;
-      }
-    }
-
-    &-inner {
-      display: flex;
-      flex-wrap: wrap;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-
-      &-desktop {
-        @media (max-width: $phone-max-width) {
-          display: none;
-        }
-      }
-
-      &-mobile {
-        display: none;
-
-        @media (max-width: $phone-max-width) {
-          display: block;
-        }
-      }
-
-      li {
-        &.active {
-          color: var(--accent-alpha-70);
-        }
-
-        &:not(:last-of-type) {
-          margin-right: 20px;
-          flex: 0 0 auto;
-        }
-      }
-
-      @media (max-width: $phone-max-width) {
-        align-items: flex-start;
+      .menu-inner {
         flex-direction: column;
-        padding: 0;
-
-        li {
-          padding: 5px;
-          margin: 0;
-        }
-      }
-
-      &-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        position: relative;
-
-        &:not(:only-child) {
-          margin-left: 20px;
-        }
-
-        &-more {
-          @include menu;
-          left: 0;
-          top: 35px;
-
-          &-trigger {
-            background: none;
-            border: none;
-            font: inherit;
-            color: var(--accent-secondary);
-            cursor: pointer;
-            margin: 0;
-            user-select: none;
-          }
-
-          li {
-            margin: 0;
-            padding: 5px;
-            white-space: nowrap;
-          }
-        }
-      }
-    }
-
-    &-trigger {
-      background: none;
-      font: inherit;
-      cursor: pointer;
-      display: none;
-
-      @media (max-width: $phone-max-width) {
-        display: inherit;
-      }
-
-      &:focus {
-        outline: dotted 2px var(--color);
-      }
-
-      &-button {
-        border: 2px solid;
-        border-radius: $corner-radius;
-        color: var(--accent-secondary);
-        height: 100%;
-        padding: 6px 8px;
-        position: relative;
-        user-select: none;
+        gap: 0;
       }
     }
   }

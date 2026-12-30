@@ -1,65 +1,15 @@
-@import "variables";
-
 .logo {
+  display: flex;
   align-items: center;
   background: var(--accent);
+  color: var(--background);
+  font-size: $text-section;
+  min-height: $control-size;
+  padding: 0.25rem 0.75rem;
   border-radius: $corner-radius;
-  color: black;
-  display: flex;
-  padding: 5px 10px;
-  text-decoration: none;
-  font-size: 1.2em;
+  transition: background-color 180ms ease;
 
   &:hover {
-    color: var(--accent-secondary);
-  }
-}
-
-.loading {
-  margin-left: 15px;
-  font-size: 3px;
-  position: relative;
-  text-indent: -9999em;
-  border-top: 1.1em solid var(--border-color);
-  border-right: 1.1em solid var(--border-color);
-  border-bottom: 1.1em solid var(--border-color);
-  border-left: 1.1em solid black;
-
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  -ms-transform: translateZ(0);
-  animation: load8 1.1s infinite linear;
-  -webkit-animation: load8 1.1s infinite linear;
-
-  border-radius: 50%;
-  width: 7em;
-  height: 7em;
-
-  &:after {
-    border-radius: 50%;
-    width: 7em;
-    height: 7em;
-  }
-}
-
-@-webkit-keyframes load8 {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  100% {
-    -webkit-transform: rotate(360deg);
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes load8 {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  100% {
-    -webkit-transform: rotate(360deg);
-    transform: rotate(360deg);
+    background: var(--accent-secondary);
   }
 }

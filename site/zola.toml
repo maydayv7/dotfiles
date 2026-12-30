@@ -42,7 +42,7 @@ external_links_no_referrer = true
 # Syntax Highlighting
 data_attr_position = "both"
 style = "class"
-theme = "github-dark"
+theme = "github-dark-high-contrast"
 
 [search]
 # Site Search Settings

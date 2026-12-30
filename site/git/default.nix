@@ -21,7 +21,7 @@ in
       coreutils
       git
       stagit
-      (python3.withPackages (ps: [ps.fonttools ps.brotli ps.lxml]))
+      (python3.withPackages (ps: [ps.lxml]))
     ];
     text = ''
       # Build Directory
@@ -66,7 +66,6 @@ in
       chmod -R u+w "$STAGING_DIR"
       rm "$STAGING_DIR/shell.html"
       cp ${./_headers} "$STAGING_DIR/_headers"
-      python3 ${../scripts/optimize_fonts.py} "$STAGING_DIR" --source ${../static/fonts}
       mv "$STAGING_DIR" "$OUTPUT_DIR"
       echo "Built gitsite at $OUTPUT_DIR"
     '';

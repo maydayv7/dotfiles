@@ -36,6 +36,24 @@ document.querySelectorAll(".comments-collapsible").forEach((button) => {
     if (!open || loaded) return;
     loaded = true;
     thread.querySelector('[role="status"]')?.remove();
+    const status = document.createElement("p");
+    status.setAttribute("role", "status");
+    thread.prepend(status);
+    const pending = setTimeout(() => {
+      status.textContent = "Loading comments…";
+    }, 200);
+
+    function stopLoading() {
+      clearTimeout(pending);
+      thread.removeEventListener("load", onLoad, true);
+      status.remove();
+    }
+
+    function onLoad(event) {
+      if (event.target instanceof HTMLIFrameElement) stopLoading();
+    }
+
+    thread.addEventListener("load", onLoad, true);
     if (thread.id === "disqus_thread") {
       window.disqus_config = function () {
         this.page.url = content.dataset.url;
@@ -50,10 +68,9 @@ document.querySelectorAll(".comments-collapsible").forEach((button) => {
     script.src = loader.dataset.src;
     script.async = true;
     script.onerror = () => {
+      stopLoading();
       loaded = false;
       script.remove();
-      const status = document.createElement("p");
-      status.setAttribute("role", "status");
       status.textContent =
         "Comments could not load. Close and reopen to retry.";
       thread.append(status);

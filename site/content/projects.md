@@ -56,7 +56,7 @@ tools = ["C++", "GTK4", "GTK4 Layer Shell"]
 
 {% for project in page.extra.projects %}
 
-# [{{ project.name }} ](https://github.com/{{ project.repo }})
+# [{{ project.name }} ↗](https://github.com/{{ project.repo }})
 
 {{ project.description }}{% if project.series %}
 You can follow along with my <a href="{{ get_taxonomy_url(kind="series", term=project.series) }}">{{ project.series }}</a> Series.{% endif %}

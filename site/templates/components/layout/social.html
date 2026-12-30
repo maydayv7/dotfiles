@@ -1,104 +1,38 @@
+{% component social.icon(url, name, alt, size=32) %}
+  {% set path = "../static/social/" ~ name ~ ".png" %}
+  {% set icon = resize_image(path=path, width=size, op="fit_width", format="png") %}
+  {% set icon2x = resize_image(path=path, width=size*2, op="fit_width", format="png") %}
+  {% set icon3x = resize_image(path=path, width=size*3, op="fit_width", format="png") %}
+  <a href="{{ url }}">
+    <img src="{{ icon.url }}"
+         srcset="{{ icon2x.url }} 2x,
+                 {{ icon3x.url }} 3x"
+         width="{{ size }}"
+         height="{{ icon.height }}"
+         loading="lazy"
+         decoding="async"
+         alt="{{ alt }}" />
+  </a>
+{% endcomponent social.icon %}
 {% component social.socials_bar(@config) %}
   <div class="socials-bar">
-    {%- if config.generate_feeds -%}
-      <a href="{{ get_url(path=config.extra.feed_path) }}"
-         style="text-decoration: none">
-        {%- set rss_image = resize_image(path="../static/social/rss.png", width=33, height=33, op="scale", format="png") -%}
-        {%- set rss_image_2x = resize_image(path="../static/social/rss.png", width=66, height=66, op="scale", format="png") -%}
-        {%- set rss_image_3x = resize_image(path="../static/social/rss.png", width=99, height=99, op="scale", format="png") -%}
-        <img src="{{ rss_image.url }}"
-             srcset="{{ rss_image_2x.url }} 2x,
-                     {{ rss_image_3x.url }} 3x"
-             width="33"
-             height="33"
-             loading="lazy"
-             decoding="async"
-             style="display: inline"
-             alt="RSS Badge" />
-      </a>
-    {%- endif -%}
-    {%- if config.extra.github_profile -%}
-      <a href="{{ config.extra.github_profile }}"
-         style="text-decoration: none">
-        {%- set gh_image = resize_image(path="../static/social/github.png", width=33, height=33, op="scale", format="png") -%}
-        {%- set gh_image_2x = resize_image(path="../static/social/github.png", width=66, height=66, op="scale", format="png") -%}
-        {%- set gh_image_3x = resize_image(path="../static/social/github.png", width=99, height=99, op="scale", format="png") -%}
-        <img src="{{ gh_image.url }}"
-             srcset="{{ gh_image_2x.url }} 2x,
-                     {{ gh_image_3x.url }} 3x"
-             width="33"
-             height="33"
-             loading="lazy"
-             decoding="async"
-             style="display: inline"
-             alt="GitHub Profile Badge" />
-      </a>
-    {%- endif -%}
-    {%- if config.extra.email -%}
-      <a href="{{ config.extra.email }}" style="text-decoration: none">
-        {%- set email_image = resize_image(path="../static/social/mail.png", width=36, height=36, op="scale", format="png") -%}
-        {%- set email_image_2x = resize_image(path="../static/social/mail.png", width=72, height=72, op="scale", format="png") -%}
-        {%- set email_image_3x = resize_image(path="../static/social/mail.png", width=108, height=108, op="scale", format="png") -%}
-        <img src="{{ email_image.url }}"
-             srcset="{{ email_image_2x.url }} 2x,
-                     {{ email_image_3x.url }} 3x"
-             width="36"
-             height="36"
-             loading="lazy"
-             decoding="async"
-             style="display: inline"
-             alt="Email Badge" />
-      </a>
-    {%- endif -%}
-    {%- if config.extra.twitter -%}
-      <a href="{{ config.extra.twitter }}" style="text-decoration: none">
-        {%- set twitter_image = resize_image(path="../static/social/twitter.png", width=33, height=33, op="scale", format="png") -%}
-        {%- set twitter_image_2x = resize_image(path="../static/social/twitter.png", width=66, height=66, op="scale", format="png") -%}
-        {%- set twitter_image_3x = resize_image(path="../static/social/twitter.png", width=99, height=99, op="scale", format="png") -%}
-        <img src="{{ twitter_image.url }}"
-             srcset="{{ twitter_image_2x.url }} 2x,
-                     {{ twitter_image_3x.url }} 3x"
-             width="33"
-             height="33"
-             loading="lazy"
-             decoding="async"
-             style="display: inline"
-             alt="Twitter Badge" />
-      </a>
-    {%- endif -%}
-    {%- if config.extra.linkedin_profile -%}
-      <a href="{{ config.extra.linkedin_profile }}"
-         style="text-decoration: none">
-        {%- set linkedin_image = resize_image(path="../static/social/linkedin.png", width=33, height=33, op="scale", format="png") -%}
-        {%- set linkedin_image_2x = resize_image(path="../static/social/linkedin.png", width=66, height=66, op="scale", format="png") -%}
-        {%- set linkedin_image_3x = resize_image(path="../static/social/linkedin.png", width=99, height=99, op="scale", format="png") -%}
-        <img src="{{ linkedin_image.url }}"
-             srcset="{{ linkedin_image_2x.url }} 2x,
-                     {{ linkedin_image_3x.url }} 3x"
-             width="33"
-             height="33"
-             loading="lazy"
-             decoding="async"
-             style="display: inline"
-             alt="LinkedIn Profile Badge" />
-      </a>
-    {%- endif -%}
-    {%- if config.extra.discord_profile -%}
-      <a href="{{ config.extra.discord_profile }}"
-         style="text-decoration: none">
-        {%- set discord_image = resize_image(path="../static/social/discord.png", width=39, height=39, op="scale", format="png") -%}
-        {%- set discord_image_2x = resize_image(path="../static/social/discord.png", width=78, height=78, op="scale", format="png") -%}
-        {%- set discord_image_3x = resize_image(path="../static/social/discord.png", width=117, height=117, op="scale", format="png") -%}
-        <img src="{{ discord_image.url }}"
-             srcset="{{ discord_image_2x.url }} 2x,
-                     {{ discord_image_3x.url }} 3x"
-             width="39"
-             height="39"
-             loading="lazy"
-             decoding="async"
-             style="display: inline"
-             alt="Discord Badge" />
-      </a>
-    {%- endif -%}
+    {% if config.generate_feeds %}
+      {{ <social.icon url={get_url(path=config.extra.feed_path) } name="rss" alt="RSS feed" /> }}
+    {% endif %}
+    {% if config.extra.github_profile %}
+      {{ <social.icon url={config.extra.github_profile} name="github" alt="GitHub" /> }}
+    {% endif %}
+    {% if config.extra.email %}
+      {{ <social.icon url={config.extra.email} name="mail" size={36} alt="Email" /> }}
+    {% endif %}
+    {% if config.extra.twitter %}
+      {{ <social.icon url={config.extra.twitter} name="twitter" alt="Twitter" /> }}
+    {% endif %}
+    {% if config.extra.linkedin_profile %}
+      {{ <social.icon url={config.extra.linkedin_profile} name="linkedin" alt="LinkedIn" /> }}
+    {% endif %}
+    {% if config.extra.discord_profile %}
+      {{ <social.icon url={config.extra.discord_profile} name="discord" size={36} alt="Discord" /> }}
+    {% endif %}
   </div>
 {% endcomponent social.socials_bar %}

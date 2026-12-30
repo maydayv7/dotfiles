@@ -9,10 +9,7 @@ pkgs.stdenvNoCC.mkDerivation {
   src = ./.;
 
   env."SSL_CERT_FILE" = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
-  nativeBuildInputs = [
-    pkgs.zola
-    (pkgs.python3.withPackages (python: [python.fonttools python.brotli]))
-  ];
+  nativeBuildInputs = [pkgs.zola];
   installPhase = "cp -r public $out";
   buildPhase = ''
     zola build ${
@@ -20,7 +17,6 @@ pkgs.stdenvNoCC.mkDerivation {
       then "--base-url " + lib.escapeShellArg site
       else ""
     }
-    python3 scripts/optimize_fonts.py public
   '';
 
   meta = {

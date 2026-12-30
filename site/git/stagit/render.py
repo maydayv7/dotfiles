@@ -73,7 +73,7 @@ def safe_attribute(tag, attr, value):
                 "header",
                 "header-logo",
                 "logo",
-                "loading",
+                "page-loading",
                 "footer",
                 "container",
                 "hidden",

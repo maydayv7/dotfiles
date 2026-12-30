@@ -1,33 +1,7 @@
-@import "variables";
-
-.squiggle {
-  &-holder {
-    height: 15px;
-    overflow: hidden;
-    position: relative;
-    width: 100%;
-  }
-
-  &-ellipse {
-    background: radial-gradient(
-      ellipse,
-      var(--border-color),
-      transparent 3px,
-      var(--border-color) 5.3px,
-      transparent 3px,
-      transparent 5px
-    );
-
-    background-size: 16px 15px;
-    height: 7.5px;
-    position: absolute;
-    width: 100%;
-  }
-
-  &-ellipse2 {
-    background-clip: padding-box;
-    background-position: 0px -7.5px;
-    left: 8px;
-    top: 7.42px;
-  }
+.squiggle-holder {
+  height: 0.75rem;
+  color: var(--border-color);
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 6 Q4 0 8 6 T16 6' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E")
+    repeat-x center;
 }

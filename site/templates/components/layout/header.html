@@ -4,7 +4,7 @@
       <div class="header-logo">{{ <logo.logo config /> }}</div>
       {% if navigation %}
         <button type="button"
-                class="menu-trigger menu-trigger-button"
+                class="menu-trigger"
                 aria-controls="mobile-menu"
                 aria-expanded="false">menu</button>
       {% endif %}
@@ -12,15 +12,14 @@
     {% if navigation %}{{ <menu.menu config current_url /> }}{% endif %}
     {% if config.build_search_index and search %}
       <div class="search-container js-only" role="search">
-        <input class="input"
-               id="search"
+        <input id="search"
                type="search"
-               placeholder="   Search"
+               placeholder="Search"
                aria-label="Search this site"
                aria-controls="search-results"
                data-library="{{ get_url(path='fuse.min.js') }}"
                data-index="{{ get_url(path='search_index.en.json') }}" />
-        <div class="search-results box" id="search-results">
+        <div class="search-results" id="search-results">
           <p class="search-results__number" role="status"></p>
           <ul class="search-results__items">
           </ul>

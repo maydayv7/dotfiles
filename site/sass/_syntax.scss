@@ -1,393 +1,97 @@
-@import "variables";
+code,
+pre,
+kbd,
+samp {
+  font-family: inherit;
+  font-variant-ligatures: none;
+}
 
-// Giallo structural classes
+:not(pre) > code {
+  color: var(--accent-secondary);
+  background: var(--inline-bg);
+  padding: 0.0625em 0.3em;
+  border-radius: $corner-radius;
+  font-size: $text-compact;
+}
+
+:is(h1, h2, h3, h4, h5, h6) code {
+  font-size: inherit;
+}
+
+kbd {
+  font-size: $text-compact;
+  padding: 0.0625em 0.375em;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-bottom-width: 2px;
+  border-radius: $corner-radius;
+}
+
+pre,
+.z-code,
+.code-wrapper {
+  border: 1px solid var(--border-color);
+  border-radius: $corner-radius;
+  background: var(--code-bg);
+}
+
+pre {
+  font-size: $text-compact;
+  padding: 0.875rem 1rem;
+  overflow: auto;
+  tab-size: 4;
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.code-wrapper pre {
+  border: none;
+  margin: 0;
+  border-radius: 0 0 $corner-radius $corner-radius;
+}
+
+.copy {
+  flex: none;
+  min-height: $control-compact;
+  padding: 0.1875rem 0.5rem;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.375rem 0.75rem 0.375rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--surface);
+  border-radius: $corner-radius $corner-radius 0 0;
+  color: var(--accent);
+  font-size: $text-compact;
+}
+
+:not(.code-wrapper) > pre[data-name]::before {
+  display: block;
+  content: attr(data-name);
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+// Zola supplies token colours in giallo.css
 .giallo-l {
   display: inline-block;
   min-height: 1lh;
-  width: 100%;
+  min-width: 100%;
 }
 
 .giallo-ln {
   display: inline-block;
   user-select: none;
-  margin-right: 0.4em;
-  padding: 0.4em;
+  margin-right: 1ch;
   min-width: 3ch;
   text-align: right;
-  opacity: 0.8;
-}
-
-// Base code block
-.z-code {
-  color: var(--color);
-  background-color: var(--accent-alpha-20);
-}
-
-// Highlighted lines
-.z-hl {
-  background-color: var(--accent-alpha-20);
-}
-
-// Comments
-.highlight .c,
-.highlight .ch,
-.highlight .cm,
-.highlight .cp,
-.highlight .cpf,
-.highlight .c1,
-.highlight .cs,
-.z-comment {
-  color: var(--color);
-  opacity: 0.6;
-  font-style: italic;
-}
-
-// Keywords
-.highlight .k,
-.highlight .kd,
-.highlight .kn,
-.highlight .kp,
-.highlight .kr,
-.highlight .kt,
-.highlight .o,
-.highlight .ow,
-.z-keyword {
-  color: var(--accent-alpha-70);
-}
-
-// Storage
-.z-storage {
-  color: var(--accent);
-}
-
-.z-storage.z-type {
-  color: var(--accent-secondary);
-}
-
-.z-storage.z-modifier {
-  color: var(--accent);
-  font-weight: bold;
-}
-
-// Constants
-.highlight .m,
-.highlight .mb,
-.highlight .mf,
-.highlight .mh,
-.highlight .mi,
-.highlight .il,
-.highlight .mo,
-.z-constant {
-  color: var(--accent-alpha-70);
-}
-
-.z-constant.z-character {
-  color: var(--accent-secondary-alpha-70);
-  font-weight: bold;
-}
-
-// Strings
-.highlight .s,
-.highlight .sa,
-.highlight .sb,
-.highlight .sc,
-.highlight .dl,
-.highlight .sd,
-.highlight .s2,
-.highlight .se,
-.highlight .sh,
-.highlight .si,
-.highlight .sx,
-.highlight .sr,
-.highlight .s1,
-.highlight .ss,
-.z-string {
-  color: var(--color);
-}
-
-.z-string.highlight .c,
-.highlight .ch,
-.highlight .cm,
-.highlight .cp,
-.highlight .cpf,
-.highlight .c1,
-.highlight .cs,
-.z-comment {
-  color: var(--color);
-  opacity: 0.6;
-}
-
-.z-string.z-regexp {
-  color: var(--accent-secondary-alpha-70);
-}
-
-// Variables
-.highlight .nv,
-.highlight .vc,
-.highlight .vg,
-.highlight .vi,
-.z-variable {
-  color: var(--accent-secondary);
-  font-weight: bold;
-}
-
-.z-variable.z-language {
-  color: var(--accent);
-}
-
-.z-variable.z-other {
-  color: var(--color);
-}
-
-.z-variable.z-other.z-constant,
-.z-variable.z-other.z-enummember {
-  color: var(--accent-secondary-alpha-70);
-  font-weight: bold;
-}
-
-.z-variable.z-parameter {
-  color: var(--color);
-}
-
-.z-variable.z-parameter.z-function {
-  color: var(--color);
-}
-
-// Entities
-.z-entity {
-  color: var(--accent-secondary-alpha-70);
-}
-
-.highlight .nc,
-.highlight .no,
-.highlight .nd,
-.highlight .ne,
-.highlight .nl,
-.highlight .nf,
-.highlight .fm,
-.z-entity.z-name {
-  color: var(--accent-secondary-alpha-70);
-  font-weight: bold;
-}
-
-.highlight .nt,
-.z-entity.z-name.z-tag {
-  color: var(--accent-alpha-70);
-  font-weight: normal;
-}
-
-.z-entity.z-name.highlight .m,
-.highlight .mb,
-.highlight .mf,
-.highlight .mh,
-.highlight .mi,
-.highlight .il,
-.highlight .mo,
-.z-constant {
-  color: var(--accent-secondary-alpha-70);
-  font-weight: bold;
-}
-
-.highlight .na,
-.z-entity.z-other.z-attribute-name {
-  color: var(--accent-secondary);
-  font-style: italic;
-}
-
-// Support
-.z-support {
-  color: var(--accent-alpha-70);
-}
-
-.z-support.highlight .m,
-.highlight .mb,
-.highlight .mf,
-.highlight .mh,
-.highlight .mi,
-.highlight .il,
-.highlight .mo,
-.z-constant {
-  color: var(--accent-alpha-70);
-}
-
-.z-support.highlight .nv,
-.highlight .vc,
-.highlight .vg,
-.highlight .vi,
-.z-variable {
-  color: var(--accent-secondary);
-}
-
-.z-support.z-type,
-.z-support.z-class {
-  color: var(--color);
-}
-
-// Punctuation
-.z-punctuation.z-definition.highlight .s,
-.highlight .sa,
-.highlight .sb,
-.highlight .sc,
-.highlight .dl,
-.highlight .sd,
-.highlight .s2,
-.highlight .se,
-.highlight .sh,
-.highlight .si,
-.highlight .sx,
-.highlight .sr,
-.highlight .s1,
-.highlight .ss,
-.z-string {
-  color: var(--color);
-}
-
-.z-punctuation.z-definition.highlight .c,
-.highlight .ch,
-.highlight .cm,
-.highlight .cp,
-.highlight .cpf,
-.highlight .c1,
-.highlight .cs,
-.z-comment {
-  color: var(--color);
-  opacity: 0.6;
-}
-
-.z-punctuation.z-definition.z-tag {
-  color: var(--accent);
-  font-weight: bold;
-}
-
-.z-punctuation.z-definition.highlight .nv,
-.highlight .vc,
-.highlight .vg,
-.highlight .vi,
-.z-variable {
-  color: var(--accent-secondary-alpha-70);
-}
-
-.z-punctuation.z-separator.z-key-value {
-  color: var(--accent-alpha-70);
-  font-weight: bold;
-}
-
-.z-punctuation.z-definition.z-deleted {
-  color: var(--accent);
-}
-
-.z-punctuation.z-definition.z-inserted {
-  color: var(--accent-secondary);
-}
-
-// Meta
-.z-meta.z-property-name {
-  color: var(--accent-secondary);
-}
-
-.z-meta.z-module-reference {
-  color: var(--accent-secondary-alpha-70);
-  font-weight: bold;
-}
-
-.z-meta.z-separator {
-  color: var(--accent-alpha-70);
-  font-weight: bold;
-}
-
-// Source
-.z-source {
-  color: var(--color);
-}
-
-.z-source.z-regexp {
-  color: var(--accent-secondary-alpha-70);
-}
-
-// Invalid
-.z-invalid {
-  color: var(--color);
-  background-color: var(--accent-secondary);
-}
-
-.z-invalid.z-broken,
-.z-invalid.z-deprecated,
-.z-invalid.z-illegal,
-.z-invalid.z-unimplemented {
-  color: var(--color);
-  background-color: transparent;
-}
-
-// Markup
-.z-markup.z-heading {
-  color: var(--accent-secondary);
-  font-weight: bold;
-}
-
-.z-markup.z-quote {
-  color: var(--accent-secondary-alpha-70);
-}
-
-.z-markup.z-italic {
-  font-style: italic;
-}
-
-.z-markup.z-bold {
-  font-weight: bold;
-}
-
-.z-markup.z-underline {
-  text-decoration: underline;
-}
-
-.z-markup.z-strikethrough {
-  text-decoration: line-through;
-}
-
-.highlight .gd,
-.z-markup.z-deleted {
-  color: var(--accent);
-}
-
-.highlight .gi,
-.z-markup.z-inserted {
-  color: var(--accent-secondary);
-}
-
-.z-markup.z-changed {
-  color: var(--accent-alpha-70);
-}
-
-.z-markup.z-inline.z-raw {
-  color: var(--accent-secondary-alpha-70);
-}
-
-// Diff
-.z-meta.z-diff.z-range {
-  color: var(--accent-secondary);
-  font-weight: bold;
-}
-
-.z-meta.z-diff.z-header {
-  color: var(--accent-secondary-alpha-70);
-}
-
-.z-meta.z-diff.z-header.z-from-file {
-  color: var(--accent);
-}
-
-.z-meta.z-diff.z-header.z-to-file {
-  color: var(--accent-secondary);
-}
-
-// Misc
-.z-carriage-return {
-  color: var(--background);
-  background-color: var(--accent);
-  font-style: italic;
-  text-decoration: underline;
-}
-
-.z-message.z-error {
-  color: var(--accent);
+  color: var(--muted);
 }

@@ -5,7 +5,8 @@
 {%- block main -%}
   <article class="post">
     <h1 class="post-title">Error 404 - Page Not Found</h1>
-    <p>Go back to <a href="{{ config.base_url | safe }}">homepage </a></p>
-    <p></p>
+    <div class="post-content">
+      <p>Go back to the <a href="{{ config.base_url | safe }}">homepage</a>.</p>
+    </div>
   </article>
 {%- endblock main -%}

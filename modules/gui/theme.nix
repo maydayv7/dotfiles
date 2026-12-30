@@ -63,7 +63,6 @@ in {
     nixos.theme = {
       config,
       lib,
-      pkgs,
       ...
     }: let
       cfg = config.gui;

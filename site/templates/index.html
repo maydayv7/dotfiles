@@ -5,9 +5,7 @@
 {%- block main -%}
   <article class="post">
     <h1 class="post-title">{{ section.title }}</h1>
-    <article class="post">
-      <div class="post-content">{{ section.content | safe }}</div>
-    </article>
+    <div class="post-content">{{ section.content | safe }}</div>
     <h2 class="post-title post-title-sub">Recent Posts</h2>
     {% set section = get_section(path="blog/_index.md") %}
     <ul class="post-list">

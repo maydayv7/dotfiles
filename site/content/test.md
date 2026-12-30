@@ -7,29 +7,32 @@ hidden = true
 ToC = true
 edit = true
 math = true
+reading_progress = true
+github = true
+comments = true
 +++
 
-Here's a general demo of how things look! [^1]
+Here's a general demo of how things look![^1]
 
-Written in [**Markdown**](https://www.markdownguide.org/), rendered using Zola's `pulldown-cmark` parser
+Written in [**Markdown**](https://www.markdownguide.org/), rendered using Zola's `pulldown-cmark` parser.
+
+Hover over a heading and click § to copy its link.[^links]
 
 - View the {{ <url path="sitemap.xml" text="Site Map" trail_slash={false} /> }}
 
 # Content
 
-[_Jet Brains_](https://www.jetbrains.com/lp/mono/) fonts are used for additional ligatures and irresistible **_style_**!
+[_Adwaita Mono_](https://gitlab.gnome.org/GNOME/adwaita-fonts) in regular, **bold**, _italic_ and **_bold italic_**.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Use <kbd>Tab</kbd> to move between links and <kbd>Enter</kbd> to follow one. Try ~~the old link~~ [a jump](#image) and return using the back button.[^links]
 
 ## Code
 
-Features built-in Syntax Highlighting ~~styled by CSS~~
+**Inline code**: `println!("Hello World!");`
 
-**Inline** Code: `println!("Hello World!");`
+**Multi-line code**:
 
-**Multi-line** Code:
-
-```rs,name=example.rs
+```rs,linenos,hl_lines=2,name=example.rs
 fn foo(arg: String) -> Result<u32, Io::Error> {
   println!("Nice!"); // LGTM
   if 1 != 0 {
@@ -49,6 +52,11 @@ fn foo(arg: String) -> Result<u32, Io::Error> {
 - [ ] 2
 - [x] 3
 
+1. Pick a theme from the footer
+2. Check the nav bar
+   1. Follow a heading link[^links]
+   2. Use the ↑ arrow to return to the top
+
 ## Table
 
 | Left | Center | Right |
@@ -65,6 +73,8 @@ fn foo(arg: String) -> Result<u32, Io::Error> {
 
 > [!TIP]
 > Optional information for greater success.
+>
+> A second paragraph can include **emphasis**, `inline code` and [links](#code).
 
 > [!IMPORTANT]
 > Necessary crucial information.
@@ -80,12 +90,13 @@ fn foo(arg: String) -> Result<u32, Io::Error> {
 > Do not fall in love with people like me.
 > I will take you to museums, and parks, and monuments, and kiss you in every beautiful place, so that you can never go back to them without tasting me like blood in your mouth.
 > I will destroy you in the most beautiful way possible.
-> And when I leave you will finally understand, why storms are named after people.  
-> --> **Caitlyn Siehl**
+> And when I leave you will finally understand, why storms are named after people.
+>
+> <footer>— <strong>Caitlyn Siehl</strong></footer>
 
 ## Math
 
-Supports Math Type-Setting using [KaTeX](https://katex.org/)
+Supports Math type-setting using [KaTeX](https://katex.org/)
 
 ```
 $$
@@ -112,13 +123,19 @@ Supports wide range of Multi-Media using [_components_](https://www.getzola.org/
 
 ## Image
 
-{{ <figure src="https://picsum.photos/700" alt="Random" width={700} height={700} style="border-style: inset; border-radius: 5px;" caption="Random Image" caption_style="font-weight: bold;" /> }}
+{{ <figure src="https://picsum.photos/700" alt="Random" width={700} height={700} caption="Random Image" /> }}
 
 ## Video
 
 Here's a sample video played using **_YouTube_** ©
 
 {{ <youtube id="C0DPdy98e4c" /> }}
+
+## GitHub
+
+The button below shows the star count for this site's [source repo](https://github.com/maydayv7/dotfiles).
+
+{{ <github repo="maydayv7/dotfiles" /> }}
 
 # Headers
 
@@ -128,6 +145,12 @@ Here's a sample video played using **_YouTube_** ©
 
 #### IV
 
+##### V
+
+###### VI
+
 ---
 
 [^1]: This is a FOOTNOTE!
+
+[^links]: This note has multiple references

@@ -1,17 +1,18 @@
+@import "variables";
+
 .git-site {
-  .git-content {
-    display: block;
+  #content > * + * {
+    margin-top: 1rem;
   }
-  #content,
-  #repo-header {
-    min-width: 0;
+  #content > p + hr {
+    display: none;
   }
   #repo-header {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-    margin: 20px 0;
+    margin-block: 1.25rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--border-color);
   }
@@ -20,36 +21,33 @@
     min-width: 0;
   }
   .repo-menu {
-    margin-top: 20px;
     ul {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 20px;
+      gap: 0.5rem 1.25rem;
+      padding: 0;
       list-style: none;
       margin: 0;
     }
-    a {
-      font-weight: bold;
-    }
   }
   #repo-header .url {
-    background: var(--accent-alpha-20);
+    background: var(--surface);
     border: 1px solid var(--border-color);
-    border-radius: 3px;
-    font-size: 0.9em;
+    border-radius: $corner-radius;
+    font-size: $text-compact;
     max-width: 100%;
     padding: 0.5em 0.8em;
     overflow-wrap: anywhere;
   }
   .desc {
     display: block;
-    margin-top: 10px;
-    opacity: 0.7;
+    margin-top: 0.5rem;
+    color: var(--muted);
   }
   .table-scroll {
     max-width: 100%;
     overflow: auto;
-    margin: 20px 0;
+    margin-top: 1rem;
   }
   table {
     table-layout: auto;
@@ -75,7 +73,7 @@
       padding: 0.25em 0.5em;
     }
     tr:hover td {
-      background: var(--accent-secondary-alpha-20);
+      background: var(--hover);
     }
   }
   #index td:first-child {
@@ -85,7 +83,7 @@
     text-align: center;
     padding: 1em 0.5em;
     font-weight: bold;
-    color: color-mix(in srgb, var(--color) 70%, var(--background));
+    color: var(--muted);
     border-top: 1px solid var(--border-color);
   }
   #diffstat td:first-child,
@@ -105,17 +103,6 @@
   #log td:nth-child(2) {
     min-width: 16ch;
   }
-  pre {
-    font: inherit;
-    font-size: 0.95rem;
-    padding: 15px 10px;
-    overflow: auto;
-    border: 1px solid var(--border-color);
-    border-radius: 3px;
-  }
-  #blob pre {
-    background: var(--accent-alpha-20);
-  }
   #blob pre a {
     background: none;
     color: inherit;
@@ -123,7 +110,7 @@
   }
   #blob .linenos {
     display: inline-block;
-    opacity: 0.8;
+    color: var(--muted);
     margin-right: 1ch;
     padding-right: 1ch;
     border-right: 1px solid var(--border-color);
@@ -136,26 +123,43 @@
 
     &:hover,
     &:has(:target) {
-      background: var(--accent-secondary-alpha-20);
+      background: var(--hover);
     }
   }
   .highlight {
-    color: var(--color);
+    :is(.c, .ch, .cm, .cp, .cpf, .c1, .cs) {
+      color: var(--muted);
+      font-style: italic;
+    }
+    :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .o, .ow, .nt) {
+      color: var(--accent);
+    }
+    :is(.nv, .vc, .vg, .vi, .na, .nb) {
+      color: var(--accent-secondary);
+    }
+    :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
+      color: var(--note);
+    }
+    :is(.m, .mb, .mf, .mh, .mi, .il, .mo) {
+      color: var(--warning);
+    }
+    :is(.nc, .no, .nd, .ne, .nl, .nf, .fm) {
+      color: var(--important);
+    }
   }
-  .highlight pre {
-    line-height: 1.54;
-  }
+  .highlight .gi,
   .i,
   .A {
-    color: var(--accent-secondary);
+    color: var(--tip);
   }
+  .highlight .gd,
   .d,
   .D {
-    color: var(--accent);
+    color: var(--caution);
   }
   .h,
   .M {
-    color: var(--accent-secondary-alpha-70);
+    color: var(--accent-secondary);
   }
   .A,
   .D,
@@ -172,10 +176,7 @@
     border-bottom: 1px solid var(--border-color);
     font-style: oblique;
   }
-  :target {
-    scroll-margin-top: 15px;
-  }
   pre :target {
-    background: var(--accent-secondary-alpha-20);
+    background: var(--hover);
   }
 }

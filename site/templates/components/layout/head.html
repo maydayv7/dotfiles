@@ -1,15 +1,9 @@
-{%- component head.font(config) %}
+{%- component head.styling(config, @page=None, @section=None) %}
   <link rel="preload"
-        href="{{ get_url(path='fonts/JetBrainsMono-Nerd-Regular.woff2') }}"
+        href="{{ get_url(path='fonts/AdwaitaMono-Regular.woff2') }}"
         as="font"
         type="font/woff2"
         crossorigin />
-  <link rel="stylesheet"
-        href="{{ get_url(path='fonts.css', trailing_slash=false) }}" />
-{% endcomponent head.font -%}
-{% component head.styling(config) %}
-  <link rel="stylesheet"
-        href="{{ get_url(path='style.css', trailing_slash=false) }}" />
   <script>
   (() => {
     const theme = document.cookie.match(/(?:^|;\s*)site_theme=([^;]*)/);
@@ -17,8 +11,11 @@
       document.documentElement.dataset.theme = theme[1];
   })();
   </script>
+  {% if (page and "</pre>" in page.content) or section %}
+    <link rel="stylesheet" href="{{ get_url(path='giallo.css') }}" />
+  {% endif %}
   <link rel="stylesheet"
-        href="{{ get_url(path='color.css', trailing_slash=false) }}" />
+        href="{{ get_url(path='style.css', trailing_slash=false) }}" />
 {% endcomponent head.styling %}
 {% component head.feed_discovery(path) %}
   <link rel="alternate"

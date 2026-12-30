@@ -1,26 +1,26 @@
 .toc {
-  @include menu;
-  margin: 35px 0;
+  border: 1px solid var(--border-color);
+  border-radius: $corner-radius;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  background: var(--surface);
 
   &-head {
-    font-size: 1.2rem;
-    font-style: italic;
+    font-size: $text-subheading;
     font-weight: bold;
-    padding-left: 7px;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  li::marker {
+    color: var(--accent-secondary);
   }
 
   a {
-    background: none;
     text-decoration: none;
-    transition: all 0.2s;
 
     &:hover {
-      color: var(--accent-secondary);
-      font-weight: bold;
-    }
-
-    &:active {
-      color: var(--accent);
+      text-decoration: underline;
     }
   }
 }

@@ -1,11 +1,13 @@
-$corner-radius: 3px;
-$font-size: 1rem;
-
+$corner-radius: 4px;
 $phone-max-width: 684px;
 $tablet-max-width: 900px;
 
-// JS Events
-:root {
-  --phoneWidth: (max-width: 684px);
-  --tabletWidth: (max-width: 900px);
-}
+$text-compact: 0.9375rem;
+$text-body: 1rem;
+$text-subheading: 1.125rem;
+$text-section: 1.25rem;
+$text-heading: 1.375rem;
+$text-title: 1.5rem;
+
+$control-size: 2.5rem;
+$control-compact: 2rem;

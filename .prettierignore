@@ -1,0 +1,5 @@
+/site/templates/**/*.html
+/site/public/
+/site/static/fuse.min.js
+/site/static/js/katex.js
+/site/static/math/

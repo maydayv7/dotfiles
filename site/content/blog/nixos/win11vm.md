@@ -72,7 +72,7 @@ specialisation.vfio.configuration = {
 };
 ```
 
-You reboot, pick the `vfio` entry , and reboot back to normal afterwards.
+You reboot, pick the `vfio` entry, and reboot back to normal afterwards.
 
 Either way, confirm after booting:
 

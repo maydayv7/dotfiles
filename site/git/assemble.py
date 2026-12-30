@@ -32,8 +32,6 @@ def export(source, output, base_url):
     for asset in (
         "style.css",
         "git.css",
-        "fonts.css",
-        "color.css",
         "fonts",
         "website.ico",
         "math",

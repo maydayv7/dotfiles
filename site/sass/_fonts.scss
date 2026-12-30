@@ -1,0 +1,11 @@
+@each $face, $weight, $style in (Regular, 400, normal), (Bold, 700, normal),
+  (Italic, 400, italic), (BoldItalic, 700, italic)
+{
+  @font-face {
+    font-family: "Adwaita Mono";
+    font-display: swap;
+    src: url("fonts/AdwaitaMono-#{$face}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: $style;
+  }
+}

@@ -1,5 +1,4 @@
 {% component js.script(@config, @page=None) %}
-  <script defer src="{{ get_url(path='js/load.js') }}"></script>
   <script defer src="{{ get_url(path='js/theme.js') }}"></script>
   {% if page %}
     <script defer src="{{ get_url(path='js/scroll.js') }}"></script>

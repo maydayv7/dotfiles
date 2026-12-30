@@ -1,35 +1,21 @@
-@import "variables";
-
 .comments {
-  margin-bottom: 5px;
   max-height: 0;
   overflow: hidden;
-  padding: 0 18px;
   transition: max-height 0.2s ease-out;
 
   &-content {
     display: flow-root;
+    padding-top: 1rem;
+
+    > [role="status"] {
+      color: var(--muted);
+      font-size: $text-compact;
+      text-align: center;
+    }
   }
 
   &-collapsible {
-    background-color: var(--background);
-    border: 2px solid var(--accent-alpha-70);
-    color: var(--color);
-    font-family: inherit;
-    font-size: 16px;
-    margin: 15px 0 20px 7px;
-    outline: none;
-    padding: 15px;
-    text-align: center;
-    width: 160px;
-
-    &:hover {
-      background-color: var(--accent-secondary-alpha-20);
-      cursor: pointer;
-    }
-
-    &:active {
-      background-color: var(--accent-secondary-alpha-70);
-    }
+    display: block;
+    margin: 1.5rem auto 0;
   }
 }

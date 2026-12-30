@@ -5,5 +5,5 @@
      {%- endif %}>{{ text }}</a>
 {%- endcomponent url.internal %}
 {% component url.external(url, text, icon=true) -%}
-  <a href="{{ url }}" rel="noopener noreferrer nofollow" target="_blank">{{ text }}{%- if icon %}  {%- endif -%}</a>
+  <a href="{{ url }}" rel="noopener noreferrer nofollow" target="_blank">{{ text }}{%- if icon %} ↗ {%- endif -%}</a>
 {%- endcomponent url.external %}

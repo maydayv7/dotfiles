@@ -32,8 +32,9 @@ But you also know the **fear**.
 
 The fear that if you delete the wrong file, mess with the wrong package, or even upgrade to a new release, your computer might implode, and you'll have no idea how to get back to the way things were.
 
-> That's it I'm _\<redacted\>_ switching back to Windows forever  
-> --> **Me** ~~(right after the 69420th distro-hop that caused my system to crash and burn)~~
+> That's it I'm _\<redacted\>_ switching back to Windows forever
+>
+> <footer>— <strong>Me</strong>&nbsp;<del>(right after the 69420th distro-hop that caused my system to crash and burn)</del></footer>
 
 **NixOS is different.**
 
@@ -42,7 +43,7 @@ You want Firefox? You write `firefox` in the file. You wanna set your wallpaper?
 
 After you're done, [Nix](https://github.com/NixOS/nix) reads it, and builds your entire operating system to match exactly what you wrote.
 If you mess up, you just undo the text in the file, and your computer goes back to being perfect.
-And oh, lest I forget to mention, you’d never have to deal with the godforsaken dependency hell [^1].
+And oh, lest I forget to mention, you’d never have to deal with the godforsaken dependency hell[^1].
 
 ---
 
@@ -52,9 +53,9 @@ _And now for the theatrics..._
 
 It started innocently enough. I just wanted a system that was **reproducible**.
 
-I began with **Nix Flakes**, the "Gateway Drug" [^2] of the ecosystem.
+I began with **Nix Flakes**, the "Gateway Drug"[^2] of the ecosystem.
 Instead of vaguely gesturing at a repository and hoping for the best, `flake.nix` declares every input my system depends on, and `flake.lock` pins each one to an exact revision.
-It is the ultimate insurance policy: if I build this system today, or in about 10 years in the midst of an imminent meteor strike, I will get the exact same system [^4].
+It is the ultimate insurance policy: if I build this system today, or in about 10 years in the midst of an imminent meteor strike, I will get the exact same system[^4].
 
 But having a reproducible system wasn't enough. It had to be **obedient**.
 
@@ -64,7 +65,7 @@ But why stop there? I grabbed [**Spicetify**](https://github.com/Gerg-L/spicetif
 
 **"Okay, it's pretty," you say. "But is it useful?"**
 
-You have no idea [^4].
+You have no idea[^4].
 
 I don't "install" development tools. I have a [directory](https://github.com/maydayv7/dotfiles/tree/stable/shells) that defines isolated environments for C++, Python, JavaScript and so on.
 When I `cd` into a project, [Direnv](https://direnv.net/) and [**Lorri**](https://github.com/nix-community/lorri) kick in, and the compiler, linter, LSP and whatnot along with all of their configuration just _appear_ in my shell. When I leave, they vanish.
@@ -77,7 +78,7 @@ Heck, even my **_Printer_** configuration is defined in a Nix file.
 I still wanted to play games and run Android apps. A normal person would dual-boot or use an emulator.
 
 I run [Waydroid](https://github.com/waydroid/waydroid) to run Android in a container.
-Then, for the _pièce de résistance_, I set up [VFIO](https://docs.kernel.org/driver-api/vfio.html) GPU Passthrough [^3]. I pass that GPU directly into a Windows VM and use [Looking Glass](https://looking-glass.io/) to stream the video output back to my PC screen with negligible latency.
+Then, for the _pièce de résistance_, I set up [VFIO](https://docs.kernel.org/driver-api/vfio.html) GPU Passthrough[^3]. I pass that GPU directly into a Windows VM and use [Looking Glass](https://looking-glass.io/) to stream the video output back to my PC screen with negligible latency.
 
 I've also declaratively configured [**Minecraft Servers**](https://github.com/Infinidoge/nix-minecraft) _(cuz that 2 week period happens every other month for me, don't judge)_.
 
@@ -95,7 +96,7 @@ If I buy a new computer today, I don't spend a week installing drivers and recov
 
 I clone my repository. I run one single command.
 
-~~And I doomscroll~~. Soon as I return [^4], I spin up an AAA Windows game, displayed on a tiling Linux WM (heck, even choose between [Hyprland](https://hypr.land/) and [Niri](https://github.com/YaLTeR/niri)), on a system that deletes and rebuilds itself on every boot.
+~~And I doomscroll~~. Soon as I return[^4], I spin up an AAA Windows game, displayed on a tiling Linux WM (heck, even choose between [Hyprland](https://hypr.land/) and [Niri](https://github.com/YaLTeR/niri)), on a system that deletes and rebuilds itself on every boot.
 
 God, I love NixOS, and I hate it cuz now I can't go back to anything else.
 
@@ -174,6 +175,6 @@ _Thanks a lot! ;)_
 
 [^2]: [Meaning](http://gateway-drug.urbanup.com/2175521) ig
 
-[^3]: [Arch Wiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF) _my love_
-
 [^4]: T&C Apply ;)
+
+[^3]: [Arch Wiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF) _my love_

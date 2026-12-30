@@ -4,6 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script defer src="{{ get_url(path='js/load.js') }}"></script>
     {%- block title -%}
       <title>{{ config.title }}</title>
     {%- endblock title -%}
@@ -13,9 +14,6 @@
     {%- block css -%}
       {{ <head.styling config /> }}
     {%- endblock css -%}
-    {%- block font -%}
-      {{ <head.font config /> }}
-    {%- endblock font -%}
     {%- block rss -%}
     {%- endblock rss -%}
     {%- block favicon -%}
@@ -33,14 +31,17 @@
         .header .menu-mobile {
           display: none !important;
         }
-        .header .menu-desktop,
-        .header .menu-inner-desktop {
+        .header .menu-desktop {
           display: flex;
         }
       </style>
     </noscript>
   </head>
-  <body class="">
+  <body>
+    <div class="page-loading"
+         role="progressbar"
+         aria-label="Loading page"
+         hidden></div>
     <a class="skip-link" href="#main-content">Skip to content</a>
     {%- if config.extra.full_width -%}
       {%- set container = "container full" -%}

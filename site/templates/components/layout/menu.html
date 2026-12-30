@@ -10,7 +10,7 @@
       {%- set menu_more = "" -%}
     {%- endif -%}
     <nav class="menu-desktop" aria-label="Main navigation">
-      <ul class="menu-inner menu-inner-desktop">
+      <ul class="menu-inner">
         {{ <menu.items menu={menu_items[:show_len]} current_url /> }}
         {%- if main_len > show_len -%}
           <li class="menu-inner-list">
@@ -28,7 +28,7 @@
     <nav class="menu-mobile hidden"
          id="mobile-menu"
          aria-label="Main navigation">
-      <ul class="menu-inner menu-inner-mobile">
+      <ul class="menu-inner">
         {{ <menu.items menu={menu_items} current_url /> }}
       </ul>
     </nav>
