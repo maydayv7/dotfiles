@@ -1,107 +1,38 @@
 ## Builder Functions ##
 lib: let
-  inherit
-    (builtins)
-    concatStringsSep
-    filter
-    hasAttr
-    listToAttrs
-    readFile
-    ;
-
-  inherit
-    (lib)
-    flatten
-    hasPrefix
-    mapAttrsToList
-    nameValuePair
-    replaceStrings
-    splitString
-    ;
+  mimeTypes = import ./_mime.nix;
+  base16 = builtins.genList (n: "base0${lib.toHexString n}") 16;
 in {
-  # Mime Types Handler
-  mime = option:
-    listToAttrs (
-      flatten (
-        mapAttrsToList (
-          name: types:
-            if hasAttr name option
-            then map (type: nameValuePair type option."${name}") types
-            else []
-        ) (import ./_mime.nix)
-      )
-    );
+  # MIME associations
+  mime =
+    lib.concatMapAttrs (group: apps:
+      lib.genAttrs (mimeTypes.${group} or []) (_: apps));
 
-  # Script Builder
-  script = file:
-    concatStringsSep "\n" (
-      (filter (line: line != "" && !(hasPrefix "#!" line))) (splitString "\n" (readFile file))
-    );
-
-  # Theme Substituter
+  # Theme placeholders
   theme = {
-    accent ? "base0D",
+    file,
     colors ? null,
     fonts ? null,
-    file,
+    accent ? "base0D",
   }: let
-    color = [
-      "@accent"
-      "@white"
-      "@base00"
-      "@base01"
-      "@base02"
-      "@base03"
-      "@base04"
-      "@base05"
-      "@base06"
-      "@base07"
-      "@base08"
-      "@base09"
-      "@base0A"
-      "@base0B"
-      "@base0C"
-      "@base0D"
-      "@base0E"
-      "@base0F"
-    ];
-
-    color' = with colors; [
-      colors."${accent}"
-      "FFFFFF"
-      base00
-      base01
-      base02
-      base03
-      base04
-      base05
-      base06
-      base07
-      base08
-      base09
-      base0A
-      base0B
-      base0C
-      base0D
-      base0E
-      base0F
-    ];
-
-    font = [
-      "@font"
-      "@monospace"
-    ];
-
-    font' = with fonts; [
-      sansSerif.name
-      monospace.name
-    ];
+    replacements =
+      lib.optionalAttrs (colors != null) (
+        lib.getAttrs base16 colors
+        // {
+          accent = colors.${accent};
+          white = "FFFFFF";
+        }
+      )
+      // lib.optionalAttrs (fonts != null) {
+        font = fonts.sansSerif.name;
+        monospace = fonts.monospace.name;
+      };
   in
-    if (colors != null && fonts != null)
-    then replaceStrings (color ++ font) (color' ++ font') file
-    else if (colors != null)
-    then replaceStrings color color' file
-    else if (fonts != null)
-    then replaceStrings font font' file
-    else throw "One of 'colors' or 'fonts' must be declared";
+    if replacements == {}
+    then throw "One of 'colors' or 'fonts' must be declared"
+    else
+      builtins.replaceStrings
+      (map (name: "@${name}") (builtins.attrNames replacements))
+      (builtins.attrValues replacements)
+      file;
 }

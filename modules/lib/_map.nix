@@ -1,132 +1,60 @@
 ## Mapping Functions ##
-lib: let
-  inherit
-    (builtins)
-    attrNames
-    attrValues
-    isPath
-    pathExists
-    readDir
-    readFile
-    typeOf
-    ;
-
-  inherit
-    (lib)
-    attrByPath
-    flatten
-    filterAttrs
-    forEach
-    getAttrFromPath
-    hasPrefix
-    hasSuffix
-    id
-    mapAttrs'
-    mapAttrsToList
-    mkIf
-    nameValuePair
-    removeSuffix
-    replaceStrings
-    ;
-
-  # Import Checks
-  checkName = name: _: !(hasPrefix "_" name);
-  checkAttr = name: let
-    type = typeOf (import name);
-  in
-    type == "set" || type == "lambda";
-in rec {
-  array = list: func: forEach list (name: getAttrFromPath [name] func);
-  filter = name: func: attrs:
-    filterAttrs (_: type: type != null) (mapAttrs' func (filterAttrs name attrs));
-
+lib: rec {
   optional = {
-    __functor = self: self.apply id;
+    __functor = self: self.apply lib.id;
     apply = transform: attrs: path: let
-      value = attrByPath path null attrs;
+      value = lib.attrByPath path null attrs;
     in
-      mkIf (value != null) (transform value);
+      lib.mkIf (value != null) (transform value);
   };
 
-  ## Files Map
+  # File discovery
   files = {
     directory,
-    recursive ? false,
-    apply ? id,
     extension,
+    apply ? lib.id,
     check ? (_: true),
-  }:
-    filter checkName (
-      name: type: let
-        path = "${toString directory}/${name}";
-      in
-        if (type == "directory" || type == "symlink") && recursive
-        then
-          nameValuePair name (files {
-            inherit path apply;
-          })
-        else if
-          (type == "directory" || type == "symlink")
-          && (
-            if (extension == ".nix")
-            then pathExists "${path}/default.nix"
-            else true
-          )
-        then nameValuePair name (apply path)
-        else if
-          type
-          == "regular"
-          && (
-            if (extension == ".nix")
-            then name != "default.nix" && name != "flake.nix"
-            else true
-          )
-          && hasSuffix extension name
-          && (check path)
-        then nameValuePair (removeSuffix extension name) (apply path)
-        else nameValuePair "" null
-    ) (readDir directory);
+  }: let
+    isNix = extension == ".nix";
+    path = name: "${toString directory}/${name}";
 
-  # Module Imports
+    include = name: type:
+      !lib.hasPrefix "_" name
+      && (
+        if type == "regular"
+        then
+          lib.hasSuffix extension name
+          && (!isNix || !builtins.elem name ["default.nix" "flake.nix"])
+          && check (path name)
+        else
+          builtins.elem type ["directory" "symlink"]
+          && (!isNix || builtins.pathExists "${path name}/default.nix")
+      );
+
+    entry = name: type: {
+      name =
+        if type == "regular"
+        then lib.removeSuffix extension name
+        else name;
+      value = apply (path name);
+    };
+  in
+    lib.pipe (builtins.readDir directory) [
+      (lib.filterAttrs include)
+      (lib.mapAttrs' entry)
+      (lib.filterAttrs (_: value: value != null))
+    ];
+
+  # Module imports
   modules = {
     __functor = _: directory: apply:
       files {
         inherit directory apply;
         extension = ".nix";
-        check = checkAttr;
+        check = path: builtins.elem (builtins.typeOf (import path)) ["set" "lambda"];
       };
 
-    list = path: attrValues (modules path id);
-    name = path: attrNames (modules path id);
+    list = path: builtins.attrValues (modules path lib.id);
+    name = path: builtins.attrNames (modules path lib.id);
   };
-
-  # Configuration Folder Creation
-  folder = {
-    directory,
-    path,
-    extension ? "",
-    apply,
-    replace ? {
-      placeholders = {};
-      values = {};
-    },
-  }:
-    mapAttrs' (name: value: nameValuePair "${path}/${name}${extension}" (apply value)) (files {
-      inherit directory extension;
-      apply = file: with replace; replaceStrings placeholders values (readFile file);
-    });
-
-  # Package Patches
-  patches = patch:
-    if isPath patch
-    then
-      flatten (
-        mapAttrsToList (
-          name: type:
-            if type == "regular" && (hasSuffix ".diff" name || hasSuffix ".patch" name)
-            then patch + "/${name}"
-            else null
-        ) (readDir patch)
-      )
-    else patch;
 }

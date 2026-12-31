@@ -2,10 +2,10 @@
 {
   config,
   inputs,
+  lib,
   ...
 } @ args: let
   inherit (config.flake.modules) nixos homeManager;
-  inherit (config) util;
 
   nixosModules = [
     "v7"
@@ -80,9 +80,7 @@
     "noctalia"
   ];
 
-  hmImports =
-    util.map.array hmModules homeManager
-    ++ util.map.array mixedModules homeManager;
+  hmImports = lib.attrVals (hmModules ++ mixedModules) homeManager;
 
   disk = import ./_disk/dualboot.nix args;
   asus = import ./_asus {};
@@ -93,15 +91,14 @@ in {
     system = "x86_64-linux";
     module = {
       imports =
-        util.map.array nixosModules nixos
-        ++ util.map.array mixedModules nixos
+        lib.attrVals (nixosModules ++ mixedModules) nixos
         ++ [
           disk.nixos
           (asus.nixos or {})
           (dev.nixos or {})
           #vm.nixos
         ]
-        ++ util.map.array [
+        ++ lib.attrVals [
           "common-cpu-amd-pstate"
           "common-gpu-amd"
           "common-pc-laptop"

@@ -95,20 +95,19 @@ It also builds and deploys my website to [maydayv7.dev](https://maydayv7.dev).
 - Configuration for multiple DEs and Compositors
 - Incorporates PipeWire, Wayland, `run0`, ...!
 - Automatically builds and deploys my [Website](./site)
-- Secrets management using the [`nix-secrets`](https://github.com/unnamed-systems/nix-secrets) module and hybrid age identities
 - Comprehensive User Configuration using the [`home-manager`](https://github.com/nix-community/home-manager) module
+- Secrets management using the [`nix-secrets`](https://github.com/unnamed-systems/nix-secrets) module and hybrid age identities
 - Support for [NixOS on WSL](./modules/hosts/wsl) with shared CLI configuration
 - Ephemeral, opt-in filesystem state using the [`impermanence`](https://github.com/nix-community/impermanence) module and [ZFS](https://zfsonlinux.org/)
 - Declarative disk partitioning and installation using [`disko`](https://github.com/nix-community/disko)
 - Support for Secure Boot using [`lanzaboote`](https://github.com/nix-community/lanzaboote)
-- Multiple development [`shells`](./shells) integrated with [`nix-direnv`](https://github.com/nix-community/nix-direnv)
+- Multiple development [`shells`](./shells) integrated with [`nix-direnv`](https://github.com/nix-community/nix-direnv) and [`direnv-instant`](https://github.com/Mic92/direnv-instant)
 - Automatic `packages` updates using [`update.sh`](./packages/update.sh)
-- Syntax [formatting](./modules/flake/checks.nix) using [`treefmt`](https://github.com/numtide/treefmt)
-- Support for `source` filters with [`nix-filter`](https://github.com/numtide/nix-filter)
 - Support for Base16 color theming using [`stylix`](https://github.com/danth/stylix)
 - Support for declaratively installing [Flatpak](./modules/apps/flatpak.nix) applications using [`nix-flatpak`](https://github.com/gmodena/nix-flatpak)
 - Support for Android Virtualisation using [Waydroid](https://waydro.id/)
 - Support for VFIO PCI Device Passthrough with a declarative, performant Windows VM using [NixVirt](https://github.com/AshleyYakeley/NixVirt) and [Looking Glass](https://looking-glass.io/) (see my [blog post](https://maydayv7.dev/blog/nixos/win11vm))
+- Syntax [formatting](./modules/flake/checks.nix) using [`treefmt`](https://github.com/numtide/treefmt)
 
 ## Programs
 

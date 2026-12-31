@@ -2,17 +2,18 @@
 {
   config,
   inputs,
+  lib,
   ...
 }: let
-  inherit (config) util;
   inherit (config.flake.modules) nixos homeManager;
 
   hmModules =
-    util.map.array [
+    lib.attrVals [
       "secrets"
       "ssh"
       "shell-utils"
       "security"
+      "libvirt"
       "discord"
       "firefox"
       "brave"
@@ -37,7 +38,7 @@ in {
     system = "x86_64-linux";
     module = _: {
       imports =
-        util.map.array
+        lib.attrVals
         [
           "v7"
           "security"
@@ -52,7 +53,7 @@ in {
           "gnome"
         ]
         nixos
-        ++ util.map.array ["dell-inspiron-5509"] inputs.hardware.nixosModules;
+        ++ lib.attrVals ["dell-inspiron-5509"] inputs.hardware.nixosModules;
 
       networking.hostId = builtins.substring 0 8 (builtins.hashString "md5" "vortex");
 

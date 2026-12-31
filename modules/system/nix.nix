@@ -84,7 +84,6 @@ in {
       ];
     };
 
-    ## Package Indexer
     homeManager.nix = {
       lib,
       osConfig ? {},
@@ -92,13 +91,14 @@ in {
     }: let
       enable = osConfig.system.nix.index or false;
     in {
-      imports = [inputs.index.homeModules.nix-index];
-
+      xdg.configFile."nixpkgs/config.nix".source = ../../packages/_config.nix;
       home.persist.directories = [
         ".cache/nix"
         ".cache/manix"
       ];
 
+      # Package indexer
+      imports = [inputs.index.homeModules.nix-index];
       programs = {
         nix-index.enable = lib.mkForce enable;
         nix-index-database.comma.enable = lib.mkForce enable;

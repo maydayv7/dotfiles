@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  self,
   ...
 }: let
   inherit (config) util flake;
@@ -25,6 +26,10 @@ in {
                 {
                   networking.hostName = name;
                   nixpkgs.pkgs = flake.legacyPackages.${system};
+                  system.configurationRevision =
+                    if self ? shortRev
+                    then "${builtins.substring 0 8 self.lastModifiedDate}.${self.shortRev}"
+                    else self.dirtyShortRev or null;
                 }
               ]
               ++ lib.optional defaults flake.modules.nixos.default;

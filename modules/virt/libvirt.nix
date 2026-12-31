@@ -41,6 +41,7 @@ _: {
       home.persist.directories = [
         ".config/libvirt"
         ".local/share/libvirt"
+        ".local/share/images"
       ];
     };
   };

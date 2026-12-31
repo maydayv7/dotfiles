@@ -66,8 +66,6 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 | `office`            | Both         | Shared Office environment          |
 | `wine`              | Both         | Wine Windows compatibility         |
 | `git` ◇             | Both         | `git` version control              |
-| `git-hosting` ◇     | NixOS        | Gitea code hosting                 |
-| `git-runner` ◇      | NixOS        | GitHub/GitLab CI runner            |
 | `antigravity-cli` ◇ | Home Manager | Google Antigravity CLI             |
 | `antigravity`       | Home Manager | Antigravity CLI + Agents Hub       |
 | `codex-cli` ◇       | Home Manager | OpenAI Codex CLI                   |
@@ -188,15 +186,6 @@ The following are the custom configuration options exposed by the modules above.
 ### NixOS
 
 - [`apps`](./apps) -
-  - `git` -
-    - `package`: System `git` package - Ex. `pkgs.gitFull`
-    - `hosting` -
-      - `enable`: Enable Gitea Code Hosting - `true / false`
-      - `domain`: Website Domain Name - Ex. `maydayv7.dev`
-      - `secret`: Path to Cloudflare auth credentials
-    - `runner` -
-      - `support`: Enable Support for `git` Runners - `null / "github" / "gitlab"`
-      - `secret`: Path to Secret for `git` Runner
   - `wine` - Package to use for `wine` - Ex. `pkgs.wineWow64Packages.stagingFull`
 
 - [`games`](./games) -

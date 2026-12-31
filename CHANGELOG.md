@@ -2,6 +2,9 @@
 
 ### December
 
+- Refactor utility functions
+- Drop unused Git hosting and runner modules
+- Track system configuration revisions
 - Use [`direnv-instant`](https://github.com/Mic92/direnv-instant) with `nix-direnv`
 - Update Minecraft `fabric` server to 26.4.1
 - Remove `recovery` specialisation

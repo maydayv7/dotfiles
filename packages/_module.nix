@@ -5,8 +5,7 @@
   lib,
   ...
 }: let
-  umap = import ../modules/lib/_map.nix lib;
-  inherit (builtins) any attrValues isPath;
+  find = (import ../modules/lib/_map.nix lib).modules;
 in {
   perSystem = {
     self',
@@ -26,7 +25,7 @@ in {
           config = nixpkgsConfig;
 
           overlays =
-            (attrValues config.flake.overlays or {})
+            (builtins.attrValues config.flake.overlays or {})
             ++ [
               (_: _: {
                 custom = config.flake.packages."${system}" or {};
@@ -53,41 +52,38 @@ in {
     }
     // (
       let
-        call = rec {
-          __functor = _: name: pkg name {};
-          pkg = name: args: pkgs.callPackage name ({inherit lib pkgs;} // {inherit (config) util;} // args);
-          script = name:
-            pkg name {
-              inherit inputs;
-              inherit (config.flake) files;
-            };
-        };
+        inherit (config) util;
+        call = args: file: pkgs.callPackage file ({inherit lib pkgs util;} // args);
+        scripts = find ../scripts (call {
+          inherit inputs;
+          inherit (config.flake) files;
+        });
       in {
         packages =
-          umap.modules ../packages call // umap.modules ../scripts call.script // inputs'.proprietary.packages;
+          find ./. (call {})
+          // scripts // inputs'.proprietary.packages;
+
         apps =
-          umap.modules ../scripts (
-            name: let
-              drv = call.script name;
-            in {
-              type = "app";
-              program = lib.getExe drv;
-              meta = drv.meta or {};
-            }
-          )
-          // {
-            default = self'.apps.os;
-          };
+          builtins.mapAttrs (_: drv: {
+            type = "app";
+            program = lib.getExe drv;
+            meta = drv.meta or {};
+          })
+          scripts
+          // {default = self'.apps.os;};
       }
     );
 
   flake = {
     patchedPkgs = system: let
       src = inputs.nixpkgs;
-      patches = umap.patches ./patches;
+      patchFiles = lib.filterAttrs (
+        name: type: type == "regular" && (lib.hasSuffix ".diff" name || lib.hasSuffix ".patch" name)
+      ) (builtins.readDir ./patches);
+      patches = map (name: ./patches + "/${name}") (builtins.attrNames patchFiles);
       pkgs' = import src {inherit system;};
     in
-      if !(any isPath patches)
+      if patches == []
       then src
       else
         pkgs'.applyPatches {
@@ -95,6 +91,6 @@ in {
           name = "nixpkgs-patched-${src.shortRev}";
         };
 
-    overlays = umap.modules ./overlays import;
+    overlays = find ./overlays import;
   };
 }

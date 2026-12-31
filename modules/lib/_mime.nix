@@ -161,7 +161,6 @@
     "image/tiff"
     "image/vnd-ms.dds"
     "image/vnd.microsoft.icon"
-    "image/vnd.microsoft.icon"
     "image/vnd.radiance"
     "image/webp"
     "image/x-dds"
@@ -171,7 +170,7 @@
     "image/x-portable-bitmap"
     "image/x-portable-graymap"
     "image/x-portable-pixmap"
-    "image/x-qoi;image/svg+xml"
+    "image/x-qoi"
     "image/x-tga"
   ];
 

@@ -1,26 +1,22 @@
 ### Custom Library Functions
 
-This directory contains custom-made utility functions (exposed as the `util` [`flake-parts`](https://flake.parts/) option), created in order to simplify the configuration and conveniently define and support multiple use-cases.
-The following is a summary of all the present functions:
+[This](./default.nix) module exposes these helpers through the read-only `config.util` option in [flake-parts](https://flake.parts/).
 
-[`util`](./default.nix) -
+#### [`util.map`](./_map.nix)
 
-- [`build`](./_build.nix): Configuration building functions for efficient system management and declaration -
-  - `mime`: Builds and sets `mimetype` values for specified application
-  - `script`: Builds script from specified file by removing `shebangs` and exporting as a _string_
-  - `theme`: Builds specified file by replacing placeholders with provided theming elements
+- `optional attrs path` defines a module option only when the value at `path` exists and is non-null. Use `optional.apply transform attrs path` to transform that value first.
+- `files { directory, extension, ... }` maps matching files by name without the extension. It skips names starting with `_` and includes directories and symlinks without descending into them. Use `check` to filter regular files by path and `apply` to transform each selected path.
+- `modules directory apply` discovers Nix modules and applies a function to their paths. It skips `default.nix` and `flake.nix` at the top level and includes directories with a `default.nix`.
+  - `modules.list directory` returns the module paths for imports.
+  - `modules.name directory` returns the module names.
 
-- [`map`](./_map.nix): Mapping functions primarily aimed at shortening code complexity -
-  - `array`: Maps required parameter to all elements present in `list`
-  - `filter`: Filters out unneeded `attrs` and maps required ones to specified function
-  - `optional`: Defines a module option from a source attribute path when its value is present and non-null, leaves it untouched otherwise
-    - `apply`: Transforms value before defining the option
-  - `files`: Maps all files with a particular extension adhering to a particular condition stored in a directory as an `attrset` acted upon by specified function. Enable `recursive` in order to recursively search inside directories
-  - `folder`: Maps all files with a particular extension stored in a directory to a given path as an `attrset` acted upon by specified function. Use `replace` in order to modify placeholder text
-  - `modules`: Maps all configuration modules stored in a directory as an `attrset` acted upon by specified function
-    - `list`: Maps all configuration files stored in a directory into a list for easy import
-    - `name`: Same as `list`, but maps file names instead of paths
-  - `patches`: Maps all file patches stored in a directory, if available
+#### [`util.build`](./_build.nix)
 
-- [`types`](./_types.nix): Custom module option types -
-  - `configuration`: A `submodule` describing a buildable configuration, used to declare `configurations.nixos` and `configurations.homeManager`
+- `mime` expands [MIME groups](./_mime.nix) into application associations for `xdg.mimeApps`.
+- `theme` replaces placeholders in the text passed as `file`. Supply `colors`, `fonts`, or both. Placeholders for an omitted group stay unchanged.
+  - `colors` supplies `@base00` through `@base0F`, `@white` (`FFFFFF`), and `@accent` (defaults to `base0D`). Add `#` in the template where needed.
+  - `fonts` supplies `@font` from `sansSerif.name` and `@monospace` from `monospace.name`.
+
+#### [`util.types`](./_types.nix)
+
+- `configuration` defines the shared `module`, `system`, and `defaults` options for `configurations.nixos` and `configurations.homeManager`.

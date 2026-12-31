@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   ...
 }: let
   inherit (config) util;
@@ -40,15 +41,8 @@ in {
     # Fastfetch
     fetch = builtins.readFile ./fastfetch.jsonc;
 
-    # 'git' Version Control
+    # Git Version Control
     git.hooks = ./git/hooks;
-
-    # Gitea Code Hosting
-    gitea = util.map.files {
-      directory = ./gitea;
-      apply = builtins.readFile;
-      extension = ".css";
-    };
 
     # GNOME Desktop
     gnome = util.map.files {
@@ -96,8 +90,13 @@ in {
     # Bash Scripts
     scripts = util.map.files {
       directory = ../scripts;
-      apply = util.build.script;
       extension = ".sh";
+      apply = file:
+        lib.pipe (builtins.readFile file) [
+          (lib.splitString "\n")
+          (builtins.filter (line: line != "" && !lib.hasPrefix "#!" line))
+          (lib.concatStringsSep "\n")
+        ];
     };
 
     # Document Templates
@@ -106,7 +105,7 @@ in {
     # Visual Studio Code Editor
     vscode = util.map.files {
       directory = ./vscode;
-      apply = file: builtins.fromJSON (builtins.readFile file);
+      apply = lib.importJSON;
       extension = ".json";
     };
 
@@ -119,7 +118,7 @@ in {
     # Zed Editor
     zed = util.map.files {
       directory = ./zed;
-      apply = file: builtins.fromJSON (builtins.readFile file);
+      apply = lib.importJSON;
       extension = ".json";
     };
 

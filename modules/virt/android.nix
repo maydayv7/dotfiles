@@ -31,6 +31,10 @@ _: {
           mode = "774";
         }
       ];
+
+      home-manager.sharedModules = [
+        {home.persist.directories = [".local/share/waydroid"];}
+      ];
     };
   };
 }

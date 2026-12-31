@@ -6,7 +6,33 @@ error() {
 
 ## Pre-Commit Checks ##
 
+# Check SSH signing key
+if [[ $(git config --bool commit.gpgSign) == true && $(git config gpg.format) == ssh ]]; then
+  agent_keys=$(ssh-add -l 2>/dev/null) || error "No SSH keys available"
+  signing_key=$(git config --path user.signingKey)
+  if [[ -n $signing_key ]]; then
+    case "$signing_key" in
+    key::* | ssh-*) key_info=$(ssh-keygen -lf - <<<"${signing_key#key::}") ;;
+    *) key_info=$(ssh-keygen -lf "$signing_key") ;;
+    esac
+    read -r _ fingerprint _ <<<"$key_info"
+    [[ -n $fingerprint ]] || error "Cannot read the signing key"
+    cut -d ' ' -f2 <<<"$agent_keys" | grep -Fxq -- "$fingerprint" ||
+      error "Signing key is not loaded"
+  elif ! git config --get gpg.ssh.defaultKeyCommand >/dev/null; then
+    error "Set user.signingKey or gpg.ssh.defaultKeyCommand for commit signing"
+  fi
+fi
+
 # Nix Syntax
 if [ "$(find . -name 'flake.nix' 2>/dev/null | wc -l)" != 0 ]; then
-  nix flake check || error "Invalid Nix Flakes Configuration"
+  [[ -t 2 ]] && set -m
+  (
+    trap 'exit 130' INT
+    [[ -t 2 ]] && echo "Checking Nix Flake... (Ctrl+C to skip)" >&2
+    nix flake check
+  ) || {
+    [[ $? == 130 ]] || error "Invalid Nix Flakes Configuration"
+    echo "Check interrupted, continuing commit" >&2
+  }
 fi

@@ -2,13 +2,13 @@
 {
   config,
   inputs,
+  lib,
   ...
 }: let
   inherit (config.flake.modules) nixos homeManager;
-  inherit (config) util;
 
   sharedHmModules =
-    util.map.array [
+    lib.attrVals [
       "firefox"
       "office"
       "libreoffice"
@@ -22,7 +22,7 @@ in {
     system = "x86_64-linux";
     module = _: {
       imports =
-        util.map.array [
+        lib.attrVals [
           "navya"
           "security"
           "laptop"
@@ -31,7 +31,7 @@ in {
           "gnome"
         ]
         nixos
-        ++ util.map.array [
+        ++ lib.attrVals [
           "common-pc"
           "common-pc-laptop"
           "common-cpu-intel"

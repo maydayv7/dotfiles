@@ -1,36 +1,33 @@
-## 'git' Configuration ##
+## Git Configuration ##
 {config, ...}: let
   inherit (config.flake) files;
+  inherit (config.util.map) optional;
 in {
   flake.modules = {
     nixos.git = {
-      config,
       lib,
       pkgs,
       ...
     }: {
-      options.apps.git.package = lib.mkOption {
-        description = "System 'git' package";
-        type = lib.types.package;
-        default = pkgs.gitFull;
+      programs.git = {
+        enable = true;
+        package = lib.mkDefault pkgs.gitFull;
       };
 
-      config = {
-        # Utilities
-        environment.systemPackages = with pkgs; [
-          config.apps.git.package
-          git-crypt
-          git-lfs
-          gh
-          tig
-          treefmt
-        ];
-      };
+      # Utilities
+      environment.systemPackages = with pkgs; [
+        git-crypt
+        git-lfs
+        gh
+        tig
+        treefmt
+      ];
     };
 
     homeManager.git = {
       config,
       lib,
+      osConfig ? {},
       ...
     }: {
       assertions = [
@@ -100,9 +97,10 @@ in {
           };
         };
 
-        ## 'git' Settings
+        ## Git Settings
         git = {
           enable = true;
+          package = optional.apply lib.mkDefault osConfig ["programs" "git" "package"];
           lfs.enable = true;
 
           # Globally Ignored Files

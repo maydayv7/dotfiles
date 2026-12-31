@@ -2,9 +2,9 @@
 {
   config,
   inputs,
+  lib,
   ...
 } @ args: let
-  inherit (config) util;
   inherit (config.flake) modules;
 
   windows = import ./_windows.nix {};
@@ -12,7 +12,7 @@
   vscode = import ./_vscode.nix args;
 
   hmModules =
-    util.map.array [
+    lib.attrVals [
       "v7-cli"
       "secrets"
       "ssh"
@@ -35,7 +35,7 @@ in {
           windows.nixos
           fetch.nixos
         ]
-        ++ util.map.array [
+        ++ lib.attrVals [
           "base-cli"
           "doc"
           "ld"
@@ -55,7 +55,7 @@ in {
       i18n.defaultLocale = "en_IN";
 
       system.nix.index = true;
-      apps.git.package = pkgs.git;
+      programs.git.package = pkgs.git;
 
       wsl.defaultUser = "v7";
       security.run0.wheelNeedsPassword = false;

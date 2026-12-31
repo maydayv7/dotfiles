@@ -1,16 +1,10 @@
 {
   lib,
-  inputs,
   pkgs,
   files,
   ...
-}:
-with files; let
-  inherit (inputs) self;
-
-  list = attrs: builtins.foldl' (x: y: x + y + " ") "" (builtins.attrNames attrs);
-  devShells = list self.devShells."${pkgs.stdenv.system}";
-  nixosConfigurations = list self.nixosConfigurations;
+}: let
+  inherit (files) path repl scripts;
 
   # Usage Description
   usage = {
@@ -109,6 +103,15 @@ in
         ${scripts.commands}
 
         installed() { nix-store -q -R /run/current-system | sed -n -e 's/\/nix\/store\/[0-9a-z]\{32\}-//p' | sort | uniq; }
+
+        check_flake_name() {
+          local output=$1 kind=$2 name=$3 names
+          names=$(nix eval --raw "${path.system}#$output" \
+            --apply 'attrs: builtins.concatStringsSep "\n" (builtins.attrNames attrs)') || exit $?
+          if [[ "$name" == *$'\n'* ]] || ! grep -Fxq -- "$name" <<<"$names"; then
+            error "Unknown $kind '$name'" "# Available ''${kind}s #\n$names"
+          fi
+        }
 
         missing() {
           if nix search nixpkgs#"$1" &>/dev/null; then
@@ -232,7 +235,7 @@ in
           ;;
         "iso")
           [[ -n "$2" ]] || error "Expected a device name"
-          [[ " ${nixosConfigurations}" == *" $2 "* ]] || error "Unknown device '$2'" "# Available devices #\n ${nixosConfigurations}"
+          check_flake_name nixosConfigurations device "$2"
           case $3 in
           "") ;;
           "--burn") [[ -n "$4" ]] || error "Expected 'path' to USB" ;;
@@ -298,7 +301,7 @@ in
           [[ -n "$2" ]] || error "Expected a command"
           if [[ "$2" == *#* ]]; then
             nix run "$2" --impure -- "''${@:3}"
-          elif [[ "$2" == *[:/]* || " ${list inputs}" == *" $2 "* ]]; then
+          elif [[ "$2" == *[:/]* || -e /etc/nix/inputs/"$2" ]]; then
             nix run "$2''${3:+#$3}" --impure -- "''${@:4}"
           else
             nix run ${path.system}#"$2" --impure -- "''${@:3}"
@@ -431,16 +434,10 @@ in
           fi
           ;;
         "shell")
-          case $2 in
-          "") nix develop ${path.system} --command "$SHELL" ;;
-          *)
-            if grep -wq "$2" <<<"${devShells}" &>/dev/null; then
-              nix develop ${path.system}#"$2" --command "$SHELL"
-            else
-              error "Unknown Shell '$2'" "# Available Shells #\n  ${devShells}"
-            fi
-            ;;
-          esac
+          if [[ -n "$2" ]]; then
+            check_flake_name devShells.${pkgs.stdenv.hostPlatform.system} shell "$2"
+          fi
+          nix develop "${path.system}''${2:+#$2}" --command "$SHELL"
           ;;
         "update")
           case $2 in

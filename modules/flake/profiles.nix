@@ -1,13 +1,13 @@
 {
   config,
   inputs,
+  lib,
   ...
 }: let
-  inherit (config) util;
   inherit (config.flake.modules) nixos homeManager;
 in {
   flake.modules.nixos.default.imports =
-    util.map.array [
+    lib.attrVals [
       "base"
       "boot"
       "filesystem"
@@ -25,7 +25,7 @@ in {
 
   flake.modules.homeManager = {
     default.imports =
-      util.map.array [
+      lib.attrVals [
         "base"
         "filesystem"
         "user"
@@ -39,7 +39,7 @@ in {
     standalone.imports = [homeManager.default inputs.stylix.homeModules.stylix];
 
     cli.imports =
-      util.map.array [
+      lib.attrVals [
         "base"
         "filesystem"
         "user-cli"
