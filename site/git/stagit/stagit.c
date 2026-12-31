@@ -826,10 +826,15 @@ size_t writelog(FILE *fp, const git_oid *oid) {
   size_t remcommits = 0;
   int r;
 
-  git_revwalk_new(&w, repo);
-  git_revwalk_push(w, oid);
+  if (git_revwalk_new(&w, repo) < 0 || git_revwalk_push(w, oid) < 0)
+    errx(1, "%s: cannot start commit walk at HEAD", repodir);
 
-  while (!git_revwalk_next(&id, w)) {
+  for (;;) {
+    r = git_revwalk_next(&id, w);
+    if (r == GIT_ITEROVER)
+      break;
+    if (r < 0)
+      errx(1, "%s: cannot read commit history", repodir);
     relpath = "";
 
     if (cachefile && !memcmp(&id, &lastoid, sizeof(id)))
@@ -850,10 +855,10 @@ size_t writelog(FILE *fp, const git_oid *oid) {
     }
 
     if (!(ci = commitinfo_getbyoid(&id)))
-      break;
+      errx(1, "%s: cannot read commit %s", repodir, oidstr);
     /* diffstat: for stagit HTML required for the log.html line */
     if (commitinfo_getstats(ci) == -1)
-      goto err;
+      errx(1, "%s: cannot generate diffstat for %s", repodir, oidstr);
 
     if (nlogcommits != 0) {
       writelogline(fp, ci);
@@ -876,7 +881,6 @@ size_t writelog(FILE *fp, const git_oid *oid) {
       checkfileerror(fpfile, path, 'w');
       fclose(fpfile);
     }
-  err:
     commitinfo_free(ci);
   }
   git_revwalk_free(w);
@@ -1149,6 +1153,8 @@ int writefilestree(FILE *fp, git_tree *tree, const char *path) {
       git_oid_tostr(oid, sizeof(oid), git_tree_entry_id(entry));
       xmlencode(fp, oid, strlen(oid));
       fputs("</td><td class=\"num\" align=\"right\"></td></tr>\n", fp);
+    } else {
+      return -1;
     }
   }
 
@@ -1243,13 +1249,13 @@ void usage(char *argv0) {
 
 int main(int argc, char *argv[]) {
   git_object *obj = NULL;
-  const git_oid *head = NULL;
+  git_oid head;
   mode_t mask;
   FILE *fp, *fpread;
   char path[PATH_MAX], repodirabs[PATH_MAX + 1], *p;
   char tmppath[64] = "cache.XXXXXXXXXXXX", buf[BUFSIZ];
   size_t n;
-  int i, fd;
+  int i, fd, hashead;
   size_t remcommits = 0;
 
   for (i = 1; i < argc; i++) {
@@ -1319,10 +1325,10 @@ int main(int argc, char *argv[]) {
     return 1;
   }
 
-  /* find HEAD */
-  if (!git_revparse_single(&obj, repo, "HEAD"))
-    head = git_object_id(obj);
-  git_object_free(obj);
+  /* keep copy of HEAD for log, cache and file tree */
+  hashead = !git_reference_name_to_id(&head, repo, "HEAD");
+  if (!hashead && git_repository_head_unborn(repo) != 1)
+    errx(1, "%s: cannot resolve HEAD", repodir);
 
   /* use directory name as name */
   if ((name = strrchr(repodirabs, '/')))
@@ -1399,7 +1405,7 @@ int main(int argc, char *argv[]) {
       "<td class=\"num\" align=\"right\"><b>-</b></td></tr>\n</thead><tbody>\n",
       fp);
 
-  if (cachefile && head) {
+  if (cachefile && hashead) {
     /* read from cache file (does not need to exist) */
     if ((rcachefp = fopen(cachefile, "r"))) {
       if (!fgets(lastoidstr, sizeof(lastoidstr), rcachefp))
@@ -1414,10 +1420,10 @@ int main(int argc, char *argv[]) {
     if (!(wcachefp = fdopen(fd, "w")))
       err(1, "fdopen: '%s'", tmppath);
     /* write last commit id (HEAD) */
-    git_oid_tostr(buf, sizeof(buf), head);
+    git_oid_tostr(buf, sizeof(buf), &head);
     fprintf(wcachefp, "%s\n", buf);
 
-    remcommits = writelog(fp, head);
+    remcommits = writelog(fp, &head);
 
     if (rcachefp) {
       /* append previous log to log.html and the new cache */
@@ -1433,9 +1439,8 @@ int main(int argc, char *argv[]) {
     }
     checkfileerror(wcachefp, tmppath, 'w');
     fclose(wcachefp);
-  } else {
-    if (head)
-      remcommits = writelog(fp, head);
+  } else if (hashead) {
+    remcommits = writelog(fp, &head);
   }
 
   fputs("</tbody></table>", fp);
@@ -1455,8 +1460,8 @@ int main(int argc, char *argv[]) {
   /* files for HEAD */
   fp = efopen("files.html", "w");
   writeheader(fp, "Files");
-  if (head)
-    writefiles(fp, head);
+  if (hashead && writefiles(fp, &head) < 0)
+    errx(1, "%s: cannot generate file tree for HEAD", repodir);
   writefooter(fp);
   checkfileerror(fp, "files.html", 'w');
   fclose(fp);
@@ -1482,7 +1487,7 @@ int main(int argc, char *argv[]) {
   fclose(fp);
 
   /* rename new cache file on success */
-  if (cachefile && head) {
+  if (cachefile && hashead) {
     if (rename(tmppath, cachefile))
       err(1, "rename: '%s' to '%s'", tmppath, cachefile);
     umask((mask = umask(0)));

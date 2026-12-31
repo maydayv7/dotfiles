@@ -29,6 +29,7 @@ body {
   max-width: $tablet-max-width;
   min-height: 100vh;
   padding: var(--gutter);
+  padding-bottom: calc(var(--gutter) + env(safe-area-inset-bottom));
 
   &.center {
     margin-inline: auto;
@@ -221,10 +222,7 @@ select {
   .header-logo a,
   .socials-bar a,
   .webring a {
-    transition:
-      transform 160ms ease-out,
-      background-color 150ms ease,
-      color 150ms ease;
+    transition: $control-transition;
 
     @media (hover: hover) {
       &:hover {

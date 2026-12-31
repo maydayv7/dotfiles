@@ -34,6 +34,7 @@ in {
                 "root"
                 "@wheel"
               ];
+              trusted-users = ["@wheel"];
             };
 
             # Garbage Collection

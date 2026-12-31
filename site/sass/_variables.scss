@@ -11,3 +11,8 @@ $text-title: 1.5rem;
 
 $control-size: 2.5rem;
 $control-compact: 2rem;
+$control-touch: 2.75rem;
+$control-transition:
+  transform 160ms ease-out,
+  background-color 150ms ease,
+  color 150ms ease;

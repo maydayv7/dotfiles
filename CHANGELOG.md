@@ -2,7 +2,12 @@
 
 ### December
 
+- Use [`direnv-instant`](https://github.com/Mic92/direnv-instant) with `nix-direnv`
+- Update Minecraft `fabric` server to 26.4.1
+- Remove `recovery` specialisation
 - Use [`nix-secrets`](https://github.com/unnamed-systems/nix-secrets) instead of `sops-nix`
+  - Migrate to PQC `age` and SSH keys
+  - Drop GPG entirely
 - Use Umbriel (Noctalia Desktop)
 - Drop Hyprland and Niri
 - Centralize Nix binary caches

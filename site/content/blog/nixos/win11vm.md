@@ -49,27 +49,31 @@ The core idea is to bind the GPU to the `vfio-pci` stub driver **at boot, before
 **Case A - the host renders on a _different_ GPU** (Eg. your desktop runs on the iGPU). Just bind the dGPU permanently:
 
 ```nix,name=configuration.nix
-boot.initrd.kernelModules = [ "vfio" "vfio_pci" "vfio_iommu_type1" ];
-boot.kernelParams = [
-  "amd_iommu=on" "iommu=pt"
-  "vfio-pci.ids=10de:28e0,10de:22be" # your GPU + its audio function
-];
+{
+  boot.initrd.kernelModules = [ "vfio" "vfio_pci" "vfio_iommu_type1" ];
+  boot.kernelParams = [
+    "amd_iommu=on" "iommu=pt"
+    "vfio-pci.ids=10de:28e0,10de:22be" # your GPU + its audio function
+  ];
+}
 ```
 
 **Case B - the host renders on the _same_ GPU you want to pass** (Eg. NVIDIA PRIME Sync, where the desktop holds `nvidia_drm`). A NixOS [specialisation](https://wiki.nixos.org/wiki/Specialisation) can be used: your default boot keeps the GPU for the desktop, and a different boot entry binds it to `vfio-pci` instead:
 
 ```nix,name=configuration.nix
-specialisation.vfio.configuration = {
-  boot = {
-    blacklistedKernelModules = [   # don't load host driver
-      "nvidia"
-      "nvidia_drm"
-      "nvidia_modeset"
-      "nvidia_uvm"
-   ];
-    ...   # rest is same as above
+{
+  specialisation.vfio.configuration = {
+    boot = {
+      blacklistedKernelModules = [   # don't load host driver
+        "nvidia"
+        "nvidia_drm"
+        "nvidia_modeset"
+        "nvidia_uvm"
+     ];
+      ...   # rest is same as above
+    };
   };
-};
+}
 ```
 
 You reboot, pick the `vfio` entry, and reboot back to normal afterwards.
@@ -139,35 +143,39 @@ A passed-through GPU usually has no monitor attached, so [Looking Glass](https:/
 The transport is the `kvmfr` kernel module, which exposes `/dev/kvmfr0`:
 
 ```nix,name=configuration.nix
-boot = {
-  extraModulePackages = [ config.boot.kernelPackages.kvmfr ];
-  kernelModules = [ "kvmfr" ];
-  extraModprobeConfig = "options kvmfr static_size_mb=64";
-};
+{
+  boot = {
+    extraModulePackages = [ config.boot.kernelPackages.kvmfr ];
+    kernelModules = [ "kvmfr" ];
+    extraModprobeConfig = "options kvmfr static_size_mb=64";
+  };
 
-# Add your user to the 'kvm' group to open the device
-services.udev.extraRules = ''
-  SUBSYSTEM=="kvmfr", KERNEL=="kvmfr0", MODE="0660", GROUP="kvm", TAG+="systemd"
-'';
+  # Add your user to the 'kvm' group to open the device
+  services.udev.extraRules = ''
+    SUBSYSTEM=="kvmfr", KERNEL=="kvmfr0", MODE="0660", GROUP="kvm", TAG+="systemd"
+  '';
 
-environment.systemPackages = [ pkgs.looking-glass-client ];
+  environment.systemPackages = [ pkgs.looking-glass-client ];
+}
 ```
 
 With `runAsRoot = false`, QEMU runs as `qemu-libvirtd`, so it also needs membership in the `kvm` group.
 Because the device is passed through a custom QEMU command line, libvirt also needs explicit device-access settings:
 
 ```nix,name=configuration.nix
-users.users.qemu-libvirtd.extraGroups = [ "kvm" ];
-virtualisation.libvirtd.qemu.verbatimConfig = ''
-  namespaces = []
-  cgroup_device_acl = [
-    "/dev/null", "/dev/full", "/dev/zero",
-    "/dev/random", "/dev/urandom",
-    "/dev/ptmx", "/dev/kvm",
-    "/dev/userfaultfd",
-    "/dev/kvmfr0"
-  ]
-'';
+{
+  users.users.qemu-libvirtd.extraGroups = [ "kvm" ];
+  virtualisation.libvirtd.qemu.verbatimConfig = ''
+    namespaces = []
+    cgroup_device_acl = [
+      "/dev/null", "/dev/full", "/dev/zero",
+      "/dev/random", "/dev/urandom",
+      "/dev/ptmx", "/dev/kvm",
+      "/dev/userfaultfd",
+      "/dev/kvmfr0"
+    ]
+  '';
+}
 ```
 
 Give the VM the matching `ivshmem` device via a `<qemu:commandline>` block that points `mem-path` at `/dev/kvmfr0` (this needs `xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'` on the root `<domain>` tag):
@@ -240,11 +248,13 @@ Pinning chooses which host threads the guest uses - isolating those cores stops 
 If your passthrough lives in a dedicated boot entry, scope the isolation to it so it costs nothing during normal use:
 
 ```nix,name=configuration.nix
-boot.kernelParams = [
-  "isolcpus=2-4,10-12"
-  "nohz_full=2-4,10-12"
-  "rcu_nocbs=2-4,10-12"
-];
+{
+  boot.kernelParams = [
+    "isolcpus=2-4,10-12"
+    "nohz_full=2-4,10-12"
+    "rcu_nocbs=2-4,10-12"
+  ];
+}
 ```
 
 ## Hugepages
@@ -253,7 +263,9 @@ Backing the guest RAM with 1 GiB hugepages reduces TLB misses and the cost of me
 Reserve them at boot - and since they're held exclusively, this is another good thing to scope to the boot entry:
 
 ```nix,name=configuration.nix
-boot.kernelParams = [ "default_hugepagesz=1G" "hugepagesz=1G" "hugepages=16" ]; # 16 GiB
+{
+  boot.kernelParams = [ "default_hugepagesz=1G" "hugepagesz=1G" "hugepages=16" ]; # 16 GiB
+}
 ```
 
 Request them in the domain, and drop the memory balloon (it fights fixed hugepage-backed RAM):
@@ -300,10 +312,12 @@ Run the host CPU governor at `performance` (`powerManagement.cpuFreqGovernor = "
 If you use **impermanence** (an erase-on-boot root), the domain definition is now regenerated from Nix, so you only need to persist the actual state. Two directories matter:
 
 ```nix,name=configuration.nix
-environment.persist.directories = [
-  "/var/lib/libvirt" # NVRAM, swtpm state, networks
-  "/var/lib/systemd" # Host key that decrypts libvirt's secrets
-];
+{
+  environment.persist.directories = [
+    "/var/lib/libvirt" # NVRAM, swtpm state, networks
+    "/var/lib/systemd" # Host key that decrypts libvirt's secrets
+  ];
+}
 ```
 
 Also ensure the disk image itself is persisted.
@@ -341,7 +355,9 @@ The device needs access to guest RAM, so the memory backing must be **shared**:
 Host-side, libvirt spawns the `virtiofsd` daemon - just hand it the package:
 
 ```nix,name=configuration.nix
-virtualisation.libvirtd.qemu.vhostUserPackages = [ pkgs.virtiofsd ];
+{
+  virtualisation.libvirtd.qemu.vhostUserPackages = [ pkgs.virtiofsd ];
+}
 ```
 
 Inside Windows, the `virtio-win-guest-tools` installer ships the **VirtIO-FS** driver and the `VirtioFsSvc` service. You must additionally install [WinFSP](https://winfsp.dev/) - the user-mode filesystem layer it depends on, then start the service so it mounts (set it to Automatic so it survives reboots):
@@ -383,7 +399,7 @@ $ virsh -c qemu:///system shutdown windows --mode=agent   # Clean shutdown
 $ virsh -c qemu:///system destroy  windows                # Force off
 $ virsh -c qemu:///system net-dhcp-leases default         # Guest IP
 
-# Peek at the guest headlessly
+// Peek at the guest headlessly
 $ virsh -c qemu:///system screenshot windows --file /tmp/vm.ppm
 $ nix shell nixpkgs#imagemagick -c magick /tmp/vm.ppm /tmp/vm.png
 ```

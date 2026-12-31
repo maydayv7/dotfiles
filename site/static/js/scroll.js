@@ -11,7 +11,7 @@
       progress.hidden = range <= 0;
       if (range > 0) progress.value = Math.min(1, Math.max(0, -top / range));
     }
-    if (scrollButton) scrollButton.hidden = window.scrollY < viewport / 2;
+    scrollButton?.toggleAttribute("inert", window.scrollY < viewport / 2);
   }
 
   scrollButton?.addEventListener("click", () => window.scrollTo({ top: 0 }));

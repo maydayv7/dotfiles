@@ -29,7 +29,8 @@
         visual_bell_duration = "0.2";
         notify_on_cmd_finish = "unfocused 5.0 notify-bell focus";
 
-        allow_remote_control = "password";
+        allow_remote_control = "socket";
+        listen_on = "unix:$XDG_RUNTIME_DIR/kitty-{kitty_pid}";
         remote_control_password = ''"" get-text'';
 
         background_blur = 1;

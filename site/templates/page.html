@@ -59,5 +59,9 @@
     {% endif %}
     {{ <pagination.related /> }}
   </article>
-  <button class="scroll-back" id="scroll-back" title="Back to top" hidden>↑</button>
+  <button class="scroll-back"
+          id="scroll-back"
+          aria-label="Back to top"
+          title="Back to top"
+          inert>↑</button>
 {%- endblock main -%}

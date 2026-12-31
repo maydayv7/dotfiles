@@ -148,6 +148,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Asynchronous Direnv Hooks
+    direnv-instant = {
+      url = "github:Mic92/direnv-instant";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
+
     # Application Sandboxing
     nixpak = {
       url = "github:nixpak/nixpak";

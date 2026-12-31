@@ -325,14 +325,42 @@ blockquote[class*="markdown-alert-"] {
   }
 }
 
-.scroll-back:not([hidden]) {
-  display: block;
-  min-width: $control-size;
-  margin: 1rem 0 0 auto;
+.scroll-back {
+  --page-edge: #{$tablet-max-width};
+  --button-size: #{$control-size};
 
-  @media (min-width: ($tablet-max-width + 128px)) {
-    position: fixed;
-    right: 1rem;
-    bottom: 1rem;
+  position: fixed;
+  z-index: 1;
+  left: min(
+    calc(var(--page-edge) + 1rem),
+    calc(100% - var(--button-size) - 1rem - env(safe-area-inset-right))
+  );
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  width: var(--button-size);
+  height: var(--button-size);
+  padding: 0;
+  font-size: $text-section;
+  transition:
+    $control-transition,
+    opacity 160ms ease-out,
+    translate 160ms ease-out,
+    visibility 160ms;
+
+  &[inert] {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 0.375rem;
+  }
+
+  .container.center & {
+    --page-edge: calc((100% + #{$tablet-max-width}) / 2);
+  }
+
+  .container.full & {
+    --page-edge: 100%;
+  }
+
+  @media (pointer: coarse) {
+    --button-size: #{$control-touch};
   }
 }

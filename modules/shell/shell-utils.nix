@@ -1,9 +1,15 @@
 ## Shell Utilities ##
-{config, ...}: let
+{
+  config,
+  inputs,
+  ...
+}: let
   inherit (config.flake) files;
 in {
   flake.modules = {
     nixos.shell-utils = {pkgs, ...}: {
+      imports = [inputs.direnv-instant.nixosModules.direnv-instant];
+
       config = {
         environment = {
           # Utilities
@@ -41,11 +47,12 @@ in {
             alias = "f";
           };
 
-          # DirENV Support
+          # Direnv Support
           direnv = {
             enable = true;
             nix-direnv.enable = true;
           };
+          direnv-instant.enable = true;
         };
       };
     };

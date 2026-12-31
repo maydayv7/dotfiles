@@ -24,14 +24,17 @@ in
     src = ./.;
     buildInputs = [pkgs.libgit2];
     nativeBuildInputs = [pkgs.makeWrapper];
+
     makeFlags = [
       "PREFIX=$(out)"
       "STAGIT_CFLAGS=-I${pkgs.libgit2.dev}/include"
       "STAGIT_LDFLAGS=-lgit2"
     ];
+
     postInstall = ''
       sed -i '1c #!${python}/bin/python3' "$out/bin/render"
       wrapProgram "$out/bin/stagit" --prefix PATH : "$out/bin"
     '';
+
     meta.mainProgram = "stagit";
   }

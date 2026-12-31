@@ -24,8 +24,8 @@
     a {
       display: grid;
       place-items: center;
-      min-width: clamp(#{$control-size}, 11vw, 2.75rem);
-      height: 2.75rem;
+      min-width: clamp(#{$control-size}, 11vw, #{$control-touch});
+      height: $control-touch;
       text-decoration: none;
       border-radius: $corner-radius;
       background: none;
@@ -47,10 +47,14 @@
     gap: 0.25rem;
   }
 
-  .theme-container select {
-    min-height: $control-compact;
-    padding: 0.125rem 0.375rem;
-    font-size: inherit;
+  .theme-container {
+    min-height: $control-touch;
+
+    select {
+      min-height: $control-compact;
+      padding: 0.125rem 0.375rem;
+      font-size: inherit;
+    }
   }
 
   &__controls {

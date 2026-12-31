@@ -23,14 +23,16 @@ in {
 
       settings = {
         approval_policy = "on-request";
-        personality = "pragmatic";
+        approvals_reviewer = "user";
         sandbox_mode = "workspace-write";
         sandbox_workspace_write.network_access = true;
         web_search = "live";
 
+        features.tui_workspace = false;
         tui = {
           notifications = true;
           notification_condition = "unfocused";
+          copy_on_select = false;
           status_line = [
             "model-with-reasoning"
             "current-dir"
