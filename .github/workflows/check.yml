@@ -1,12 +1,20 @@
 name: "ci: Check Syntax"
 on:
   workflow_dispatch:
+  pull_request:
   push:
+    branches: [stable]
     paths:
       - "**.lock"
       - "**.nix"
+      - ".github/workflows/**"
+permissions:
+  contents: read
 env:
   NIX_SHOW_STATS: 1
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -14,8 +22,7 @@ jobs:
       - name: Clone Repo
         uses: actions/checkout@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
+          persist-credentials: false
       - name: Install Nix
         uses: cachix/install-nix-action@v32
         with:
@@ -27,8 +34,9 @@ jobs:
           set -euo pipefail
           system="$(nix eval --raw --impure --expr builtins.currentSystem)"
 
-          for host in $(nix eval --raw '.#nixosConfigurations' \
-            --apply 'c: builtins.concatStringsSep " " (builtins.attrNames c)'); do
+          hosts="$(nix eval --raw '.#nixosConfigurations' \
+            --apply 'c: builtins.concatStringsSep " " (builtins.attrNames c)')"
+          for host in ${hosts}; do
             echo "::group::Evaluating configuration '${host}'"
             nix eval --raw --show-trace \
               ".#nixosConfigurations.${host}.config.system.build.toplevel.drvPath" >/dev/null
@@ -42,6 +50,6 @@ jobs:
             echo "::endgroup::"
           done
 
-          echo "::group::Evaluating 'formatter'"
-          nix eval --raw --show-trace ".#formatter.${system}.drvPath" >/dev/null
+          echo "::group::Checking formatting"
+          nix build --no-link -L --show-trace ".#checks.${system}.treefmt"
           echo "::endgroup::"

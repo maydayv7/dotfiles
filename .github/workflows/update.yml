@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 0 1 * *"
+permissions:
+  contents: write
+  pull-requests: write
 env:
   NIX_SHOW_STATS: 1
 jobs:
@@ -12,7 +15,6 @@ jobs:
       - name: Clone Repo
         uses: actions/checkout@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
       - name: Install Nix
         uses: cachix/install-nix-action@v32
@@ -26,8 +28,8 @@ jobs:
         with:
           branch: update_flake
           pr-labels: dependencies
-          pr-title: >
-            chore(flake): Update `inputs`
+          commit-msg: "chore(flake): Update `inputs`"
+          pr-title: "chore(flake): Update `inputs`"
       - name: Update Packages
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
@@ -36,7 +38,7 @@ jobs:
           GIT_COMMITTER_EMAIL: <github-actions[bot]@users.noreply.github.com>
         run: |
           git checkout stable
-          cd packages && ./update.sh
+          ./scripts/packages.sh
       - name: Create PR
         uses: peter-evans/create-pull-request@v8
         with:
@@ -46,14 +48,5 @@ jobs:
             chore(packages): Automatic Updates
           labels: dependencies
           body: |
-            Automated package updates using `packages/update.sh`.
-            ### Running GitHub Actions on this PR
-            GitHub Actions will not run workflows on pull requests which are opened by a GitHub Action.
-            To run GitHub Actions workflows on this PR, run:
-            ```sh
-            git branch -D update_packages
-            git fetch origin
-            git checkout update_packages
-            git commit --amend --no-edit
-            git push origin update_packages --force
-            ```
+            Automated package updates using `scripts/packages.sh`.
+            Select **Approve workflows to run** if prompted before merging.

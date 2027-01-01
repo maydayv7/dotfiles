@@ -213,6 +213,8 @@
     "text/xml"
   ];
 
+  torrent = ["application/x-bittorrent"];
+
   video = [
     "application/mxf"
     "application/ogg"

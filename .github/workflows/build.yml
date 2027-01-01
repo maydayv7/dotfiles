@@ -2,18 +2,18 @@ name: "ci: Build `nixosConfigurations`"
 on:
   workflow_dispatch:
   workflow_call:
-  push:
-    tags:
-      - "*"
-    paths:
-      - "**.lock"
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "**.lock"
       - "**.nix"
+permissions:
+  contents: read
 env:
   NIX_SHOW_STATS: 1
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
     if: github.event.pull_request.draft == false
@@ -22,8 +22,7 @@ jobs:
       - name: Clone Repo
         uses: actions/checkout@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
+          persist-credentials: false
       - name: Make Space for Nix
         uses: wimpysworld/nothing-but-nix@v12
         with:
@@ -34,8 +33,11 @@ jobs:
           extra_nix_config: |
             include ${{ github.workspace }}/files/nix.conf
             build-dir = /nix/build
+            min-free = 8G
+            max-free = 16G
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
       - name: Setup Cachix
+        if: github.ref == 'refs/heads/stable'
         uses: cachix/cachix-action@v18
         with:
           name: maydayv7-dotfiles
@@ -52,7 +54,7 @@ jobs:
           for host in ${hosts}; do
             echo "::group::Building '${host}'"
             nix build ".#nixosConfigurations.${host}.config.system.build.toplevel" \
-              -L --show-trace || status=1
+              --no-link -L --show-trace || status=1
             echo "::endgroup::"
           done
           exit "${status}"

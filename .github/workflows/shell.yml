@@ -1,10 +1,17 @@
 name: "ci: Check `devShells`"
 on:
   push:
+    branches: ["**"]
     paths:
       - "shells/**"
+      - "flake.lock"
+permissions:
+  contents: read
 env:
   NIX_SHOW_STATS: 1
+concurrency:
+  group: shell-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   shell:
     runs-on: ubuntu-latest
@@ -12,8 +19,7 @@ jobs:
       - name: Clone Repo
         uses: actions/checkout@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
+          persist-credentials: false
       - name: Install Nix
         uses: cachix/install-nix-action@v32
         with:
@@ -21,6 +27,7 @@ jobs:
             include ${{ github.workspace }}/files/nix.conf
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
       - name: Setup Cachix
+        if: github.ref == 'refs/heads/stable'
         uses: cachix/cachix-action@v18
         with:
           name: maydayv7-dotfiles

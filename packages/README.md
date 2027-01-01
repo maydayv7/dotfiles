@@ -1,6 +1,9 @@
 ### Packages
 
-The `packages` directory contains custom-built packages (can be accessed by `github:maydayv7/dotfiles#packages.${system}`). Packages which have a separate `meta.nix` (or multiple `*meta.nix`) can be automatically updated by running `./update.sh` from the `packages` directory.
+The `packages` directory contains custom-built packages (can be accessed by `github:maydayv7/dotfiles#packages.${system}`).
+
+The [package updater](../scripts/packages.sh) checks each `*meta.nix` file, builds changed packages and commits the updated metadata.
+Run `./scripts/packages.sh` from the repository root or `os update --pkgs`.
 
 The `overlays` directory contains overrides for pre-built packages (See [this](https://wiki.nixos.org/wiki/Overlays) for more information)
 

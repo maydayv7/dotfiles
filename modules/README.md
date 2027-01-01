@@ -59,6 +59,7 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 | `syncthing` ◇  | Both         | Syncthing file sync        |
 | `teams`        | Home Manager | Microsoft Teams client     |
 | `thunderbird`  | Home Manager | Mail Client                |
+| `torrent`      | Home Manager | qBittorrent client         |
 | `youtube`      | Home Manager | YouTube Music & TUI        |
 | `warp`         | NixOS        | Cloudflare WARP VPN        |
 | `whatsapp`     | Home Manager | Karere WhatsApp client     |

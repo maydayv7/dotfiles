@@ -3,9 +3,8 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 0 1 * *"
-  push:
-    tags:
-      - "*"
+permissions:
+  contents: read
 env:
   NIX_SHOW_STATS: 1
 jobs:
@@ -15,8 +14,7 @@ jobs:
       - name: Clone Repo
         uses: actions/checkout@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
+          persist-credentials: false
       - name: Make Space for Nix
         uses: wimpysworld/nothing-but-nix@v12
         with:
@@ -30,11 +28,18 @@ jobs:
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
       - name: Build Default Install Media
         run: nix build .#nixosConfigurations.install.config.system.build.images.iso -L --show-trace
+      - name: Record ISO checksum and commit
+        run: |
+          ln -s result/iso/install.iso install.iso
+          sha256sum install.iso > install.iso.sha256
+          git rev-parse HEAD > commit.txt
       - name: Upload ISO Image
         uses: actions/upload-artifact@v7
-        id: image-upload
         with:
-          name: Image
-          path: result/iso/install.iso
+          name: install-${{ github.sha }}
+          path: |
+            install.iso
+            install.iso.sha256
+            commit.txt
           compression-level: 0
           if-no-files-found: error

@@ -102,7 +102,7 @@ It also builds and deploys my website to [maydayv7.dev](https://maydayv7.dev).
 - Declarative disk partitioning and installation using [`disko`](https://github.com/nix-community/disko)
 - Support for Secure Boot using [`lanzaboote`](https://github.com/nix-community/lanzaboote)
 - Multiple development [`shells`](./shells) integrated with [`nix-direnv`](https://github.com/nix-community/nix-direnv) and [`direnv-instant`](https://github.com/Mic92/direnv-instant)
-- Automatic `packages` updates using [`update.sh`](./packages/update.sh)
+- Automatic `packages` updates using [`packages.sh`](./scripts/packages.sh)
 - Support for Base16 color theming using [`stylix`](https://github.com/danth/stylix)
 - Support for declaratively installing [Flatpak](./modules/apps/flatpak.nix) applications using [`nix-flatpak`](https://github.com/gmodena/nix-flatpak)
 - Support for Android Virtualisation using [Waydroid](https://waydro.id/)

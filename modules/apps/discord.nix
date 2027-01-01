@@ -9,9 +9,10 @@
     stylix.targets.nixcord.enable = false;
     programs.nixcord = {
       enable = true;
-      discord = {
+      useGlobalPkgs = false;
+      discord.electron = {
         enable = true;
-        vencord.enable = true;
+        clientMod = "vencord";
       };
 
       # Theming

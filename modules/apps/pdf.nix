@@ -4,7 +4,7 @@
     home = {
       packages = with pkgs; [
         pdfarranger
-        scantpaper
+        unstable.scantpaper
         simple-scan
         xournalpp
       ];

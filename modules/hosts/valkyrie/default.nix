@@ -54,6 +54,7 @@
     "gearlever"
     "freefilesync"
     "pitivi"
+    "torrent"
     "stream"
     "discord"
     "slack"

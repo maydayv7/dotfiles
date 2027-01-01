@@ -59,7 +59,7 @@
 
     update = ''
       # Usage #
-        --pkgs               - Automatically updates custom packages
+        --pkgs [ 'path' ]    - Automatically updates custom packages
         --commit             - Updates 'inputs' and commits changes
         'repo' [ 'source' ]  - Updates 'repo' input [ To specified 'source' ]
     '';
@@ -80,9 +80,11 @@ in
       name = "os";
       runtimeInputs = with pkgs; [
         coreutils
+        gawk
         gnugrep
         gnused
         git
+        jq
         age
         diffutils
         findutils
@@ -444,7 +446,7 @@ in
           help | --help | -h) echo "${usage.update}" ;;
           "--pkgs")
             echo "Updating Packages..."
-            (cd ${path.system}/packages && bash ${./packages.sh})
+            bash ${./packages.sh} "''${3:-${path.system}}"
             ;;
           "--commit")
             echo "Updating Flake inputs..."

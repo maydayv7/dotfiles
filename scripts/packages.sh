@@ -1,131 +1,137 @@
 #! /usr/bin/env nix
 #! nix shell nixpkgs#bash nixpkgs#coreutils nixpkgs#jq -c bash
+# shellcheck shell=bash
 
 unset NIX_PATH
 set -euo pipefail
 
-COMMIT_PREFIX="chore(packages): Update"
-
 # Script to Automatically Update Packages #
+COMMIT_PREFIX="chore(packages): Update"
+fakeHash="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+
 # Logic
-update() {
-  if [[ "${1:-""}" != "" ]]; then
-    tmpdir="$(mktemp -d)" || exit 1
-    trap 'rm -rf -- "$tmpdir"' EXIT
-    t1="$tmpdir/metadata.json"
-    t2="$tmpdir/build.log"
-    metadata="${1}"
-    pkg="$(dirname "${metadata}")"
-    pkgname="$(basename "${pkg}")"
-
-    if [[ ! -f "${metadata}" ]]; then
-      exit 0
-    fi
-
-    # Extraction
-    # Each *meta.nix file tracks one source
-    nix eval -f "${metadata}" --json >"${t1}" 2>/dev/null
-    rev="$(cat "${t1}" | jq -r .rev)"
-    sha256="$(cat "${t1}" | jq -r .sha256)"
-    repo="$(cat "${t1}" | jq -r .repo)"
-    branch="$(cat "${t1}" | jq -r .branch)"         # Optional
-    release="$(cat "${t1}" | jq -r .release)"       # Optional
-    regex="$(jq -r '.regex // "."' "${t1}")"        # Optional
-    cargoHash="$(cat "${t1}" | jq -r .cargoHash)"   # Optional
-    vendorHash="$(cat "${t1}" | jq -r .vendorHash)" # Optional
-    skip="$(cat "${t1}" | jq -r .skip)"             # Optional
-    upattr="$(cat "${t1}" | jq -r .upattr)"         # Optional
-    if [[ "${upattr}" == "null" ]]; then
-      upattr="${pkgname}"
-    fi
-
-    if [[ "${skip}" == "true" ]]; then
-      echo "Skipping (Pinned to '${rev}')"
-      exit 0
-    fi
-
-    # Latest Revision
-    if [[ "${repo}" != "null" ]]; then
-      if [[ "${release}" == "true" ]]; then
-        newrev="$(git ls-remote --refs --sort="version:refname" --tags "${repo}" | cut -d/ -f3- | grep -E "${regex}" | tail -n1)"
-      else
-        if [[ "${branch}" == "null" ]]; then
-          branch="main"
-        fi
-        newrev="$(git ls-remote "${repo}" "refs/heads/${branch}" | awk '{ print $1}')"
-      fi
-    fi
-
-    if [[ -z "${newrev:-}" ]]; then
-      echo "Could not determine the latest revision for '${pkgname}'" >&2
-      exit 1
-    fi
-
-    # Early Quit
-    if [[ "${rev}" == "${newrev}" && "${FORCE_RECHECK:-""}" != "true" ]]; then
-      echo "'${pkgname}' Already Up to Date ('${rev}')"
-      exit 0
-    fi
-
-    echo "Updating '${pkgname}'..."
-    echo "Bumping '${rev}' ---> '${newrev}'"
-
-    # SHA
-    fakeHash="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-    sed -i "s|${rev}|${newrev}|" "${metadata}"
-    sed -i "s|${sha256}|${fakeHash}|" "${metadata}"
-    nix build --no-link "..#${upattr}" &>"${t2}" || true
-    newHash="$(cat "${t2}" | grep 'got:' | cut -d':' -f2 | tr -d ' ' || true)"
-    if [[ "${newHash}" == "sha256" ]]; then
-      newHash="$(cat "${t2}" | grep 'got:' | cut -d':' -f3 | tr -d ' ' || true)"
-    fi
-
-    newHash="$(nix hash convert --hash-algo sha256 "${newHash}")"
-    sed -i "s|${fakeHash}|${newHash}|" "${metadata}"
-
-    # Cargo SHA
-    if [[ "${cargoHash}" != "null" ]]; then
-      sed -i "s|${cargoHash}|${fakeHash}|" "${metadata}"
-      nix build --no-link "..#${upattr}" &>"${t2}" || true
-      newcargoHash="$(cat "${t2}" | grep 'got:' | cut -d':' -f2 | tr -d ' ' || true)"
-      if [[ "${newcargoHash}" == "sha256" ]]; then
-        newcargoHash="$(cat "${t2}" | grep 'got:' | cut -d':' -f3 | tr -d ' ' || true)"
-      fi
-      newcargoHash="$(nix hash convert --hash-algo sha256 "${newcargoHash}")"
-      sed -i "s|${fakeHash}|${newcargoHash}|" "${metadata}"
-    fi
-
-    # Vendor SHA
-    if [[ "${vendorHash}" != "null" ]]; then
-      sed -i "s|${vendorHash}|${fakeHash}|" "${metadata}"
-      nix build --no-link "..#${upattr}" &>"${t2}" || true
-      newvendorHash="$(cat "${t2}" | grep 'got:' | cut -d':' -f2 | tr -d ' ' || true)"
-      if [[ "${newvendorHash}" == "sha256" ]]; then
-        newvendorHash="$(cat "${t2}" | grep 'got:' | cut -d':' -f3 | tr -d ' ' || true)"
-      fi
-      newvendorHash="$(nix hash convert --hash-algo sha256 "${newvendorHash}")"
-      sed -i "s|${fakeHash}|${newvendorHash}|" "${metadata}"
-    fi
-
-    # Commit
-    git diff-index --quiet HEAD "${pkg}" ||
-      git commit -q -n "${pkg}" -m "${COMMIT_PREFIX} \`${pkgname}\`" -m "${rev} ---> ${newrev}"
-    echo -e "Finished Updating '${pkgname}' ('${rev}' ---> '${newrev}')\n"
-    exit 0
-  fi
+set_field() {
+  local field="$1" value="$2"
+  sed -i -E "s|(\\b${field}[[:space:]]*=[[:space:]]*)\"[^\"]*\"|\\1\"$value\"|" "$metadata"
 }
-export -f update
+
+update_hash() {
+  local field="$1" newHash
+  set_field "$field" "$fakeHash"
+
+  if nix build --no-link "..#$upattr" >"$tmpdir/build.log" 2>&1; then
+    echo "Expected a hash mismatch for $metadata ($field)" >&2
+    return 1
+  fi
+  newHash="$(awk -v fake="$fakeHash" '
+    $1 == "specified:" { expected = ($2 == fake || $2 ~ /^sha256:0+$/) }
+    expected && $1 == "got:" { print $2; exit }
+  ' "$tmpdir/build.log")"
+  if [[ -z "$newHash" ]]; then
+    cat "$tmpdir/build.log" >&2
+    return 1
+  fi
+  newHash="$(nix hash convert --hash-algo sha256 "$newHash")"
+  set_field "$field" "$newHash"
+}
+
+update() (
+  metadata="$1"
+  pkgname="$(basename "$(dirname "$metadata")")"
+
+  # Extraction
+  # Each *meta.nix file tracks one source
+  info="$(nix eval -f "$metadata" --json)"
+  rev="$(jq -er .rev <<<"$info")"
+  sha256="$(jq -r '.sha256 // empty' <<<"$info")"
+  repo="$(jq -r '.repo // empty' <<<"$info")"
+  branch="$(jq -r '.branch // "main"' <<<"$info")"                      # Optional
+  release="$(jq -r .release <<<"$info")"                                # Optional
+  regex="$(jq -r '.regex // "."' <<<"$info")"                           # Optional
+  cargoHash="$(jq -r '.cargoHash // empty' <<<"$info")"                 # Optional
+  vendorHash="$(jq -r '.vendorHash // empty' <<<"$info")"               # Optional
+  skip="$(jq -r .skip <<<"$info")"                                      # Optional
+  upattr="$(jq -r --arg name "$pkgname" '.upattr // $name' <<<"$info")" # Optional
+
+  if [[ "$skip" == true ]]; then
+    echo "Skipping '${pkgname}' (pinned to '${rev}')"
+    return
+  fi
+  if [[ -z "$repo" || -z "$sha256" ]]; then
+    echo "Expected repo and sha256 in $metadata" >&2
+    return 1
+  fi
+
+  # Latest Revision
+  if [[ "$release" == true ]]; then
+    newrev="$(git ls-remote --refs --sort=version:refname --tags "$repo" |
+      cut -d/ -f3- | grep -E "$regex" | tail -n1)"
+  else
+    newrev="$(git ls-remote "$repo" "refs/heads/$branch" | awk '{print $1}')"
+  fi
+
+  if [[ ! "$newrev" =~ ^[[:alnum:]_@.+/-]+$ ]]; then
+    echo "Could not determine a valid revision for '${pkgname}'" >&2
+    return 1
+  fi
+
+  # Early Quit
+  if [[ "$rev" == "$newrev" && "${FORCE_RECHECK:-}" != true ]]; then
+    echo "'${pkgname}' already up to date ('${rev}')"
+    return
+  fi
+
+  git diff --quiet HEAD -- "$metadata" || {
+    echo "Local changes in $metadata, aborting update" >&2
+    return 1
+  }
+  echo "Updating '${pkgname}' from '${rev}' to '${newrev}'"
+  tmpdir="$(mktemp -d)"
+  cp "$metadata" "$tmpdir/original"
+  trap 'if (( $? != 0 )); then cp "$tmpdir/original" "$metadata"; fi
+        rm -rf "$tmpdir"' EXIT
+  set_field rev "$newrev"
+
+  # SHA
+  update_hash sha256
+
+  # Cargo SHA
+  if [[ -n "$cargoHash" ]]; then
+    update_hash cargoHash
+  fi
+
+  # Vendor SHA
+  if [[ -n "$vendorHash" ]]; then
+    update_hash vendorHash
+  fi
+
+  nix build --no-link "..#$upattr"
+
+  # Commit
+  if ! git diff --quiet HEAD -- "$metadata"; then
+    git commit -q -n -m "${COMMIT_PREFIX} \`${pkgname}\`" -m "${rev} ---> ${newrev}" -- "$metadata"
+  fi
+  echo "Finished Updating '${pkgname}' ('${rev}' ---> '${newrev}')"
+)
 
 # Execution
-main() {
-  echo "Checking for Updates..."
-}
+if (($# > 1)); then
+  echo "Usage: $0 [path]" >&2
+  exit 1
+fi
+path="${1:-$(dirname "${BASH_SOURCE[0]}")/..}"
+if [[ -f "$path/flake.nix" ]]; then
+  path="$path/packages"
+fi
+cd -- "$path"
+if [[ ! -f ../flake.nix || "${PWD##*/}" != packages ]]; then
+  echo "Expected a flake root or its packages directory" >&2
+  exit 1
+fi
 
-while true; do
-  (main)
-  find . -mindepth 2 -maxdepth 2 -type f -name '*meta.nix' -exec bash -c 'update "$0"' {} \;
-  res=$?
-  if ((res != 255)); then
-    break
-  fi
+echo "Checking for updates..."
+shopt -s nullglob
+for metadata in ./*/*meta.nix; do
+  [[ -f "$metadata" && ! -L "$metadata" ]] || continue
+  update "$metadata"
 done
