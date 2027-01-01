@@ -1,5 +1,5 @@
 {
   repo = "https://github.com/blader/humanizer";
-  rev = "a32f24407364c74c812b43c15926d638bee1e072";
-  sha256 = "sha256-QlDk018RSGwHeLbPGQXSvtFpQTSsD+3pEVdaigTb3zQ=";
+  rev = "4440bf266fc1958ed52729e830c0c9139f6dbfc3";
+  sha256 = "sha256-LpWp6FOJUa8Kj/itqktPqokd8Srv22St9H2rYfKFBcE=";
 }
