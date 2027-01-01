@@ -2,6 +2,9 @@
 
 ### January
 
+- Refactor `packages.sh` and support release assets
+- Replace Transmission with qBittorrent
+- Improve GitHub Actions CI
 - Make more modules `home-manager`-compatible
 - Refactor using `home-manager.sharedModules` for NixOS-only config
 - Add and move relevant modules into `modules/dev`

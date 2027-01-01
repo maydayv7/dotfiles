@@ -32,41 +32,30 @@
 
   mkPlugin = {
     pname,
-    owner,
     repo,
-    version,
+    rev,
     hashes,
     meta ? {},
     ...
   }: let
-    base = "https://github.com/${owner}/${repo}/releases/download/${version}";
-    main = fetchurl {
-      url = "${base}/main.js";
-      hash = hashes.main;
-    };
-    manifest = fetchurl {
-      url = "${base}/manifest.json";
-      hash = hashes.manifest;
-    };
-    styles =
-      if hashes ? styles
-      then
-        fetchurl {
-          url = "${base}/styles.css";
-          hash = hashes.styles;
-        }
-      else null;
+    assets = lib.mapAttrs (name: hash:
+      fetchurl {
+        url = "${repo}/releases/download/${rev}/${name}";
+        inherit hash;
+      })
+    hashes;
   in
     stdenvNoCC.mkDerivation {
-      inherit pname version;
+      inherit pname;
+      version = rev;
 
       dontUnpack = true;
       installPhase = ''
         runHook preInstall
         mkdir -p $out
-        cp ${main} $out/main.js
-        cp ${manifest} $out/manifest.json
-        ${lib.optionalString (styles != null) "cp ${styles} $out/styles.css"}
+        cp ${assets."main.js"} $out/main.js
+        cp ${assets."manifest.json"} $out/manifest.json
+        ${lib.optionalString (assets ? "styles.css") "cp ${assets."styles.css"} $out/styles.css"}
         runHook postInstall
       '';
 

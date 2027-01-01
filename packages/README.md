@@ -1,9 +1,11 @@
 ### Packages
 
 The `packages` directory contains custom-built packages (can be accessed by `github:maydayv7/dotfiles#packages.${system}`).
+Run `./scripts/packages.sh` from the repository root or `os update --pkgs`.
 
 The [package updater](../scripts/packages.sh) checks each `*meta.nix` file, builds changed packages and commits the updated metadata.
-Run `./scripts/packages.sh` from the repository root or `os update --pkgs`.
+For GitHub release assets, set `release = true` and use `hashes` in place of `sha256`.
+Use `regex` to filter tags.
 
 The `overlays` directory contains overrides for pre-built packages (See [this](https://wiki.nixos.org/wiki/Overlays) for more information)
 

@@ -11,9 +11,7 @@
 in
   obsidian.mkPlugin {
     pname = "obsidian-style-settings";
-    owner = "mgmeyers";
-    repo = "obsidian-style-settings";
-    inherit (metadata) version hashes;
+    inherit (metadata) repo rev hashes;
 
     meta = {
       description = "Configure CSS theme, snippet, and plugin settings in Obsidian";

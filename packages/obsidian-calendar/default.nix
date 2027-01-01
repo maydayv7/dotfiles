@@ -11,9 +11,7 @@
 in
   obsidian.mkPlugin {
     pname = "obsidian-calendar";
-    owner = "liamcain";
-    repo = "obsidian-calendar-plugin";
-    inherit (metadata) version hashes;
+    inherit (metadata) repo rev hashes;
 
     meta = {
       description = "Calendar view of your daily notes for Obsidian";

@@ -12,7 +12,27 @@ fakeHash="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 # Logic
 set_field() {
   local field="$1" value="$2"
-  sed -i -E "s|(\\b${field}[[:space:]]*=[[:space:]]*)\"[^\"]*\"|\\1\"$value\"|" "$metadata"
+  local key
+  field="${field//./\\.}"
+  field="${field//+/\\+}"
+  key="(^|[[:space:];{])${field}[[:space:]]*=[[:space:]]*"
+  grep -Eq "$key\"[^\"]*\"" "$metadata" || {
+    echo "Missing literal field $1 in $metadata" >&2
+    return 1
+  }
+  sed -i -E "s~($key)\"[^\"]*\"~\\1\"$value\"~" "$metadata"
+}
+
+update_assets() {
+  local file hash
+  while IFS= read -r file; do
+    if [[ ! "$file" =~ ^[[:alnum:]_][[:alnum:]_.+-]*$ ]]; then
+      echo "Invalid release filename '$file' in $metadata" >&2
+      return 1
+    fi
+    hash="$(nix store prefetch-file --json "$repo/releases/download/$newrev/$file" | jq -er .hash)"
+    set_field "\"$file\"" "$hash"
+  done <<<"$hashes"
 }
 
 update_hash() {
@@ -43,13 +63,14 @@ update() (
   # Each *meta.nix file tracks one source
   info="$(nix eval -f "$metadata" --json)"
   rev="$(jq -er .rev <<<"$info")"
-  sha256="$(jq -r '.sha256 // empty' <<<"$info")"
+  sha256="$(jq -r .sha256 <<<"$info")"
   repo="$(jq -r '.repo // empty' <<<"$info")"
+  hashes="$(jq -r '.hashes // {} | keys[]' <<<"$info")"                 # Optional
   branch="$(jq -r '.branch // "main"' <<<"$info")"                      # Optional
   release="$(jq -r .release <<<"$info")"                                # Optional
   regex="$(jq -r '.regex // "."' <<<"$info")"                           # Optional
-  cargoHash="$(jq -r '.cargoHash // empty' <<<"$info")"                 # Optional
-  vendorHash="$(jq -r '.vendorHash // empty' <<<"$info")"               # Optional
+  cargoHash="$(jq -r .cargoHash <<<"$info")"                            # Optional
+  vendorHash="$(jq -r .vendorHash <<<"$info")"                          # Optional
   skip="$(jq -r .skip <<<"$info")"                                      # Optional
   upattr="$(jq -r --arg name "$pkgname" '.upattr // $name' <<<"$info")" # Optional
 
@@ -57,8 +78,12 @@ update() (
     echo "Skipping '${pkgname}' (pinned to '${rev}')"
     return
   fi
-  if [[ -z "$repo" || -z "$sha256" ]]; then
-    echo "Expected repo and sha256 in $metadata" >&2
+  if [[ -z "$repo" || ("$sha256" == null && -z "$hashes") ]]; then
+    echo "Expected 'repo' and either 'sha256' or 'hashes' in $metadata" >&2
+    return 1
+  fi
+  if [[ -n "$hashes" && ("$release" != true || "$sha256" != null) ]]; then
+    echo "Release assets in $metadata require 'release = true' and replace 'sha256'" >&2
     return 1
   fi
 
@@ -76,16 +101,13 @@ update() (
   fi
 
   # Early Quit
-  if [[ "$rev" == "$newrev" && "${FORCE_RECHECK:-}" != true ]]; then
+  if [[ "$rev" == "$newrev" && -n "$sha256" && "${FORCE_RECHECK:-}" != true ]]; then
     echo "'${pkgname}' already up to date ('${rev}')"
     return
   fi
 
-  git diff --quiet HEAD -- "$metadata" || {
-    echo "Local changes in $metadata, aborting update" >&2
-    return 1
-  }
   echo "Updating '${pkgname}' from '${rev}' to '${newrev}'"
+  git add -N -- "$metadata"
   tmpdir="$(mktemp -d)"
   cp "$metadata" "$tmpdir/original"
   trap 'if (( $? != 0 )); then cp "$tmpdir/original" "$metadata"; fi
@@ -93,15 +115,19 @@ update() (
   set_field rev "$newrev"
 
   # SHA
-  update_hash sha256
+  if [[ -n "$hashes" ]]; then
+    update_assets
+  else
+    update_hash sha256
+  fi
 
   # Cargo SHA
-  if [[ -n "$cargoHash" ]]; then
+  if [[ "$cargoHash" != null ]]; then
     update_hash cargoHash
   fi
 
   # Vendor SHA
-  if [[ -n "$vendorHash" ]]; then
+  if [[ "$vendorHash" != null ]]; then
     update_hash vendorHash
   fi
 

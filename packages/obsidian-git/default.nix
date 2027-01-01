@@ -11,9 +11,7 @@
 in
   obsidian.mkPlugin {
     pname = "obsidian-git";
-    owner = "Vinzent03";
-    repo = "obsidian-git";
-    inherit (metadata) version hashes;
+    inherit (metadata) repo rev hashes;
 
     meta = {
       description = "Backup and version your Obsidian vault with git";

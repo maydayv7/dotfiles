@@ -1,11 +1,11 @@
 {
   repo = "https://github.com/vslinko/obsidian-outliner";
-  rev = "4.10.1";
-  version = "4.10.1";
-  skip = true;
+  rev = "2026.12.0";
+  release = true;
+  regex = "^[0-9]+[.][0-9]+[.][0-9]+$";
   hashes = {
-    main = "sha256-7bBVPyIR2c6lHZNY+YyJ73QXLn8mSP+tqWI7W8VzQAQ=";
-    manifest = "sha256-IBPrSDIE9IpK+j5ttIliCWz6jr9q6HHxG4PDmpJqGTQ=";
-    styles = "sha256-eSKiZIg4lOafIsN/VJdE99RtHekm/IAqpOlMdc0vvOs=";
+    "main.js" = "sha256-ExvqlAtzK7WCniH9pWEP6gqPSedSTr5HGsFAAqq3jB4=";
+    "manifest.json" = "sha256-aN7sogIrEn4WPPYQE58oo1MwaY09zNKoGm/++vCtdrc=";
+    "styles.css" = "sha256-3bZnKuq65F0OcXXoHbPA9s8EAzqfMb6z3yuKxgJoimc=";
   };
 }

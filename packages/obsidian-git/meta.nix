@@ -1,11 +1,11 @@
 {
   repo = "https://github.com/Vinzent03/obsidian-git";
-  rev = "2.38.5";
-  version = "2.38.5";
-  skip = true;
+  rev = "2.45.0";
+  release = true;
+  regex = "^[0-9]+[.][0-9]+[.][0-9]+$";
   hashes = {
-    main = "sha256-u0YYGzZxWz93ahwkZ/zbvi4jxO/nux2b8wJwDUK2AZ8=";
-    manifest = "sha256-qqfMsQ9jfPNhoLZZL5M3k5b5uqlDAAr8pCrULrVSZRY=";
-    styles = "sha256-9auT9NW03RvR5XeGTFx5CH9639RIrDRuBInlhHzmki0=";
+    "main.js" = "sha256-UlTrAOA0C8UQQOw12QvbtWsKg40y0Qe9JZyp1qic79c=";
+    "manifest.json" = "sha256-eyrRjL134Ze5g+ZDodhQUu2DHmciWYBaZdZG81dI4uM=";
+    "styles.css" = "sha256-+6XViRWwNPmhZmLHXr6o7h3xuh1EQa8LAimB1ZgnuzY=";
   };
 }

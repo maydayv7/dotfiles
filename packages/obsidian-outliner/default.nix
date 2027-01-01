@@ -11,9 +11,7 @@
 in
   obsidian.mkPlugin {
     pname = "obsidian-outliner";
-    owner = "vslinko";
-    repo = "obsidian-outliner";
-    inherit (metadata) version hashes;
+    inherit (metadata) repo rev hashes;
 
     meta = {
       description = "Work with your lists like in Workflowy or RoamResearch, in Obsidian";

@@ -3,7 +3,7 @@
   flake.modules.homeManager.remmina = {
     services.remmina = {
       enable = true;
-      systemdService.enable = true;
+      systemdService.enable = false;
     };
 
     home.persist.directories =
