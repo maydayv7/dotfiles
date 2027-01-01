@@ -7,15 +7,22 @@ _: {
       button-layout = "appmenu";
     };
 
-    # Browser
-    home.file.".config/mozilla/firefox/default/chrome/userChrome.css".text = ''
-      #TabsToolbar {
-        -moz-window-dragging: no-drag;
-      }
-    '';
+    home.file = {
+      # Browser
+      ".config/mozilla/firefox/default/chrome/userChrome.css".text = ''
+        #TabsToolbar {
+          -moz-window-dragging: no-drag;
+        }
+      '';
+
+      # QT Apps
+      ".config/kwalletrc".text = ''
+        [Wallet]
+        Enabled=false
+      '';
+    };
 
     programs = {
-      # QT Apps
       umbriel.settings.environment."QT_WAYLAND_DISABLE_WINDOWDECORATION" = "1";
 
       # Editors

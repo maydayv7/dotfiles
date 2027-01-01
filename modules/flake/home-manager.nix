@@ -35,7 +35,7 @@ in {
                 }: {
                   config.nix.package = lib.mkDefault pkgs.nixFlakes;
                   options.home.persistence = lib.mkOption {
-                    type = lib.types.attrsOf lib.types.anything;
+                    type = with lib.types; attrsOf (attrsOf (either bool (listOf anything)));
                     default = {};
                   };
                 }

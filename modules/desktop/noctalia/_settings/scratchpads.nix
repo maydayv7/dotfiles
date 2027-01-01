@@ -7,6 +7,9 @@
   inherit (config.programs.umbriel.settings) appearance layout;
   topInset = appearance.border_width + layout.gap;
 
+  terminal = config.home.sessionVariables."TERMINAL";
+  termClass = "local.dropterm";
+
   pad = name: {
     inherit name;
     capture_launches = false;
@@ -37,11 +40,11 @@ in {
     scratchpad = [
       (pad "Stash")
       (pad "sharing")
-      (dropdown "term" "kitty --class dropterm")
+      (dropdown "term" "${terminal} --class=${termClass}")
       ((dropdown "calc" "qalculate-gtk --new-instance --class=dropcalc --name=dropcalc") // {modal = false;})
     ];
     window_rule = lib.mkAfter [
-      (dropdownRule "^dropterm$" "top" topInset)
+      (dropdownRule "^${lib.escapeRegex termClass}$" "top" topInset)
       (dropdownRule "^dropcalc$" "bottom" 20)
     ];
     animation.scratchpad.dim = 0.3;

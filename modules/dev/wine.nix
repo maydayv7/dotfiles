@@ -17,7 +17,6 @@ _: {
 
       config = {
         services.samba.enable = true;
-        hardware.xpadneo.enable = true;
         hardware.graphics.enable32Bit = true;
 
         environment.systemPackages = with pkgs.wine // pkgs; (

@@ -1,14 +1,18 @@
-## Device Firmware ##
-_: {
-  flake.modules.nixos.mobile = {pkgs, ...}: {
-    users.groups.adbusers = {};
-    services.usbmuxd.enable = true;
-    environment.systemPackages = with pkgs; [
-      android-tools
-      scrcpy
+## Mobile Devices ##
+{
+  flake.modules = {
+    nixos.mobile = {
+      users.groups.adbusers = {};
+      services.usbmuxd.enable = true;
+    };
 
-      ifuse
-      libimobiledevice
-    ];
+    homeManager.mobile = {pkgs, ...}: {
+      home.packages = with pkgs; [
+        android-tools
+        scrcpy
+        ifuse
+        libimobiledevice
+      ];
+    };
   };
 }

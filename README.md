@@ -147,6 +147,7 @@ github:maydayv7/dotfiles
 │       ├───default: development environment 'devShell'
 │       ├───format: development environment 'nix-shell'
 │       ├───android: development environment 'Android'
+│       ├───blockchain: development environment 'Blockchain'
 │       ├───cc: development environment 'C'
 │       ├───java: development environment 'Java'
 │       ├───js: development environment 'JavaScript'
@@ -205,6 +206,7 @@ github:maydayv7/dotfiles
     ├── hosts
     ├── users
     ├── apps
+    ├── dev
     ├── desktop
     ├── games
     ├── gui

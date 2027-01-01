@@ -24,7 +24,6 @@
       {package = arrange-windows;}
       {package = disconnect-wifi;}
       {package = display-configuration-switcher;}
-      {package = gsconnect;}
       {package = guillotine;}
       {package = hide-minimized;}
       {package = media-progress;}

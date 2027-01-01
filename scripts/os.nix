@@ -94,7 +94,7 @@ in
         cachix
         manix
         nh
-        nix-output-monitor
+        rom
       ];
 
       text = ''
@@ -243,7 +243,7 @@ in
           esac
 
           echo "Building '$2' Image..."
-          output=$(nom build --print-out-paths "${path.system}#nixosConfigurations.$2.config.system.build.images.iso") || exit $?
+          output=$(rom build "${path.system}#nixosConfigurations.$2.config.system.build.images.iso" -- --print-out-paths) || exit $?
           if [[ "$3" == "--burn" ]]; then
             [[ -n "$output" && -d "$output/iso" ]] || error "Build did not return an ISO output directory"
             shopt -s nullglob

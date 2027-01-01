@@ -32,7 +32,7 @@ in {
         tui = {
           notifications = true;
           notification_condition = "unfocused";
-          copy_on_select = false;
+          copy_on_select = "never";
           status_line = [
             "model-with-reasoning"
             "current-dir"

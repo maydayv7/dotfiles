@@ -1,18 +1,19 @@
 ## WSL Fastfetch ##
-{config, ...}: let
-  inherit (config.flake) files;
+{
+  config,
+  lib,
+  ...
+}: let
+  original = builtins.fromJSON config.flake.files.fetch;
+  omitted = ["bios" "display" "de" "wm" "lm" "wmtheme" "theme" "icons" "cursor"];
+  text = builtins.toJSON (original
+    // {
+      modules =
+        builtins.filter
+        (entry: builtins.isString entry || !(builtins.elem entry.type omitted))
+        original.modules;
+    });
 in {
-  nixos = {pkgs, ...}: {
-    environment.etc."fastfetch/config.jsonc".text = let
-      original = builtins.fromJSON files.fetch;
-      omitted = ["bios" "display" "de" "wm" "lm" "wmtheme" "theme" "icons" "cursor"];
-    in
-      pkgs.lib.mkForce (builtins.toJSON (original
-        // {
-          modules =
-            builtins.filter
-            (entry: builtins.isString entry || !(builtins.elem entry.type omitted))
-            original.modules;
-        }));
-  };
+  nixos.environment.etc."fastfetch/config.jsonc" = {inherit text;};
+  home.home.file.".config/fastfetch/config.jsonc" = lib.mkForce {inherit text;};
 }

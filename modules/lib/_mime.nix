@@ -295,4 +295,6 @@
     "application/x-virtualbox-hdd"
     "application/x-virtualbox-vbox"
   ];
+
+  vscode = ["x-scheme-handler/vscode"];
 }

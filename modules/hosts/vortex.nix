@@ -12,6 +12,7 @@
       "secrets"
       "ssh"
       "shell-utils"
+      "prompt"
       "security"
       "libvirt"
       "discord"
@@ -43,7 +44,6 @@ in {
           "v7"
           "security"
           "laptop"
-          "mobile"
           "printer"
           "libvirt"
           "shell-utils"
@@ -96,9 +96,10 @@ in {
       users.users.v7.extraGroups = [
         "wheel"
         "networkmanager"
-        "adbusers"
         "lp"
         "scanner"
+        "kvm"
+        "libvirtd"
       ];
 
       home-manager.users.v7.imports = hmModules ++ [homeManager.v7];

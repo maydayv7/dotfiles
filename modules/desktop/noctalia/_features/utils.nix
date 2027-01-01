@@ -5,10 +5,8 @@
       # Apps
       font-manager
       gnome-clocks
-      gnome-disk-utility
       overskride
       qalculate-gtk
-      remmina
       resources
 
       # Utilities
@@ -43,37 +41,17 @@
       upower.enable = true;
     };
 
-    programs = {
-      # Screen Record
-      gpu-screen-recorder.enable = true;
-
-      # Phone Connect
-      kdeconnect = {
-        enable = true;
-        openFirewall = true;
-      };
-    };
+    # Screen Record
+    programs.gpu-screen-recorder.enable = true;
   };
 
   home = _: {
-    home = {
-      persist.directories = [
-        ".config/kdeconnect"
-        ".config/gpu-screen-recorder"
-        ".local/share/gpu-screen-recorder"
-      ];
-
-      file.".config/kwalletrc".text = ''
-        [Wallet]
-        Enabled=false
-      '';
-    };
-
-    # Phone Connect
-    services.kdeconnect = {
-      enable = true;
-      indicator = true;
-    };
+    home.persist.directories = [
+      ".config/qalculate"
+      ".local/share/qalculate"
+      ".config/gpu-screen-recorder"
+      ".local/share/gpu-screen-recorder"
+    ];
 
     xdg = {
       mimeApps.defaultApplications = util.build.mime {

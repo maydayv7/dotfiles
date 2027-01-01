@@ -3,7 +3,6 @@ _: {
   flake.modules.nixos.gpu = {
     config,
     lib,
-    pkgs,
     ...
   }: let
     cfg = config.hardware.gpu;
@@ -39,12 +38,9 @@ _: {
             SUBSYSTEM=="drm", ENV{DEVTYPE}=="drm_minor", KERNEL=="card[0-9]*", DRIVERS=="amdgpu|i915|xe", SYMLINK+="dri/integrated-gpu"
           '';
 
-          environment = {
-            systemPackages = [pkgs.btop-cuda];
-            sessionVariables = {
-              "__GLX_VENDOR_LIBRARY_NAME" = lib.mkIf mode "nvidia";
-              "GAMEMODERUNEXEC" = lib.mkIf (hybrid && gamemode && !mode) "nvidia-offload";
-            };
+          environment.sessionVariables = {
+            "__GLX_VENDOR_LIBRARY_NAME" = lib.mkIf mode "nvidia";
+            "GAMEMODERUNEXEC" = lib.mkIf (hybrid && gamemode && !mode) "nvidia-offload";
           };
 
           boot = {

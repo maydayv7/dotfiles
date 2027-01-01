@@ -5,7 +5,6 @@
       celluloid
       lollypop
       papers
-      pix
       snapshot
       transmission_4-gtk
     ];
@@ -16,7 +15,6 @@
     xdg.mimeApps.defaultApplications = util.build.mime {
       audio = ["org.gnome.Lollypop.desktop"];
       document = ["org.gnome.Papers.desktop"];
-      image = ["pix.desktop"];
       magnet = ["transmission-gtk.desktop"];
       pdf = ["org.gnome.Papers.desktop"];
       video = ["io.github.celluloid_player.Celluloid.desktop"];
@@ -24,10 +22,8 @@
 
     # Persisted Files
     home.persist.directories = [
+      ".config/transmission"
       ".local/share/lollypop"
-      ".config/pix"
-      ".local/share/pix"
-      ".cache/pix"
     ];
   };
 }

@@ -1,6 +1,10 @@
 # Shared desktop configuration
-_: {
-  nixos = _: {
+{
+  nixos,
+  homeManager,
+}: {
+  nixos = {
+    imports = [nixos.gtk nixos.qt];
     gui.enable = true;
 
     # Utilities
@@ -15,6 +19,7 @@ _: {
     programs = {
       xwayland.enable = true;
       seahorse.enable = true;
+      gnome-disks.enable = true;
     };
 
     # Environment Setup
@@ -27,11 +32,12 @@ _: {
     xdg.portal = {
       enable = true;
       xdgOpenUsePortal = true;
-      wlr.enable = true;
     };
   };
 
   home = {lib, ...}: {
+    imports = [homeManager.gtk homeManager.qt];
+
     # OS manages portals
     xdg.portal.enable = lib.mkForce false;
 

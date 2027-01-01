@@ -74,7 +74,7 @@ in {
           ];
 
           environment.systemPackages = with pkgs; [
-            nix-output-monitor
+            rom
             cachix
             manix
             deadnix

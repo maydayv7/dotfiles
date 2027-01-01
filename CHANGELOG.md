@@ -1,3 +1,11 @@
+## 2027
+
+### January
+
+- Make more modules `home-manager`-compatible
+- Refactor using `home-manager.sharedModules` for NixOS-only config
+- Add and move relevant modules into `modules/dev`
+
 ## 2026
 
 ### December

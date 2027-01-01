@@ -1,86 +1,98 @@
 ## Shell Utilities ##
-{
-  config,
-  inputs,
-  ...
-}: let
+{config, ...}: let
   inherit (config.flake) files;
+
+  tools = pkgs: with pkgs; [fastfetch fd lolcat tree];
+
+  aliases = {
+    hi = "echo 'Hi there. How are you?'";
+    bye = "exit";
+    c = "bat";
+    l = "eza -b -h -l -F --octal-permissions --time-style iso";
+    grep = "grep --color";
+    colors = "${files.scripts.colors}";
+    sike = "fastfetch";
+  };
 in {
   flake.modules = {
-    nixos.shell-utils = {pkgs, ...}: {
-      imports = [inputs.direnv-instant.nixosModules.direnv-instant];
-
+    nixos.shell-utils = {
+      config,
+      lib,
+      pkgs,
+      ...
+    }: {
       config = {
         environment = {
           # Utilities
-          systemPackages = with pkgs; [
-            btop
-            fastfetch
-            fd
-            hstr
-            lolcat
-            tree
-            yazi
-            zellij
-          ];
+          systemPackages =
+            tools pkgs
+            ++ (with pkgs; [
+              bat
+              eza
+              hstr
+              yazi
 
-          # Fetch
-          etc."fastfetch/config.jsonc".text = files.fetch;
+              (
+                if config.hardware.nvidia.enabled
+                then btop-cuda
+                else btop
+              )
+            ]);
 
-          # Command Aliases
-          shellAliases = {
-            hi = "echo 'Hi there. How are you?'";
-            bye = "exit";
-            c = "bat";
-            l = "eza -b -h -l -F --octal-permissions --time-style iso";
-            grep = "grep --color";
-            colors = "${files.scripts.colors}";
-            sike = "fastfetch";
-          };
+          etc."fastfetch/config.jsonc".text = lib.mkDefault files.fetch;
+          shellAliases = aliases;
         };
 
-        ## Program Configuration
-        programs = {
-          # Command Correction Helper
-          pay-respects = {
-            enable = true;
-            alias = "f";
-          };
-
-          # Direnv Support
-          direnv = {
-            enable = true;
-            nix-direnv.enable = true;
-          };
-          direnv-instant.enable = true;
+        # Command Correction Helper
+        programs.pay-respects = {
+          enable = true;
+          alias = "f";
         };
+
+        home-manager.sharedModules = [
+          {
+            programs = {
+              btop.package = lib.mkDefault null;
+              eza.package = lib.mkDefault null;
+              yazi.package = lib.mkDefault null;
+            };
+          }
+        ];
       };
     };
 
     homeManager.shell-utils = {
+      lib,
+      osConfig ? null,
+      pkgs,
+      ...
+    }: let
+      standalone = osConfig == null;
+    in {
       stylix.targets = {
         bat.enable = true;
         btop.enable = true;
         yazi.enable = true;
-        zellij.enable = true;
       };
 
-      home.persist = {
-        files = [".hstr_favorites"];
-        directories = [
-          ".local/share/direnv"
-          ".local/share/zoxide"
-        ];
+      home = {
+        packages = lib.mkIf standalone (tools pkgs);
+        shellAliases = lib.mkIf standalone aliases;
+
+        file.".config/fastfetch/config.jsonc" = lib.mkIf standalone {text = files.fetch;};
+        persist = {
+          files = [".hstr_favorites"];
+          directories = [".local/share/zoxide"];
+        };
       };
 
       programs = {
-        btop.enable = true; # Resource Monitor
-
-        # Terminal Multiplexer
-        zellij = {
+        pay-respects = lib.mkIf standalone {
           enable = true;
-          extraConfig = files.zellij;
+          options = ["--alias" "f"];
         };
+
+        btop.enable = true; # Resource Monitor
 
         # Text Search
         ripgrep = {

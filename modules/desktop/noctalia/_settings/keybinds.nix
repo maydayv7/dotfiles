@@ -1,5 +1,9 @@
 ## Keybindings
-{lib, ...}: let
+{
+  config,
+  lib,
+  ...
+}: let
   bind = action: {
     inherit action;
     repeat = false;
@@ -46,7 +50,7 @@ in {
 
       "Super+F" = "spawn luciole";
       "Super+Shift+F" = "spawn xed";
-      "Super+T" = "spawn kitty";
+      "Super+T" = "spawn ${config.home.sessionVariables."TERMINAL"}";
       "Super+W" = "spawn firefox";
       "Super+Return" = "spawn pgrep -x resources || resources";
       "Super+Shift+B" = "spawn pgrep -x overskride || overskride";

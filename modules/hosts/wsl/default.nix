@@ -17,6 +17,9 @@
       "secrets"
       "ssh"
       "shell-utils"
+      "prompt"
+      "direnv"
+      "zellij"
       "git"
       "codex-cli"
     ]
@@ -45,6 +48,7 @@ in {
           "secrets"
           "shell-cli"
           "shell-utils"
+          "zellij"
           "prompt"
           "theme-cli"
           "git"
@@ -67,7 +71,7 @@ in {
   configurations.homeManager."v7@wsl" = {
     defaults = false;
     module = {
-      imports = [modules.homeManager.cli] ++ hmModules;
+      imports = [modules.homeManager.cli fetch.home] ++ hmModules;
       home = {
         username = "v7";
         homeDirectory = "/home/v7";

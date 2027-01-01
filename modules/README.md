@@ -26,52 +26,65 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 
 ### [`apps`](./apps)
 
-| Module              | Type         | Description                        |
-| ------------------- | ------------ | ---------------------------------- |
-| `auth`              | Both         | Authentication credential managers |
-| `audio`             | Home Manager | Audio controls and routing         |
-| `brave`             | Home Manager | Brave browser                      |
-| `calibre`           | Home Manager | Calibre E-Book manager             |
-| `discord`           | Home Manager | Discord chat client                |
-| `easyeffects`       | Home Manager | Audio effects and presets          |
-| `firefox`           | Home Manager | Firefox browser                    |
-| `freefilesync`      | Home Manager | File synchronization               |
-| `gearlever`         | Home Manager | AppImage manager                   |
-| `gimp`              | Home Manager | GIMP image editor                  |
-| `handbrake`         | Home Manager | Video converter                    |
-| `inkscape`          | Home Manager | Vector editor                      |
-| `libreoffice`       | Home Manager | LibreOffice suite                  |
-| `media`             | Home Manager | Media utilities                    |
-| `mpv`               | Home Manager | Media player                       |
-| `network`           | Both         | Network tools & Wireshark          |
-| `notes`             | Home Manager | Obsidian Notes                     |
-| `onlyoffice`        | Home Manager | OnlyOffice suite                   |
-| `pdf`               | Home Manager | PDF editing, annotation, scanning  |
-| `pitivi`            | Home Manager | Pitivi video editor                |
-| `slack`             | Home Manager | Slack desktop client               |
-| `spotify`           | Home Manager | Spotify music client               |
-| `stream`            | Home Manager | Streaming tools                    |
-| `syncthing` ◇       | Both         | Syncthing file sync                |
-| `teams`             | Home Manager | Microsoft Teams client             |
-| `thunderbird`       | Home Manager | Mail Client                        |
-| `youtube`           | Home Manager | YouTube Music & TUI                |
-| `vscode`            | Home Manager | Visual Studio Code editor          |
-| `warp`              | Both         | Cloudflare WARP VPN                |
-| `whatsapp`          | Home Manager | Karere WhatsApp client             |
-| `zed`               | Home Manager | Zed Editor                         |
-| `zoom`              | Home Manager | Zoom meeting client                |
-| `flatpak`           | Both         | Flatpak app sandboxing             |
-| `latex`             | Both         | LaTeX typesetting                  |
-| `obs-studio`        | Both         | OBS Studio                         |
-| `office`            | Both         | Shared Office environment          |
-| `wine`              | Both         | Wine Windows compatibility         |
-| `git` ◇             | Both         | `git` version control              |
-| `antigravity-cli` ◇ | Home Manager | Google Antigravity CLI             |
-| `antigravity`       | Home Manager | Antigravity CLI + Agents Hub       |
-| `codex-cli` ◇       | Home Manager | OpenAI Codex CLI                   |
-| `codex`             | Home Manager | Codex CLI + Desktop                |
-| `claude-cli` ◇      | Home Manager | Anthropic Claude CLI               |
-| `claude`            | Both         | Anthropic Claude CLI + Desktop     |
+| Module         | Type         | Description                |
+| -------------- | ------------ | -------------------------- |
+| `auth`         | Both         | Auth credential managers   |
+| `audio`        | Home Manager | Audio controls and routing |
+| `brave`        | Home Manager | Brave browser              |
+| `calibre`      | Home Manager | Calibre E-Book manager     |
+| `discord`      | Home Manager | Discord chat client        |
+| `easyeffects`  | Home Manager | Audio effects and presets  |
+| `firefox`      | Home Manager | Firefox browser            |
+| `flatpak`      | NixOS        | Flatpak apps               |
+| `freefilesync` | Home Manager | File synchronization       |
+| `gearlever`    | Home Manager | AppImage manager           |
+| `gimp`         | Home Manager | GIMP image editor          |
+| `gthumb`       | Home Manager | gThumb image browser       |
+| `handbrake`    | Home Manager | Video converter            |
+| `inkscape`     | Home Manager | Vector editor              |
+| `kdeconnect`   | Both         | KDE Connect service        |
+| `latex`        | Home Manager | LaTeX typesetting          |
+| `libreoffice`  | Home Manager | LibreOffice suite          |
+| `media`        | Home Manager | Media utilities            |
+| `mpv`          | Home Manager | Media player               |
+| `notes`        | Home Manager | Obsidian Notes             |
+| `obs-studio`   | NixOS        | OBS Studio                 |
+| `office`       | Both         | Shared Office environment  |
+| `onlyoffice`   | Home Manager | OnlyOffice suite           |
+| `pdf`          | Home Manager | PDF Tools                  |
+| `pitivi`       | Home Manager | Pitivi video editor        |
+| `slack`        | Home Manager | Slack desktop client       |
+| `spotify`      | Home Manager | Spotify music client       |
+| `stream`       | Home Manager | Streaming tools            |
+| `syncthing` ◇  | Both         | Syncthing file sync        |
+| `teams`        | Home Manager | Microsoft Teams client     |
+| `thunderbird`  | Home Manager | Mail Client                |
+| `youtube`      | Home Manager | YouTube Music & TUI        |
+| `warp`         | NixOS        | Cloudflare WARP VPN        |
+| `whatsapp`     | Home Manager | Karere WhatsApp client     |
+| `zoom`         | Home Manager | Zoom meeting client        |
+
+### [`dev`](./dev)
+
+| Module              | Type         | Description                    |
+| ------------------- | ------------ | ------------------------------ |
+| `direnv` ◇          | Home Manager | `nix-direnv` support           |
+| `git` ◇             | Both         | `git` version control          |
+| `ghostty`           | Home Manager | Ghostty terminal emulator      |
+| `kitty`             | Home Manager | Kitty terminal emulator        |
+| `network`           | Home Manager | Network utilities              |
+| `remmina`           | Home Manager | Remmina remote desktop client  |
+| `wine`              | Both         | Wine Windows compatibility     |
+| `wireshark`         | NixOS        | Network and USB capture        |
+| `zellij` ◇          | Both         | Terminal multiplexer           |
+| `vscode`            | Home Manager | Visual Studio Code editor      |
+| `zed`               | Home Manager | Zed Editor                     |
+| `antigravity-cli` ◇ | Home Manager | Google Antigravity CLI         |
+| `antigravity`       | Home Manager | Antigravity CLI + Agents Hub   |
+| `codex-cli` ◇       | Home Manager | OpenAI Codex CLI               |
+| `codex`             | Home Manager | Codex CLI + Desktop            |
+| `claude-cli` ◇      | Home Manager | Anthropic Claude CLI           |
+| `claude`            | Both         | Anthropic Claude CLI + Desktop |
 
 ### [`desktop`](./desktop)
 
@@ -82,13 +95,15 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 
 ### [`games`](./games)
 
-| Module      | Type         | Description                        |
-| ----------- | ------------ | ---------------------------------- |
-| `games`     | Both         | Gaming environment (Lutris, Steam) |
-| `minecraft` | Home Manager | Minecraft client                   |
-| `osu`       | Home Manager | osu! rhythm game                   |
-| `mc-server` | NixOS        | Minecraft server                   |
-| `roblox`    | NixOS        | Roblox client                      |
+| Module      | Type         | Description             |
+| ----------- | ------------ | ----------------------- |
+| `games`     | NixOS        | Gaming environment      |
+| `steam`     | NixOS        | Steam client & hardware |
+| `lutris`    | Home Manager | Lutris game launcher    |
+| `minecraft` | Home Manager | Minecraft client        |
+| `osu`       | Home Manager | osu! rhythm game        |
+| `mc-server` | NixOS        | Minecraft server        |
+| `roblox`    | NixOS        | Roblox client           |
 
 ### [`gui`](./gui)
 
@@ -103,15 +118,14 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 
 ### [`hardware`](./hardware)
 
-| Module         | Type  | Description         |
-| -------------- | ----- | ------------------- |
-| `cpu` ★        | NixOS | CPU configuration   |
-| `gpu` ★        | NixOS | GPU configuration   |
-| `laptop`       | NixOS | Laptop tweaks       |
-| `mouse`        | Both  | Mouse configuration |
-| `mobile`       | NixOS | Mobile firmware     |
-| `printer`      | NixOS | Printer firmware    |
-| `blockchain` ◇ | NixOS | Blockchain support  |
+| Module    | Type  | Description         |
+| --------- | ----- | ------------------- |
+| `cpu` ★   | NixOS | CPU configuration   |
+| `gpu` ★   | NixOS | GPU configuration   |
+| `laptop`  | NixOS | Laptop tweaks       |
+| `mouse`   | NixOS | Mouse configuration |
+| `mobile`  | Both  | Mobile firmware     |
+| `printer` | NixOS | Printer firmware    |
 
 ### [`shell`](./shell)
 
@@ -120,7 +134,7 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 | `shell` ★ ◇'    | Both  | Shell configuration |
 | `shell-cli` ◇   | NixOS | Shells & TUIs       |
 | `shell-utils` ◇ | Both  | Shell utilities     |
-| `prompt` ◇      | NixOS | Shell prompt        |
+| `prompt` ◇      | Both  | Shell prompt        |
 
 ### [`system`](./system)
 
@@ -170,9 +184,9 @@ Add needed groups to `users.users.<name>.extraGroups` in the host configuration.
 | `libvirt`        | `libvirtd`, `kvm` | VM management. `kvm` for direct QEMU/KVM access      |
 | `vfio`           | `kvm`             | Looking Glass device access                          |
 | `claude`         | `kvm`             | Cowork's local QEMU/KVM VM in Claude Desktop         |
-| `network`        | `wireshark`       | Capture network traffic without superuser privileges |
+| `wireshark`      | `wireshark`       | Capture network traffic without superuser privileges |
 | `mobile`         | `adbusers`        | Android USB access for ADB and `fastboot`            |
-| `android`        | `android`         | Aqccess to persisted Waydroid data                   |
+| `android`        | `android`         | Access to persisted Waydroid data                    |
 | `mc-server`      | `minecraft`       | Server files and command console access              |
 | `games`          | `gamemode`        | GameMode's privileged helpers without authentication |
 | `gnome`          | `i2c`             | DDC/CI monitor control                               |

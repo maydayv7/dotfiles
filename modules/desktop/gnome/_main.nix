@@ -33,17 +33,11 @@ in {
       };
     };
 
-    programs.kdeconnect = {
-      enable = true;
-      package = pkgs.gnomeExtensions.gsconnect;
-    };
-
     # Screen Brightness
     hardware.i2c.enable = true;
 
     ## Package List
     environment.systemPackages = with pkgs; [
-      ghostty
       gnome-boxes
       gnome-sound-recorder
       gnome-tweaks
@@ -57,13 +51,10 @@ in {
       # Circle
       apostrophe
       curtail
-      deja-dup
       dialect
       fractal
       fragments
       gnome-decoder
-      gnome-secrets
-      gthumb
       lollypop
       resources
       upscaler
@@ -85,10 +76,9 @@ in {
     ...
   }: {
     config = {
-      # Default Applications
-      home.sessionVariables."TERMINAL" = "ghostty";
+      # Default Apps
       xdg.mimeApps.defaultApplications = util.build.mime {
-        archive = ["org.gnome.FileRoller.desktop"];
+        archive = ["org.gnome.Nautilus.desktop"];
         audio = ["org.gnome.Lollypop.desktop"];
         calendar = ["org.gnome.Calendar.desktop"];
         document = ["org.gnome.Papers.desktop"];
@@ -96,7 +86,6 @@ in {
         image = ["org.gnome.Loupe.desktop"];
         magnet = ["de.haeckerfelix.Fragments.desktop"];
         markdown = ["org.gnome.gitlab.somas.Apostrophe.desktop"];
-        password = ["org.gnome.World.Secrets.desktop"];
         pdf = ["org.gnome.Papers.desktop"];
         text = ["org.gnome.TextEditor.desktop"];
         video = ["io.github.celluloid_player.Celluloid.desktop"];
@@ -106,11 +95,11 @@ in {
       # Persisted Files
       home.persist.directories = [
         ".config/evolution"
-        ".config/ghostty"
         ".config/gnome-boxes"
         ".config/gnome-builder"
         ".local/share/epiphany"
         ".local/share/evolution"
+        ".local/share/fractal"
         ".local/share/gnome-boxes"
         ".local/share/gnome-builder"
         ".local/share/lollypop"
@@ -123,46 +112,12 @@ in {
         ".cache/gnome-builder"
       ];
 
-      programs = {
-        # Terminal
-        ghostty = {
-          enable = true;
-          settings = {
-            clipboard-paste-protection = true;
-            clipboard-trim-trailing-spaces = true;
-            copy-on-select = false;
-            mouse-hide-while-typing = true;
-            quit-after-last-window-closed = true;
-            scrollback-limit = 4200;
-            shell-integration-features = true;
-            window-vsync = true;
-            keybind = [
-              "ctrl+h=goto_split:left"
-              "ctrl+j=goto_split:bottom"
-              "ctrl+k=goto_split:top"
-              "ctrl+l=goto_split:right"
-              "ctrl+shift+h=new_split:left"
-              "ctrl+shift+j=new_split:down"
-              "ctrl+shift+k=new_split:up"
-              "ctrl+shift+l=new_split:right"
-              "ctrl+shift+enter=new_split:auto"
-              "ctrl+shift+i=inspector:toggle"
-              "ctrl+shift+r=reload_config"
-              "ctrl+t=new_tab"
-            ];
-          };
-        };
-
-        # Browser
-        firefox = {
-          nativeMessagingHosts = [pkgs.gnome-browser-connector];
-          policies.ExtensionSettings = {
-            name = "gnome-shell-integration";
-            value = {
-              installation_mode = "normal_installed";
-              install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/chrome-gnome-shell@gnome.org/latest.xpi";
-            };
-          };
+      # Browser
+      programs.firefox = {
+        nativeMessagingHosts = [pkgs.gnome-browser-connector];
+        policies.ExtensionSettings."chrome-gnome-shell@gnome.org" = {
+          installation_mode = "normal_installed";
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/gnome-shell-integration/latest.xpi";
         };
       };
 
@@ -171,7 +126,6 @@ in {
         targets = {
           gnome.enable = true;
           gnome-text-editor.enable = true;
-          ghostty.enable = true;
           firefox = {
             enable = true;
             profileNames = ["default"];

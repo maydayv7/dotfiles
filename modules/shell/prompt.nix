@@ -1,6 +1,6 @@
 ## Shell Prompt Configuration ##
-_: {
-  flake.modules.nixos.prompt = {config, ...}: {
+_: let
+  prompt = {config, ...}: {
     programs.starship = let
       open = "";
       close = "";
@@ -182,5 +182,16 @@ _: {
         };
       };
     };
+  };
+in {
+  flake.modules = {
+    nixos.prompt = prompt;
+    homeManager.prompt = {
+      config,
+      lib,
+      osConfig ? {},
+      ...
+    }:
+      lib.mkIf (!(osConfig.programs.starship.enable or false)) (prompt {inherit config;});
   };
 }

@@ -18,6 +18,7 @@ in {
         code = ["code.desktop"];
         markdown = ["code.desktop"];
         text = ["code.desktop"];
+        vscode = ["code-url-handler.desktop"];
       };
     in {
       defaultApplications = mime;
