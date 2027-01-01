@@ -1,5 +1,5 @@
 {
   repo = "https://github.com/catppuccin/obsidian";
-  rev = "5f36251340fb442b94492f4ec7d8e5093e0b50ad";
-  sha256 = "sha256-ZekHtSD9Y51Rkh+ha/pZUpQpwCqctFUIGZDoaHmOy9g=";
+  rev = "cf74b25e6f08e079aa1c6a5fa728e567fd721501";
+  sha256 = "sha256-oJR8FKaG+NBi7c9bD4xAvhggLmrs4hxLz1bIu2xNEUU=";
 }
