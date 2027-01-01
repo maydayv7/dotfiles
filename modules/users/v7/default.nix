@@ -61,16 +61,18 @@ in {
         secrets = {
           "users/v7/ssh-config" = {};
           "users/v7/cachix-token" = {};
-          "users/v7/github-token" = {};
+          "users/v7/github-pat" = {};
+          "users/v7/github-ro" = {};
         };
 
         templates = let
-          github-token = cfg.secrets."users/v7/github-token";
+          github-pat = cfg.secrets."users/v7/github-pat";
+          github-ro = cfg.secrets."users/v7/github-ro";
           env-var = config.programs.mcp.servers.github.bearer_token_env_var;
         in
           {
             "nix-access-tokens.conf".content = ''
-              extra-access-tokens = github.com=${github-token}
+              extra-access-tokens = github.com=${github-ro}
             '';
 
             "gh-hosts.yml" = {
@@ -79,17 +81,17 @@ in {
                 github.com:
                     git_protocol: https
                     user: ${github.user}
-                    oauth_token: ${github-token}
+                    oauth_token: ${github-pat}
                     users:
                         ${github.user}:
-                            oauth_token: ${github-token}
+                            oauth_token: ${github-pat}
               '';
             };
           }
           // lib.optionalAttrs github.mcp {
             "github-mcp.sh".content = ''
               if [ -z "''${${env-var}+x}" ]; then
-                export ${env-var}='${github-token}'
+                export ${env-var}='${github-ro}'
               fi
             '';
           };
