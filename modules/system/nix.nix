@@ -14,7 +14,7 @@ in {
       ...
     }: {
       options.system.nix = {
-        tools = lib.mkEnableOption "Enable Additional Nix Tools";
+        tools = lib.mkEnableOption "Enable additional Nix tooling";
         index = lib.mkEnableOption "Enable Package Indexer";
       };
 
@@ -43,8 +43,17 @@ in {
               dates = "weekly";
               options = "--delete-older-than 7d";
             };
+          };
+        }
 
-            # Registry
+        ## Tools
+        (lib.mkIf config.system.nix.tools {
+          nix = {
+            settings.system-features = [
+              "kvm"
+              "big-parallel"
+            ];
+
             nixPath = ["/etc/nix/inputs"];
             registry = builtins.mapAttrs (_: value: {flake = value;}) (
               lib.filterAttrs (_: value: value ? outputs) inputs
@@ -64,21 +73,11 @@ in {
               };
             })
             inputs;
-        }
-
-        ## Tools
-        (lib.mkIf config.system.nix.tools {
-          nix.settings.system-features = [
-            "kvm"
-            "big-parallel"
-          ];
 
           environment.systemPackages = with pkgs; [
+            custom.os
             rom
             cachix
-            manix
-            deadnix
-            statix
           ];
         })
       ];

@@ -1,14 +1,17 @@
-name: "ci: Build Install Media image"
+name: "ci: Release Install Media"
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 1 * *"
+    - cron: "0 0 15 * *"
 permissions:
-  contents: read
+  actions: read
+  contents: write
+concurrency: install-media
 env:
   NIX_SHOW_STATS: 1
 jobs:
   image:
+    if: github.ref == 'refs/heads/stable'
     runs-on: ubuntu-latest
     steps:
       - name: Clone Repo
@@ -28,18 +31,62 @@ jobs:
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
       - name: Build Default Install Media
         run: nix build .#nixosConfigurations.install.config.system.build.images.iso -L --show-trace
-      - name: Record ISO checksum and commit
+      - name: Verify size and record checksum
         run: |
+          set -euo pipefail
           ln -s result/iso/install.iso install.iso
+          size=$(stat -Lc %s install.iso)
+          if (( size == 0 || size >= 2 * 1024 * 1024 * 1024 )); then
+            echo "::error::install.iso is $size bytes. Release assets must be nonempty and under 2 GiB."
+            exit 1
+          fi
           sha256sum install.iso > install.iso.sha256
           git rev-parse HEAD > commit.txt
-      - name: Upload ISO Image
-        uses: actions/upload-artifact@v7
-        with:
-          name: install-${{ github.sha }}
-          path: |
-            install.iso
-            install.iso.sha256
-            commit.txt
-          compression-level: 0
-          if-no-files-found: error
+      - name: Publish or refresh release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          created=$(gh api "$api/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          version=$(date -u -d "$created" +%Y.%m)
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          files=(install.iso install.iso.sha256 commit.txt)
+
+          if [[ "$version" != "$(date -u +%Y.%m)" ]]; then
+            echo "::notice::Skipping rerun for a previous month ($version)."
+            exit 0
+          fi
+
+          cat > release.md <<EOF
+          Download \`install.iso\` and \`install.iso.sha256\` from the assets below. Run \`sha256sum -c install.iso.sha256\` to check downloaded image.
+
+          [Install guide]($repo/blob/$GITHUB_SHA/README.md#installation) · [Changelog]($repo/blob/$GITHUB_SHA/CHANGELOG.md) · [Source commit]($repo/commit/$GITHUB_SHA)
+          EOF
+
+          tags=$(gh api "$api/git/matching-refs/tags/$version" --jq '.[].ref')
+          if ! grep -Fxq "refs/tags/$version" <<< "$tags"; then
+            gh release create "$version" "${files[@]}" \
+              --target "$GITHUB_SHA" --title "$version" --notes-file release.md --latest
+            exit 0
+          fi
+
+          for file in "${files[@]}"; do
+            ln -s "$file" "next-$file"
+          done
+          gh release upload "$version" --clobber "${files[@]/#/next-}"
+          assets=$(gh api "$api/releases/tags/$version" --jq '.assets')
+          declare -A next
+          for file in "${files[@]}"; do
+            next[$file]=$(jq -er --arg name "next-$file" '.[] | select(.name == $name and .state == "uploaded") | .id' <<< "$assets")
+          done
+
+          gh api --silent -X PATCH "$api/git/refs/tags/$version" -f sha="$GITHUB_SHA"
+          for file in "${files[@]}"; do
+            old=$(jq -r --arg name "$file" '.[] | select(.name == $name) | .id' <<< "$assets")
+            if [[ -n "$old" ]]; then
+              gh api --silent -X DELETE "$api/releases/assets/$old"
+            fi
+            gh api --silent -X PATCH "$api/releases/assets/${next[$file]}" -f name="$file"
+          done
+          gh release edit "$version" --notes-file release.md --latest

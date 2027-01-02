@@ -2,6 +2,8 @@
 
 ### January
 
+- Decrease install media size and publish release monthly
+- Split `os-setup` from `os`
 - Refactor `packages.sh` and support release assets
 - Replace Transmission with qBittorrent
 - Improve GitHub Actions CI

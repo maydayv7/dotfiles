@@ -1,5 +1,5 @@
 ## Libvirt Settings ##
-_: {
+{inputs, ...}: {
   flake.modules = {
     nixos.libvirt = {
       config,
@@ -8,9 +8,10 @@ _: {
     }: let
       inherit (config.hardware.cpu) model;
     in {
+      imports = [inputs.nixvirt.nixosModules.default];
+
       # Environment Setup
       environment.persist.directories = ["/var/lib/libvirt"];
-      security.virtualisation.flushL1DataCache = "cond";
       boot = {
         kernelModules = ["kvm-${model}"];
         extraModprobeConfig = "options kvm_${model} nested=1";
@@ -19,8 +20,13 @@ _: {
       virtualisation = {
         kvmgt.enable = true;
         spiceUSBRedirection.enable = true;
-        libvirtd = {
+
+        libvirt = {
           enable = true;
+          package = pkgs.libvirt;
+        };
+
+        libvirtd = {
           onBoot = "ignore";
           onShutdown = "shutdown";
           qemu = {

@@ -9,15 +9,9 @@
     }: {
       imports = [../desktop/_install.nix];
 
-      security.nix-secrets.enable = lib.mkForce false;
-      home-manager.sharedModules = lib.mkForce [];
-
-      # Environment
       networking.hostId = builtins.substring 0 8 (builtins.hashString "md5" "install");
       system.kernel = "lts";
-      boot.loader.grub.device = lib.mkDefault "nodev";
       fileSystems."/".fsType = "tmpfs";
-      environment.systemPackages = [pkgs.custom.install];
       image.modules.iso = {
         image.baseName = lib.mkForce "install";
         system.switch.enable = false;
@@ -28,6 +22,16 @@
         };
       };
 
+      # Tools
+      environment.systemPackages = with pkgs; [
+        custom.install
+        git
+        efibootmgr
+        gptfdisk
+        nvme-cli
+        gparted
+      ];
+
       # Localization
       time.timeZone = "Asia/Kolkata";
       i18n.defaultLocale = "en_IN";
@@ -37,7 +41,7 @@
       users.users.nixos = {
         isNormalUser = true;
         description = "Default User";
-        extraGroups = ["wheel"];
+        extraGroups = ["wheel" "networkmanager"];
         password = "nixos";
       };
 
@@ -46,6 +50,34 @@
         enable = true;
         user = "nixos";
       };
+
+      # Disabled modules
+      security.nix-secrets.enable = lib.mkForce false;
+      home-manager.sharedModules = lib.mkForce [];
+      specialisation = lib.mkForce {};
+
+      documentation.enable = false;
+      boot.plymouth.enable = lib.mkForce false;
+      fonts = {
+        enableDefaultPackages = false;
+        packages = [pkgs.dejavu_fonts];
+      };
+
+      # Strip firmware
+      nixpkgs.overlays = [
+        (_: prev: {
+          linux-firmware =
+            prev.runCommand "install-firmware" {
+              meta.priority = prev.linux-firmware.meta.priority;
+              passthru.compressFirmware = false;
+            } ''
+              ${lib.getExe prev.rsync} -rl --chmod=Du+w \
+                --exclude=/lib/firmware/{mellanox,mrvl/prestera,netronome,liquidio,qed,bnx2x,cxgb4,vxge} \
+                --exclude='/lib/firmware/myri10ge_*' \
+                ${prev.compressFirmwareZstd prev.linux-firmware}/ "$out/"
+            '';
+        })
+      ];
     };
   };
 }

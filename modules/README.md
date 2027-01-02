@@ -113,7 +113,7 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 | `gui` ★       | Both | Shared GUI options  |
 | `theme` ★     | Both | System-wide theming |
 | `theme-cli` ◇ | Both | CLI/TUI theming     |
-| `fonts` ★     | Both | System fonts        |
+| `fonts`       | Both | System fonts        |
 | `gtk`         | Both | GTK theming         |
 | `qt`          | Both | Qt theming          |
 
@@ -158,12 +158,12 @@ The [`wsl` host](./hosts/wsl) provides [NixOS-WSL](https://github.com/nix-commun
 
 ### [`virt`](./virt)
 
-| Module    | Type  | Description                 |
-| --------- | ----- | --------------------------- |
-| `android` | NixOS | Android virtualisation      |
-| `docker`  | NixOS | Docker containers           |
-| `libvirt` | Both  | Libvirt/QEMU virtualisation |
-| `vfio`    | NixOS | VFIO GPU passthrough        |
+| Module    | Type  | Description               |
+| --------- | ----- | ------------------------- |
+| `android` | NixOS | Android virtualisation    |
+| `docker`  | NixOS | Docker containers         |
+| `libvirt` | Both  | Libvirt/QEMU with NixVirt |
+| `vfio`    | NixOS | VFIO GPU passthrough      |
 
 ### [`secrets`](../secrets)
 
@@ -232,7 +232,6 @@ The following are the custom configuration options exposed by the modules above.
     - `model`: Discrete GPU Model - `null / "nvidia"`
 
 - [`system`](./system) -
-  - `homeModules`: Home Manager modules shared by all configured users
   - `kernel`: Linux Kernel Variant to be used - `"lts"`, a suffix from `pkgs.linuxKernel.kernels` or a kernel from [Chaotic Nyx](https://github.com/chaotic-cx/nyx) prefixed with `nyx_`
   - `kernelModules`: Linux Kernel Modules to load
   - `scheme`: Supported Boot Firmware Scheme - `null / "mbr" / "efi" / "secure"`
@@ -243,7 +242,7 @@ The following are the custom configuration options exposed by the modules above.
     - `persist`: Service files to preserve (across reboots with `advanced` FS scheme)
   - `nix` -
     - `index`: Enable Package Indexer - `true / false`
-    - `tools`: Enable Additional Nix Tools - `true / false`
+    - `tools`: Enable additional Nix tooling - `true / false`
 
 - `environment.persist`: System files to preserve (across reboots with `advanced` FS scheme)
 

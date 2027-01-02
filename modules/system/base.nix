@@ -38,7 +38,7 @@ in {
 
         # Essential Utilities
         systemPackages = with pkgs; [
-          custom.os
+          custom.setup
           curl
           file
           killall
@@ -115,7 +115,6 @@ in {
 
           # Essential Utilities
           systemPackages = with pkgs; [
-            cryptsetup
             inxi
             ntfsprogs
             parted
@@ -123,7 +122,6 @@ in {
             sdparm
             smartmontools
             usbutils
-            alsa-utils
           ];
         };
 
@@ -145,7 +143,6 @@ in {
         services.pipewire = {
           enable = true;
           alsa.enable = true;
-          alsa.support32Bit = true;
           pulse.enable = true;
         };
 

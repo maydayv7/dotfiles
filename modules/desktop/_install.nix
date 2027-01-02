@@ -8,58 +8,30 @@
 in {
   imports = [./gnome/_common.nix];
 
-  services = {
-    displayManager.gdm = {
-      banner = "Install Media";
-      autoSuspend = false;
-    };
-
-    desktopManager.gnome = {
-      extraGSettingsOverridePackages = [pkgs.gnome-settings-daemon];
-      favoriteAppsOverride = ''
-        [org.gnome.shell]
-        favorite-apps=[ 'org.gnome.Epiphany.desktop', 'nixos-manual.desktop', 'org.gnome.Console.desktop', 'org.gnome.Nautilus.desktop', 'gparted.desktop' ]
-      '';
-
-      extraGSettingsOverrides = ''
-        [org.gnome.shell]
-        welcome-dialog-last-shown-version='9999999999'
-
-        [org.gnome.desktop.session]
-        idle-delay=0
-
-        [org.gnome.settings-daemon.plugins.power]
-        sleep-inactive-ac-type='nothing'
-        sleep-inactive-battery-type='nothing'
-      '';
-    };
+  services.displayManager.gdm = {
+    banner = "Install Media";
+    autoSuspend = false;
   };
 
-  # Essential Utilities
-  environment.systemPackages = with pkgs; [
-    gparted
-    epiphany
-    gnome-console
-    gnome-system-monitor
-    gnome-text-editor
-    nautilus
-  ];
+  services.desktopManager.gnome = {
+    extraGSettingsOverridePackages = [pkgs.gnome-settings-daemon];
+    favoriteAppsOverride = ''
+      [org.gnome.shell]
+      favorite-apps=[ 'org.gnome.Epiphany.desktop', 'org.gnome.Console.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.TextEditor.desktop', 'gparted.desktop' ]
+    '';
 
-  # Excluded Packages
-  services.gnome = {
-    core-apps.enable = mkForce false;
-    gnome-browser-connector.enable = mkForce false;
-    gnome-remote-desktop.enable = mkForce false;
-    gnome-user-share.enable = mkForce false;
-    rygel.enable = mkForce false;
+    extraGSettingsOverrides = ''
+      [org.gnome.shell]
+      welcome-dialog-last-shown-version='9999999999'
+
+      [org.gnome.desktop.session]
+      idle-delay=0
+
+      [org.gnome.settings-daemon.plugins.power]
+      sleep-inactive-ac-type='nothing'
+      sleep-inactive-battery-type='nothing'
+    '';
   };
-
-  environment.gnome.excludePackages = with pkgs; [
-    gnome-backgrounds
-    gnome-tour
-    gnome-user-docs
-    orca
-  ];
 
   # Disable suspension
   security.polkit.extraConfig = ''
@@ -72,4 +44,32 @@ in {
         }
     });
   '';
+
+  # Essential Utilities
+  environment.systemPackages = with pkgs; [
+    epiphany
+    gnome-console
+    gnome-text-editor
+    nautilus
+  ];
+
+  # Excluded Packages
+  services = {
+    speechd.enable = false;
+    gnome = {
+      core-apps.enable = mkForce false;
+      evolution-data-server.enable = mkForce false;
+      gnome-browser-connector.enable = mkForce false;
+      gnome-remote-desktop.enable = mkForce false;
+      gnome-user-share.enable = mkForce false;
+      rygel.enable = mkForce false;
+    };
+  };
+
+  environment.gnome.excludePackages = with pkgs; [
+    gnome-backgrounds
+    gnome-tour
+    gnome-user-docs
+    orca
+  ];
 }

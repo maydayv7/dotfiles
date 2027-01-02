@@ -4,9 +4,12 @@ with pkgs;
     name = "devShell";
     packages = [
       nixFlakes
+      manix
+      deadnix
+      statix
+
       git
       openssh
-
       age
       secrets
 

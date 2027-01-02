@@ -160,7 +160,7 @@ in
         newline
 
         cleanup
-        info "Run 'os setup' after rebooting to finish the install."
+        info "Run 'os-setup' after rebooting to finish the install."
         restart
       '';
     }

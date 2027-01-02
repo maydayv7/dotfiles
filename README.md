@@ -4,13 +4,16 @@
   <img alt="Banner" src="./files/images/banner-dark.png">
 </picture>
 
-[![NixOS](https://shieldcn.dev/badge/NixOS-26.11-99ccff.svg?logo=nixos&logoColor=white)](https://nixos.org)
+[![NixOS](https://shieldcn.dev/badge/NixOS-26.11-99ccff.svg?logo=nixos&logoColor=white&font=jetbrains-mono)](https://nixos.org)
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.shieldcn.dev/github/license/maydayv7/dotfiles.svg?variant=ghost&size=sm&mode=dark&font=jetbrains-mono">
 <img alt="License" src="https://www.shieldcn.dev/github/license/maydayv7/dotfiles.svg?variant=ghost&size=sm&mode=light&font=jetbrains-mono">
 </picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.shieldcn.dev/github/last-commit/maydayv7/dotfiles.svg?variant=secondary&size=sm&mode=dark&font=jetbrains-mono">
 <img alt="Last commit" src="https://www.shieldcn.dev/github/last-commit/maydayv7/dotfiles.svg?variant=secondary&size=sm&mode=light&font=jetbrains-mono">
 </picture>
+<a href="https://github.com/maydayv7/dotfiles/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.shieldcn.dev/github/release/maydayv7/dotfiles/stable.svg?variant=secondary&size=sm&mode=dark&font=jetbrains-mono">
+<img alt="Latest release" src="https://www.shieldcn.dev/github/release/maydayv7/dotfiles/stable.svg?variant=secondary&size=sm&mode=light&font=jetbrains-mono">
+</picture></a>
 
 This directory contains the configuration and `dotfiles` for my continuously evolving multi-PC setup (using [Nix](https://nixos.org/)).
 All the devices I own, controlled by code.
@@ -133,6 +136,7 @@ github:maydayv7/dotfiles
 │   └───x86_64-linux
 │       ├───compositor: app
 │       ├───install: app
+│       ├───setup: app
 │       └───os: app
 ├───checks
 │   └───x86_64-linux
@@ -177,6 +181,7 @@ github:maydayv7/dotfiles
 ├───packages
 │   └───x86_64-linux
 │       ├───install: package 'os-install'
+│       ├───setup: package 'os-setup'
 │       ├───os: package 'os'
 │       └───website: package 'website-stable'
 ├───patchedPkgs: patched package source
@@ -196,6 +201,7 @@ github:maydayv7/dotfiles
 ├── shells
 ├── scripts
 │   ├── install.nix
+│   ├── setup.nix
 │   └── os.nix
 ├── packages
 │   ├── overlays
@@ -264,8 +270,10 @@ To use my configuration as-is for a fresh NixOS installation, you can try the fo
 > [!IMPORTANT]
 > These instructions are mainly intended for personal use
 
-To download the Install Media, click on the latest successful run listed [here](https://github.com/maydayv7/dotfiles/actions/workflows/install.yml) and download the image artifact.
-Burn it to a USB using a flashing utility such as [Etcher](https://www.balena.io/etcher/).
+Download [`install.iso`](https://github.com/maydayv7/dotfiles/releases/latest/download/install.iso) and [`install.iso.sha256`](https://github.com/maydayv7/dotfiles/releases/latest/download/install.iso.sha256) from the [latest release](https://github.com/maydayv7/dotfiles/releases/latest).
+Run `sha256sum -c install.iso.sha256` in the download directory.
+Once the checksum passes, flash `install.iso` to a USB drive using a utility such as [Etcher](https://www.balena.io/etcher/).
+
 The image supports both UEFI and legacy BIOS USB boot with Secure Boot disabled.
 
 > [!TIP]
@@ -311,7 +319,7 @@ _Replace_ **_DEVICE_** _with the name of Device to build_
 To install the OS, just boot the Live USB and run `run0 os-install`.
 _If the image doesn't boot, try disabling the `secure boot` and `RAID` options from `BIOS`_
 
-After the reboot, run `os setup` to finish install.
+After the reboot, run `os-setup` to finish install.
 _In case you are using the `advanced` filesystem scheme, you may need to set the boot flag `zfs_force=1` on first boot_
 
 </details>
@@ -352,11 +360,8 @@ The system build cache is publicly hosted using [Cachix](https://www.cachix.org)
 
 ### Continuous Integration
 
-This repository makes use of [`GitHub Actions`](./.github/workflows) to evaluate configurations, update `inputs` and custom packages, build the Install Media `.iso` every month, and upload the build cache to [Cachix](https://app.cachix.org/cache/maydayv7-dotfiles).
+[GitHub Actions](./.github/workflows) evaluates configurations and uploads the build cache.  
+On the 1st of every month, the [update workflow](./.github/workflows/update.yml) opens PRs for flake inputs and custom packages.  
+On the 15th, the [install media workflow](./.github/workflows/install.yml) builds `stable` and publishes the ISO and checksum to [GitHub Releases](https://github.com/maydayv7/dotfiles/releases).
+
 A `git` [hook](./files/git/hooks) is used to check the commit message to adhere to the [`Conventional Commits`](https://www.conventionalcommits.org) specification
-
-##### Variables
-
-- `GITHUB_TOKEN`: Personal Access Token
-  (To create one, see [this](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token))
-- `CACHIX_TOKEN`: Cachix Authentication Token

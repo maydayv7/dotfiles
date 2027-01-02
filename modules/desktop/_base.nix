@@ -4,7 +4,7 @@
   homeManager,
 }: {
   nixos = {
-    imports = [nixos.gtk nixos.qt];
+    imports = [nixos.fonts nixos.gtk nixos.qt];
     gui.enable = true;
 
     # Utilities

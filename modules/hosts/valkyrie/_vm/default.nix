@@ -1,11 +1,7 @@
 ## Windows VM
 # ? # Run 'virsh -c qemu:///system start windows'
-{
-  config,
-  inputs,
-  ...
-}: let
-  files = config.flake.files.path.files;
+{config, ...}: let
+  inherit (config.flake.files.path) files;
 in {
   nixos = {
     config,
@@ -13,19 +9,15 @@ in {
     ...
   }: let
     vfio = !config.virt.vfio.setup;
-    template = pkgs.writeText "windows-template.xml" (
-      builtins.replaceStrings ["@files"] [files]
-      (builtins.readFile ./windows.xml)
-    );
-
     conf-vfio =
       pkgs.runCommand "windows.xml" {
+        inherit files;
         nativeBuildInputs = [pkgs.xmlstarlet];
       } ''
         xmlstarlet ed \
-          -u '/domain/os/loader' -x 'normalize-space(.)' \
-          -u '/domain/os/nvram' -x 'normalize-space(.)' \
-          ${template} >"$out"
+          -u '/domain/os/loader | /domain/os/nvram' -x 'normalize-space(.)' \
+          -u '//@dir[.="@files"]' -v "$files" \
+          ${./windows.xml} >"$out"
       '';
 
     conf-desktop =
@@ -44,8 +36,6 @@ in {
           ${conf-vfio} >"$out"
       '';
   in {
-    imports = [inputs.nixvirt.nixosModules.default];
-
     disko.devices.zpool.fspool.datasets = {
       "vm" = {
         type = "zfs_fs";
@@ -64,28 +54,23 @@ in {
       };
     };
 
-    virtualisation.libvirt = {
-      enable = true;
-      package = pkgs.libvirt;
-      connections."qemu:///system" = {
-        networks = [
-          {
-            definition = ./default.xml;
-            active = true;
-          }
-        ];
+    virtualisation.libvirt.connections."qemu:///system" = {
+      networks = [
+        {
+          definition = ./default.xml;
+          active = true;
+        }
+      ];
 
-        domains = [
-          {
-            definition =
-              if vfio
-              then conf-vfio
-              else conf-desktop;
-            active = null;
-            restart = false;
-          }
-        ];
-      };
+      domains = [
+        {
+          definition =
+            if vfio
+            then conf-vfio
+            else conf-desktop;
+          restart = false;
+        }
+      ];
     };
   };
 }

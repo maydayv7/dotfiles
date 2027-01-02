@@ -19,7 +19,6 @@ in {
       "shell"
       "gui"
       "theme"
-      "fonts"
     ]
     nixos;
 

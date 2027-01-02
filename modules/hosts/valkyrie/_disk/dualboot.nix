@@ -5,20 +5,23 @@
     inherit (config.flake.files) path;
     windows = "${path.data}/windows";
   in {
-    # Filesystem
-    system.fs = {
-      scheme = "advanced";
-      disk = "/dev/disk/by-id/nvme-eui.00000000000000000026b7686ab56005";
-    };
-
-    # Bypass Disko
-    disko.devices.disk = mkForce {};
+    # System Clock
+    time.hardwareClockInLocalTime = true;
 
     # Boot Loader
     boot = {
       loader.timeout = mkForce 5;
       lanzaboote.settings.default = mkForce "auto-windows";
       zfs.devNodes = mkForce "/dev/disk/by-partlabel/NixOS";
+    };
+
+    # Bypass Disko
+    disko.devices.disk = mkForce {};
+
+    # Filesystem
+    system.fs = {
+      scheme = "advanced";
+      disk = "/dev/disk/by-id/nvme-eui.00000000000000000026b7686ab56005";
     };
 
     # Zram SWAP
@@ -50,8 +53,5 @@
         options = ["bind" "nofail"];
       };
     };
-
-    # System Clock
-    time.hardwareClockInLocalTime = true;
   };
 }

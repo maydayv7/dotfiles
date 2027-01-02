@@ -5,51 +5,65 @@
   ...
 }: let
   inherit (config.flake) files modules;
-in {
-  flake.modules = {
-    # Base User Configuration
-    nixos.user = {
-      imports = [modules.nixos.user-cli];
-      system.homeModules = [modules.homeManager.default];
+
+  mkUserModule = profile: {
+    imports = [inputs.home-manager.nixosModules.home-manager];
+
+    users.mutableUsers = false;
+    users.extraUsers.root = {
+      isNormalUser = false;
+      extraGroups = ["wheel"];
     };
 
-    nixos.user-cli = {
-      config,
-      lib,
-      ...
-    }: {
-      imports = [inputs.home-manager.nixosModules.home-manager];
+    home-manager = {
+      useGlobalPkgs = true;
+      useUserPackages = true;
+      extraSpecialArgs = {inherit inputs;};
+      sharedModules = [profile];
+    };
 
-      options.system.homeModules = lib.mkOption {
-        type = lib.types.listOf lib.types.deferredModule;
-        default = [modules.homeManager.cli];
-        description = "Shared system Home Manager modules";
+    # XDG directories
+    xdg.directories.enable = true;
+    environment.sessionVariables."XDG_BIN_HOME" = "$HOME/.local/bin";
+  };
+in {
+  flake.modules = {
+    nixos.user = mkUserModule modules.homeManager.default;
+    nixos.user-cli = mkUserModule modules.homeManager.cli;
+
+    homeManager.user-cli = {lib, ...}: {
+      # Mutable file support
+      imports = [(import ./_mutable.nix)];
+
+      # User Identity
+      options.id = {
+        name = lib.mkOption {
+          description = "User Full Name";
+          type = lib.types.str;
+          default = "Default User";
+        };
+
+        mail = lib.mkOption {
+          description = "User Mail ID";
+          type = lib.types.str;
+          default = "";
+          example = "user@email.com";
+        };
       };
 
       config = {
-        users.mutableUsers = false;
-        users.extraUsers.root = {
-          isNormalUser = false;
-          extraGroups = ["wheel"];
+        news.display = "show";
+        xdg.enable = true;
+        home.backupFileExtension = "bak";
+
+        # User Services
+        systemd.user = {
+          enable = true;
+          startServices = true;
         };
-
-        # Home Manager settings
-        home-manager = {
-          useGlobalPkgs = true;
-          useUserPackages = true;
-          extraSpecialArgs = {inherit inputs;};
-
-          # Default Modules
-          sharedModules = config.system.homeModules;
-        };
-
-        # XDG directories
-        xdg.directories.enable = true;
-        environment.sessionVariables."XDG_BIN_HOME" = "$HOME/.local/bin";
       };
     };
 
-    # Global Home Manager Configuration
     homeManager.user = {
       config,
       lib,
@@ -89,39 +103,6 @@ in {
             videos = "$HOME/Videos";
             extraConfig."SCREENSHOTS" = "$HOME/Pictures/Screenshots";
           };
-        };
-      };
-    };
-
-    homeManager.user-cli = {lib, ...}: {
-      # Mutable file support
-      imports = [(import ./_mutable.nix)];
-
-      # User Identity
-      options.id = {
-        name = lib.mkOption {
-          description = "User Full Name";
-          type = lib.types.str;
-          default = "Default User";
-        };
-
-        mail = lib.mkOption {
-          description = "User Mail ID";
-          type = lib.types.str;
-          default = "";
-          example = "user@email.com";
-        };
-      };
-
-      config = {
-        news.display = "show";
-        xdg.enable = true;
-        home.backupFileExtension = "bak";
-
-        # User Services
-        systemd.user = {
-          enable = true;
-          startServices = true;
         };
       };
     };
